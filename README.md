@@ -1,2 +1,82 @@
-# chessenne.github.io
-Leer Schaken
+# ChesSenne
+
+Een persoonlijke schaakschool voor kinderen vanaf 10 jaar, met Storm het paardje.
+Puur statisch (HTML, CSS, JavaScript), geen build-stap, werkt offline na het eerste bezoek.
+
+## Lokaal starten
+
+Open een terminal in deze map en start een kleine webserver:
+
+```
+python3 -m http.server 8000
+```
+
+Surf daarna naar http://localhost:8000. Rechtstreeks dubbelklikken op index.html werkt niet,
+omdat de browser dan geen JSON-bestanden mag inlezen.
+
+## Mappen
+
+| Map | Inhoud |
+|---|---|
+| `index.html` | Startpagina met de schaakkaart |
+| `missie.html` | Speelscherm, kiest de missie via `?m=level1/naam` |
+| `js/` | Engine: bord, regels, oefeningen, tegenstander, voortgang, Storm, geluid |
+| `content/index.json` | Welke missies er in elke wereld zitten |
+| `content/level1..3/` | Eén JSON-bestand per missie |
+| `content/storm.json` | Zinnen van Storm (mag je zelf aanvullen) |
+| `vendor/chess.js` | Zetregels (BSD-licentie) |
+| `assets/stukken/` | Schaakstukken (cburnett-ontwerp, via react-chessboard, MIT-licentie) |
+| `bron/` | Foto's van het cursusmateriaal. Staat in .gitignore en gaat dus niet online |
+
+## Zelf een oefening toevoegen
+
+1. Open het missiebestand, bv. `content/level1/demo-toren.json`.
+2. Kies het juiste blok: `uitleg`, `samen`, `oefenen`, `mix` of `bonus`.
+3. Voeg een item toe aan `items`. Elk `id` moet uniek zijn.
+4. Verhoog `VERSIE` in `sw.js` (bv. `chessenne-v2`), zodat tablets de nieuwe versie ophalen.
+
+Een stelling maak je makkelijk op https://lichess.org/editor: zet de stukken, kopieer de FEN.
+
+### Velden die altijd kunnen
+
+| Veld | Betekenis |
+|---|---|
+| `id` | Uniek, bv. `L1-M03-O05` |
+| `type` | `zet`, `velden`, `keuze`, `ruil`, `mat`, `slaalles` of `uitspelen` |
+| `titel` | Korte titel |
+| `uitleg` | Korte uitleg boven de opdracht (vooral in uitleg en samen doen) |
+| `fen` | Beginstelling. Wie aan zet is, is de speler |
+| `opdracht` | Wat het kind moet doen |
+| `hints` | Lijst met tips, de eerste komt eerst |
+| `na` | Zin die verschijnt als het gelukt is |
+| `fouttekst` | Eigen zin bij een foute zet (anders kiest de app er een) |
+| `pijlen` | Bv. `[["a1","a8","blauw"]]`. Kleuren: blauw, groen, oranje, rood |
+| `markeer` | Bv. `{"groen":["e4","d5"]}`. Kleuren: groen, oranje, blauw, rood |
+| `stippen` | `true` toont de mogelijke zetten als stippen |
+| `bron` | Waar de oefening vandaan komt, bv. `level1/foto_012.jpg, diagram 3` |
+| `twijfel` | `true` als het diagram moeilijk leesbaar was |
+
+### Per type
+
+- **zet**: `oplossing` is een lijst zetten zoals `["a1a8"]`. Met `doel`:
+  - `exact` (standaard): precies deze zetten. Zetten van de tegenstander in de lijst speelt de app zelf.
+  - `veld` met `doelveld`: elk geldig pad naar dat veld is goed.
+  - `slaan` met `doelveld`: het stuk op dat veld slaan.
+  - `vrij`: elke geldige zet is goed.
+- **velden**: `velden` is een lijst velden, of `"auto:d4"` om de app zelf te laten berekenen welke velden het stuk op d4 bereikt.
+- **keuze** en **ruil**: `keuzes` (lijst knoppen), `juist` (nummer, tellen vanaf 0) en `waarom`. Bij `ruil` toont de app ook de waarde van de stukken.
+- **mat**: `diepte` 1 of 2. Elk mat is goed, ook een ander dan in `oplossing`. Voor diepte 2 kiest de app de verdediging.
+- **slaalles**: één stuk slaat alle stukken van de tegenstander, die niet bewegen. Met `maxZetten` voor 3 sterren.
+- **uitspelen**: een gewonnen stelling uitspelen tegen de computer tot mat. Met `maxZetten` als richtwaarde.
+
+## Sterren en XP
+
+3 sterren zonder fout of hint, 2 met een fout of hint, 1 na "Toon oplossing". Elke ster is 10 XP.
+Een missie is voltooid als alle opdrachten behalve de bonus gedaan zijn.
+De volgende missie gaat open bij `minSterren` (standaard 60% van de sterren uit oefenen en mix).
+
+## Licenties
+
+- chess.js: BSD 2-Clause, zie `vendor/chess.js.LICENSE`
+- Stukken: cburnett-ontwerp, overgenomen uit react-chessboard (MIT), zie `assets/stukken/`
+- Logo en Storm: eigen ontwerp

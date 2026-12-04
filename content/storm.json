@@ -1,0 +1,45 @@
+{
+  "start": [
+    "Klaar voor een nieuwe missie? Ik ben er klaar voor!",
+    "Welkom terug. Het bord wacht op jou.",
+    "Vandaag maken we je nog sterker.",
+    "Zet je denkpet op. We gaan ervoor.",
+    "Elke kampioen begon ooit met deze stap."
+  ],
+  "goed": [
+    "Sterk gezien!",
+    "Dat is een zet van een echte strateeg.",
+    "Precies goed. Op naar de volgende!",
+    "Wauw, dat ging snel!",
+    "Zo doe je dat. Netjes!",
+    "Bam! Raak.",
+    "Jij hebt dat bord helemaal door.",
+    "Knap gedaan. Ik ben onder de indruk.",
+    "Dat was een stormzet!",
+    "Helemaal juist. Je groeit elke oefening.",
+    "Super. Je ogen worden scherper en scherper.",
+    "Top! Dat had niet iedereen gezien."
+  ],
+  "fout": [
+    "Bijna! Kijk nog eens goed.",
+    "Niet erg, proberen is leren.",
+    "Hmm, dat kan nog beter. Probeer opnieuw.",
+    "Bijna raak. Welke stukken staan in de weg?",
+    "Rustig nadenken. Je kan dit.",
+    "Fout is niet erg. Zo word je sterker.",
+    "Nog één keer. Ik geloof in jou.",
+    "Kijk eens naar alle richtingen van je stuk."
+  ],
+  "hint": [
+    "Wil je een tip? Druk op de hintknop.",
+    "Een tip kan helpen. Ik heb er een klaar.",
+    "Zelfs grootmeesters vragen soms raad."
+  ],
+  "klaar": [
+    "Missie volbracht! Wat een prestatie.",
+    "Je hebt het gehaald. Tijd voor een feestje!",
+    "Weer een stuk van de kaart veroverd.",
+    "Kampioenenwerk. Op naar de volgende missie!",
+    "Ik ben trots op jou. Echt waar."
+  ]
+}

@@ -1,0 +1,31 @@
+// ChesSenne: eenvoudige service worker. Na het eerste bezoek werkt alles offline.
+// Verhoog VERSIE bij elke nieuwe oplevering, dan haalt de app de nieuwe bestanden op.
+const VERSIE = 'chessenne-v1';
+const KERN = [
+  './', 'index.html', 'missie.html', 'css/app.css',
+  'js/algemeen.js', 'js/bord.js', 'js/feest.js', 'js/missie.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
+  'vendor/chess.js', 'content/index.json', 'content/storm.json', 'content/level1/demo-toren.json',
+  'assets/logo/logo.png', 'assets/logo/storm.png', 'assets/logo/icoon-96.png', 'assets/logo/icoon-192.png',
+  ...['w', 'b'].flatMap((k) => ['P', 'N', 'B', 'R', 'Q', 'K'].map((s) => `assets/stukken/${k}${s}.svg`)),
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(VERSIE).then((c) => c.addAll(KERN)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSIE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+// Inhoud (JSON) eerst van het net, zodat nieuwe oefeningen meteen zichtbaar zijn. De rest eerst uit de cache.
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (url.pathname.includes('/content/')) {
+    e.respondWith(fetch(e.request).then((r) => { const k = r.clone(); caches.open(VERSIE).then((c) => c.put(e.request, k)); return r; }).catch(() => caches.match(e.request)));
+    return;
+  }
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((r) => {
+    const k = r.clone(); caches.open(VERSIE).then((c) => c.put(e.request, k)); return r;
+  })));
+});

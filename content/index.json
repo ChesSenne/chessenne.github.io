@@ -1,0 +1,27 @@
+{
+  "werelden": [
+    {
+      "level": 1,
+      "naam": "Het Pionnenkamp",
+      "sub": "Stap 1: de stukken, slaan, schaak en je eerste mat",
+      "badge": "pionnenkamp",
+      "missies": [
+        { "pad": "level1/demo-toren", "id": "L1-DEMO", "titel": "Hoe beweegt de toren?", "demo": true }
+      ]
+    },
+    {
+      "level": 2,
+      "naam": "De Ridderburcht",
+      "sub": "Stap 2: slimme aanvallen en sterke matbeelden",
+      "badge": "ridderburcht",
+      "missies": []
+    },
+    {
+      "level": 3,
+      "naam": "De Koningstoren",
+      "sub": "Stap 3: plannen maken als een echte kampioen",
+      "badge": "koningstoren",
+      "missies": []
+    }
+  ]
+}

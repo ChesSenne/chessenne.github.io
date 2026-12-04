@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChesSenne | Mijn schaakkaart</title>
+  <link rel="icon" href="assets/logo/icoon-96.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1B3A8C">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="kop">
+    <img class="logo" src="assets/logo/icoon-96.png" alt="">
+    <h1>Mijn schaakkaart</h1>
+    <span class="stat" id="xp">0 XP</span>
+    <button class="ikoon" id="geluid" aria-label="Geluid">&#128266;</button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm">&#9974;</button>
+  </header>
+  <main class="start">
+    <div class="welkom">
+      <img class="groot-logo" src="assets/logo/logo.png" alt="ChesSenne">
+      <div class="storm">
+        <img src="assets/logo/storm.png" alt="Storm, het paardje">
+        <div class="ballon" id="ballon">Hoi! Ik ben Storm.</div>
+      </div>
+    </div>
+    <div class="cijfers">
+      <div class="cijfer"><span id="cXp">0</span><small>XP</small></div>
+      <div class="cijfer"><span id="cSterren">0</span><small>sterren</small></div>
+      <div class="cijfer"><span id="cDagen">0</span><small>dagen geoefend</small></div>
+      <div class="cijfer"><span id="cBadges">0</span><small>badges</small></div>
+    </div>
+    <div class="kaartpad" id="kaart"></div>
+    <div class="bewaar">
+      <button class="knop" id="bewaarKnop">&#11015; Voortgang bewaren</button>
+      <button class="knop" id="laadKnop">&#11014; Voortgang laden</button>
+      <input type="file" id="laadBestand" accept="application/json,.json" hidden>
+    </div>
+  </main>
+  <script type="module" src="js/start.js"></script>
+</body>
+</html>

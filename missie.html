@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missie | ChesSenne</title>
+  <link rel="icon" href="assets/logo/icoon-96.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1B3A8C">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="kop">
+    <a class="terug" href="index.html">&#8592; Kaart</a>
+    <h1 id="missieTitel">ChesSenne</h1>
+    <span class="stat" title="Sterren in deze missie">&#9733; <span id="sterTotaal">0</span></span>
+    <span class="stat" id="xp">0 XP</span>
+    <button class="ikoon" id="geluid" aria-label="Geluid">&#128266;</button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm">&#9974;</button>
+  </header>
+  <main class="speel">
+    <div class="bordvak"><div id="bord"></div></div>
+    <aside class="paneel">
+      <div class="blokken" id="blokken"></div>
+      <div class="balk" aria-hidden="true"><div id="missieBalk"></div></div>
+      <div class="punten" id="punten"></div>
+      <section class="kaart" aria-live="polite">
+        <h2 id="itemTitel"></h2>
+        <p class="uitleg" id="uitleg"></p>
+        <p class="opdracht" id="opdracht">Even laden...</p>
+        <div class="extra" id="extra"></div>
+        <p class="feedback" id="feedback"></p>
+      </section>
+      <div class="hintvak" id="hintvak" hidden></div>
+      <div class="storm">
+        <img src="assets/logo/storm.png" alt="Storm, het paardje">
+        <div class="ballon" id="ballon">Hoi!</div>
+      </div>
+      <div class="knoppen">
+        <button class="knop" id="vorige">&#8592; Vorige</button>
+        <button class="knop" id="opnieuw">&#8635; Opnieuw</button>
+        <button class="knop" id="hint">&#128161; Hint</button>
+        <button class="knop" id="toon">Toon het mij</button>
+        <button class="knop" id="volgende">Volgende &#8594;</button>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="js/missie.js"></script>
+</body>
+</html>

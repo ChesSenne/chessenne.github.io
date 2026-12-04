@@ -1,0 +1,15 @@
+{
+  "name": "ChesSenne",
+  "short_name": "ChesSenne",
+  "description": "Je eigen schaakschool met Storm, het paardje.",
+  "lang": "nl-BE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF6E8",
+  "theme_color": "#1B3A8C",
+  "icons": [
+    { "src": "assets/logo/icoon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/logo/icoon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
