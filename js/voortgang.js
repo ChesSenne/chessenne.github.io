@@ -1,8 +1,16 @@
 // ChesSenne: voortgang in localStorage, met bewaren en laden als bestand.
 const SLEUTEL = 'chessenne.v1';
 
+const STANDAARD_INSTELLINGEN = { geluid: true, lettertype: 'standaard', grootte: 100, naam: '' };
+
 function leeg() {
-  return { versie: 1, xp: 0, missies: {}, badges: [], dagen: [], opRij: 0, instellingen: { geluid: true } };
+  return { versie: 1, xp: 0, missies: {}, badges: [], dagen: [], opRij: 0, instellingen: { ...STANDAARD_INSTELLINGEN }, bijgewerkt: null };
+}
+
+// Vraag de browser om de gegevens niet zomaar op te ruimen (vooral belangrijk op iPad).
+export async function vraagBlijvendeOpslag() {
+  try { if (navigator.storage && navigator.storage.persist) return await navigator.storage.persist(); } catch { /* niet ondersteund */ }
+  return false;
 }
 
 let data = null;
@@ -11,11 +19,17 @@ export function laad() {
   if (data) return data;
   try { data = JSON.parse(localStorage.getItem(SLEUTEL)) || leeg(); } catch { data = leeg(); }
   data = Object.assign(leeg(), data);
+  data.instellingen = { ...STANDAARD_INSTELLINGEN, ...(data.instellingen || {}) };
   return data;
 }
 
 export function bewaar() {
-  try { localStorage.setItem(SLEUTEL, JSON.stringify(data)); } catch { /* privémodus of vol: stil negeren */ }
+  data.bijgewerkt = new Date().toISOString();
+  try { localStorage.setItem(SLEUTEL, JSON.stringify(data)); return true; } catch { return false; }
+}
+
+export function opslagWerkt() {
+  try { localStorage.setItem(SLEUTEL + '.test', '1'); localStorage.removeItem(SLEUTEL + '.test'); return true; } catch { return false; }
 }
 
 export function missie(id) {
@@ -78,18 +92,76 @@ export function exporteer() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
-export function importeer(bestand) {
+function controleer(nieuw) {
+  if (!nieuw || typeof nieuw !== 'object' || typeof nieuw.missies !== 'object') throw new Error('Geen ChesSenne-voortgang');
+  return nieuw;
+}
+
+// Twee toestellen samenvoegen: van elke opdracht blijft het beste resultaat bewaard.
+export function samenvoegen(ander) {
+  const d = laad();
+  controleer(ander);
+  for (const [id, m2] of Object.entries(ander.missies)) {
+    const m = missie(id);
+    for (const [it, s] of Object.entries(m2.sterren || {})) m.sterren[it] = Math.max(m.sterren[it] || 0, s);
+    for (const it of Object.keys(m2.gedaan || {})) m.gedaan[it] = true;
+    for (const [it, f] of Object.entries(m2.fouten || {})) m.fouten[it] = Math.max(m.fouten[it] || 0, f);
+    for (const [it, t] of Object.entries(m2.tijd || {})) m.tijd[it] = Math.max(m.tijd[it] || 0, t);
+    m.klaar = m.klaar || !!m2.klaar;
+    if (m2.laatst && (!m.laatst || m2.laatst > m.laatst)) m.laatst = m2.laatst;
+  }
+  d.badges = [...new Set([...d.badges, ...(ander.badges || [])])];
+  d.dagen = [...new Set([...d.dagen, ...(ander.dagen || [])])].sort();
+  d.opRij = Math.max(d.opRij, ander.opRij || 0);
+  // XP is altijd 10 per ster: opnieuw uitrekenen zodat niets dubbel telt.
+  d.xp = Object.values(d.missies).reduce((som, m) => som + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10, 0);
+  bewaar();
+  return d;
+}
+
+// Alles vervangen door de andere voortgang (instellingen van dit toestel blijven).
+export function vervang(ander) {
+  controleer(ander);
+  const inst = laad().instellingen;
+  data = Object.assign(leeg(), ander, { instellingen: inst });
+  bewaar();
+  return data;
+}
+
+export function leesBestand(bestand) {
   return new Promise((ok, nok) => {
     const r = new FileReader();
-    r.onload = () => {
-      try {
-        const nieuw = JSON.parse(r.result);
-        if (!nieuw || typeof nieuw !== 'object' || !nieuw.missies) throw new Error('Geen ChesSenne-bestand');
-        data = Object.assign(leeg(), nieuw);
-        bewaar(); ok(data);
-      } catch (e) { nok(e); }
-    };
+    r.onload = () => { try { ok(controleer(JSON.parse(r.result))); } catch (e) { nok(e); } };
     r.onerror = () => nok(r.error);
     r.readAsText(bestand);
   });
+}
+
+// Oude naam, blijft werken: laadt een bestand en voegt het samen.
+export async function importeer(bestand) { return samenvoegen(await leesBestand(bestand)); }
+
+// Overdrachtscode: de voortgang als één regel tekst, om te plakken op een ander toestel.
+export function maakCode() {
+  const d = laad();
+  const { instellingen, ...rest } = d; // instellingen horen bij het toestel
+  const json = JSON.stringify(rest);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return 'CS1:' + btoa(bin);
+}
+
+export function leesCode(code) {
+  const schoon = String(code).trim().replace(/\s+/g, '');
+  if (!schoon.startsWith('CS1:')) throw new Error('Dit is geen ChesSenne-code');
+  const bin = atob(schoon.slice(4));
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return controleer(JSON.parse(new TextDecoder().decode(bytes)));
+}
+
+export function wisAlles() {
+  const inst = laad().instellingen;
+  data = leeg();
+  data.instellingen = inst;
+  bewaar();
 }

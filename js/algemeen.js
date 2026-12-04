@@ -1,5 +1,13 @@
 // ChesSenne: gedeelde dingen voor alle pagina's (volledig scherm, geluid, meldingen, offline).
-import { instelling } from './voortgang.js';
+import { instelling, vraagBlijvendeOpslag } from './voortgang.js';
+
+// Lettertype en lettergrootte uit de instellingen toepassen.
+export function pasInstellingenToe() {
+  const html = document.documentElement;
+  html.dataset.lettertype = instelling('lettertype') || 'standaard';
+  const g = Number(instelling('grootte')) || 100;
+  html.style.fontSize = `${Math.round(20 * g / 100)}px`;
+}
 
 export const BADGES = {
   'eerste-mat': 'Eerste mat',
@@ -21,6 +29,8 @@ export function toast(tekst) {
 }
 
 export function initAlgemeen() {
+  pasInstellingenToe();
+  vraagBlijvendeOpslag();
   const vs = document.querySelector('#volledig');
   if (vs) {
     const kan = document.fullscreenEnabled || document.webkitFullscreenEnabled;

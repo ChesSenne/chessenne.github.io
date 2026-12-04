@@ -3,7 +3,7 @@ import { Bord } from './bord.js';
 import { Spel } from './regels.js';
 import { kiesVerdediging, kiesAntwoordInMatOefening } from './tegenstander.js';
 import * as V from './voortgang.js';
-import { laadStorm, zeg } from './storm.js';
+import { laadStorm, zeg, zin } from './storm.js';
 import { geluid, confetti } from './feest.js';
 import { initAlgemeen, toast, BADGES } from './algemeen.js';
 
@@ -37,7 +37,8 @@ async function start() {
   const m = V.missie(missie.id);
   const eersteOpen = items.findIndex((it) => !m.gedaan[it.id]);
   toonXp();
-  zeg($('#ballon'), 'start');
+  const naam = V.instelling('naam');
+  zeg($('#ballon'), 'start', naam ? `Hoi ${naam}! ${zin('start')}` : undefined);
   open(eersteOpen === -1 ? 0 : eersteOpen);
 }
 
@@ -86,7 +87,7 @@ function open(i) {
   huidig = i;
   const it = items[i];
   const leren = LEREN.includes(it.blok);
-  st = { it, leren, fouten: 0, hint: false, oplossing: false, klaar: false, ply: 0, eigenZetten: 0, gekozen: new Set(), begin: performance.now(), zetten: 0 };
+  st = { it, leren, fouten: 0, hint: false, oplossing: false, klaar: false, ply: 0, eigenZetten: 0, gekozen: new Set(), begin: performance.now(), zetten: 0, geschiedenis: [] };
   spel = it.fen ? new Spel(it.fen) : null;
   const kleur = spel ? spel.beurt() : 'w';
   st.speler = kleur;
@@ -172,6 +173,7 @@ function koppelKnoppen() {
   $('#volgende').addEventListener('click', volgende);
   $('#hint').addEventListener('click', toonHint);
   $('#toon').addEventListener('click', toonOplossing);
+  $('#terugzet').addEventListener('click', () => { if (!bord.bezig) zetTerug(true); });
 }
 
 function zetKnoppen() {
@@ -184,6 +186,9 @@ function zetKnoppen() {
   const kanTonen = st.leren || st.fouten >= 3;
   $('#toon').hidden = !kanTonen || st.klaar;
   $('#toon').textContent = st.leren ? 'Toon het mij' : 'Toon oplossing';
+  const kanTerug = ['uitspelen', 'slaalles'].includes(st.it.type);
+  $('#terugzet').hidden = !kanTerug || st.klaar;
+  $('#terugzet').disabled = !st.geschiedenis.length;
 }
 
 function volgende() {
@@ -328,6 +333,7 @@ async function opZet(van, naar) {
   }
 
   if (doel === 'slaalles') {
+    bewaarVoorTerug();
     spel.doe(zet); await speelZet(zet, anim);
     spel.geefBeurt(st.speler);
     bord.zetStelling(spel.bord());
@@ -349,16 +355,23 @@ async function opZet(van, naar) {
 
   if (doel === 'uitspelen') {
     const voor = spel.aantalStukken(st.speler);
+    bewaarVoorTerug();
     spel.doe(zet); await speelZet(zet, anim); bord.zetStelling(spel.bord());
     st.zetten++; updateTeller();
     if (spel.mat()) return gelukt();
-    if (spel.pat()) { fout(null, 'Oei, pat! De koning kan niet meer bewegen maar staat niet schaak. Dat is remise. We beginnen opnieuw.'); await wacht(2200); return herstart(); }
+    if (spel.pat()) {
+      fout(null, 'Oei, pat! De koning kan niet bewegen maar staat niet schaak. Dat is remise. Ik zet je zet terug.');
+      bord.modus = 'geen'; await wacht(2000); return zetTerug(false);
+    }
     bord.modus = 'geen';
     await wacht(450);
     const antw = kiesVerdediging(spel);
     if (antw) { spel.doe(antw); await speelZet(antw); bord.zetStelling(spel.bord()); }
     bord.modus = 'zet';
-    if (spel.aantalStukken(st.speler) < voor) { fout(antw && antw.to, 'Oei, je stuk werd geslagen. Hou je stukken gedekt. We beginnen opnieuw.'); await wacht(2200); return herstart(); }
+    if (spel.aantalStukken(st.speler) < voor) {
+      fout(antw && antw.to, 'Oei, je stuk werd geslagen. Hou je stukken gedekt. Ik zet het terug.');
+      bord.modus = 'geen'; await wacht(2000); return zetTerug(false);
+    }
     if (it.maxZetten && st.zetten >= it.maxZetten) {
       $('#feedback').textContent = 'Dat duurt lang. Bekijk de tip en probeer opnieuw.';
       $('#feedback').className = 'feedback info';
@@ -368,10 +381,28 @@ async function opZet(van, naar) {
   }
 }
 
+// ---------- zet terug (uitspelen en sla alles) ----------
+function bewaarVoorTerug() {
+  st.geschiedenis.push({ fen: spel.fen(), zetten: st.zetten });
+  zetKnoppen();
+}
+
+function zetTerug(doorKind = true) {
+  const vorig = st.geschiedenis.pop();
+  if (!vorig || st.klaar) return;
+  spel = new Spel(vorig.fen);
+  st.zetten = vorig.zetten;
+  if (doorKind) st.hint = true; // zelf terugzetten telt als hulp: maximaal 2 sterren
+  bord.modus = 'zet';
+  bord.kleurAanZet = st.speler;
+  tekenStelling(); updateTeller(); zetKnoppen();
+  if (doorKind) { $('#feedback').textContent = 'Zet teruggezet. Probeer iets anders.'; $('#feedback').className = 'feedback info'; }
+}
+
 function herstart() {
   const f = st.fouten, h = st.hint, o = st.oplossing;
   spel = new Spel(st.it.fen);
-  Object.assign(st, { ply: 0, eigenZetten: 0, zetten: 0, fouten: f, hint: h, oplossing: o });
+  Object.assign(st, { ply: 0, eigenZetten: 0, zetten: 0, fouten: f, hint: h, oplossing: o, geschiedenis: [] });
   bord.modus = 'zet';
   tekenStelling(); updateTeller(); zetKnoppen();
 }

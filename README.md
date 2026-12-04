@@ -20,6 +20,7 @@ omdat de browser dan geen JSON-bestanden mag inlezen.
 |---|---|
 | `index.html` | Startpagina met de schaakkaart |
 | `missie.html` | Speelscherm, kiest de missie via `?m=level1/naam` |
+| `instellingen.html` | Naam, lettertype, grootte, geluid en voortgang overzetten |
 | `js/` | Engine: bord, regels, oefeningen, tegenstander, voortgang, Storm, geluid |
 | `content/index.json` | Welke missies er in elke wereld zitten |
 | `content/level1..3/` | Eén JSON-bestand per missie |
@@ -69,9 +70,21 @@ Een stelling maak je makkelijk op https://lichess.org/editor: zet de stukken, ko
 - **slaalles**: één stuk slaat alle stukken van de tegenstander, die niet bewegen. Met `maxZetten` voor 3 sterren.
 - **uitspelen**: een gewonnen stelling uitspelen tegen de computer tot mat. Met `maxZetten` als richtwaarde.
 
+## Instellingen en voortgang overzetten
+
+Via het tandwiel rechtsboven: naam, lettertype (standaard, extra leesbaar of dyslexievriendelijk),
+lettergrootte en geluid. De voortgang wordt na elke oefening automatisch bewaard op het toestel.
+
+Naar een ander toestel overzetten kan op twee manieren:
+
+1. **Bestand**: tik op "Voortgang bewaren", stuur het bestand door (bv. via mail) en kies het op het andere toestel bij "Bestand kiezen".
+2. **Code**: tik op "Maak code" en "Kopieer code", stuur de tekst naar jezelf (bv. via WhatsApp) en plak hem op het andere toestel bij "Code laden".
+
+Kies daarna "Samenvoegen": van elke opdracht blijft het beste resultaat van beide toestellen bewaard.
+
 ## Sterren en XP
 
-3 sterren zonder fout of hint, 2 met een fout of hint, 1 na "Toon oplossing". Elke ster is 10 XP.
+3 sterren zonder fout of hint, 2 met een fout, hint of "Zet terug", 1 na "Toon oplossing". Elke ster is 10 XP.
 Een missie is voltooid als alle opdrachten behalve de bonus gedaan zijn.
 De volgende missie gaat open bij `minSterren` (standaard 60% van de sterren uit oefenen en mix).
 
@@ -79,4 +92,6 @@ De volgende missie gaat open bij `minSterren` (standaard 60% van de sterren uit 
 
 - chess.js: BSD 2-Clause, zie `vendor/chess.js.LICENSE`
 - Stukken: cburnett-ontwerp, overgenomen uit react-chessboard (MIT), zie `assets/stukken/`
+- OpenDyslexic: Bitstream Vera-licentie, zie `assets/fonts/LICENSE-OpenDyslexic.txt`
+- Atkinson Hyperlegible: SIL Open Font License, zie `assets/fonts/`
 - Logo en Storm: eigen ontwerp

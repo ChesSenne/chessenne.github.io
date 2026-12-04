@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instellingen | ChesSenne</title>
+  <link rel="icon" href="assets/logo/icoon-96.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1B3A8C">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="kop">
+    <a class="terug" href="index.html">&#8592; Kaart</a>
+    <h1>Instellingen</h1>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm">&#9974;</button>
+  </header>
+  <main class="instel">
+
+    <section class="kaart">
+      <h2>Jouw naam</h2>
+      <p class="uitleg">Storm begroet je dan met je naam.</p>
+      <input class="veldinvoer" id="naam" type="text" maxlength="20" autocomplete="off" placeholder="Bv. Senne">
+    </section>
+
+    <section class="kaart">
+      <h2>Lettertype</h2>
+      <p class="uitleg">Kies het lettertype dat voor jou het makkelijkst leest.</p>
+      <div class="rij" id="lettertype">
+        <button class="keuzeknop" data-waarde="standaard">Standaard</button>
+        <button class="keuzeknop lees" data-waarde="leesbaar">Extra leesbaar</button>
+        <button class="keuzeknop dys" data-waarde="dyslexie">Dyslexievriendelijk</button>
+      </div>
+    </section>
+
+    <section class="kaart">
+      <h2>Lettergrootte</h2>
+      <div class="rij" id="grootte">
+        <button class="keuzeknop" data-waarde="100">Normaal</button>
+        <button class="keuzeknop" data-waarde="115" style="font-size:1.15rem">Groot</button>
+        <button class="keuzeknop" data-waarde="130" style="font-size:1.3rem">Extra groot</button>
+      </div>
+    </section>
+
+    <section class="kaart">
+      <h2>Geluid</h2>
+      <div class="rij" id="geluidKeuze">
+        <button class="keuzeknop" data-waarde="aan">&#128266; Aan</button>
+        <button class="keuzeknop" data-waarde="uit">&#128263; Uit</button>
+      </div>
+    </section>
+
+    <section class="kaart" id="voortgang">
+      <h2>Voortgang</h2>
+      <p class="uitleg">Je voortgang wordt na elke oefening automatisch bewaard op dit toestel.</p>
+      <p class="info-klein" id="status"></p>
+
+      <h3>Bewaren als bestand</h3>
+      <p class="info-klein">Handig als reservekopie, of om naar een ander toestel te sturen (bv. via mail).</p>
+      <div class="rij"><button class="knop" id="bewaarBestand">&#11015; Voortgang bewaren</button></div>
+
+      <h3>Laden uit een bestand</h3>
+      <div class="rij">
+        <button class="knop" id="kiesBestand">&#11014; Bestand kiezen</button>
+        <input type="file" id="bestand" accept="application/json,.json" hidden>
+      </div>
+
+      <h3>Overzetten met een code</h3>
+      <p class="info-klein">Zonder bestand: maak hier een code, stuur die naar jezelf (bv. via WhatsApp of mail) en plak hem op het andere toestel.</p>
+      <div class="rij"><button class="knop" id="maakCode">Maak code</button><button class="knop" id="kopieerCode" hidden>&#128203; Kopieer code</button></div>
+      <textarea class="veldinvoer" id="code" placeholder="Plak hier een code die begint met CS1:" spellcheck="false"></textarea>
+      <div class="rij" style="margin-top:10px"><button class="knop hoofd" id="leesCodeKnop">Code laden</button></div>
+
+      <div class="bevestig" id="importKeuze" hidden>
+        <p style="margin:0 0 10px"><strong id="importInfo"></strong></p>
+        <div class="rij">
+          <button class="knop hoofd" id="doeSamen">Samenvoegen (aangeraden)</button>
+          <button class="knop" id="doeVervang">Vervangen</button>
+          <button class="knop" id="doeAnnuleer">Annuleren</button>
+        </div>
+        <p class="info-klein">Samenvoegen houdt van elke opdracht het beste resultaat van beide toestellen. Vervangen gooit de voortgang op dit toestel weg.</p>
+      </div>
+      <p class="melding" id="melding" role="status"></p>
+    </section>
+
+    <section class="kaart">
+      <h2>Opnieuw beginnen</h2>
+      <p class="uitleg">Wist alle sterren, XP en badges op dit toestel. Je instellingen blijven.</p>
+      <button class="knop gevaar" id="wis">Alles wissen</button>
+      <div class="bevestig" id="wisBevestig" hidden>
+        <p style="margin:0 0 10px"><strong>Zeker? Dit kan je niet ongedaan maken. Bewaar eerst je voortgang als bestand.</strong></p>
+        <div class="rij">
+          <button class="knop gevaar hoofd" id="wisJa">Ja, alles wissen</button>
+          <button class="knop" id="wisNee">Nee, toch niet</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="info-klein">ChesSenne gebruikt geen login en stuurt niets door. Alles blijft op dit toestel.</p>
+  </main>
+  <script type="module" src="js/instellingen.js"></script>
+</body>
+</html>

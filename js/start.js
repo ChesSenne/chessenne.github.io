@@ -1,6 +1,6 @@
 // ChesSenne: startpagina met de schaakkaart van de drie werelden.
 import * as V from './voortgang.js';
-import { laadStorm, zeg } from './storm.js';
+import { laadStorm, zeg, zin } from './storm.js';
 import { initAlgemeen, toast } from './algemeen.js';
 
 const $ = (s) => document.querySelector(s);
@@ -9,7 +9,8 @@ const ONTGRENDEL_DEEL = 0.6; // standaard: 60% van de sterren uit de vorige miss
 async function start() {
   initAlgemeen();
   await laadStorm();
-  zeg($('#ballon'), 'start');
+  const naam = V.instelling('naam');
+  zeg($('#ballon'), 'start', naam ? `Hoi ${naam}! ${zin('start')}` : undefined);
   let index;
   try { index = await (await fetch('content/index.json')).json(); } catch { index = { werelden: [] }; }
   // missiegegevens laden om sterren en minimum te kennen
@@ -26,13 +27,6 @@ async function start() {
   }
   teken(index);
   $('#bewaarKnop').addEventListener('click', () => V.exporteer());
-  $('#laadKnop').addEventListener('click', () => $('#laadBestand').click());
-  $('#laadBestand').addEventListener('change', async (e) => {
-    const f = e.target.files[0]; if (!f) return;
-    try { await V.importeer(f); toast('Voortgang geladen!'); teken(index); }
-    catch { toast('Dat bestand kon ik niet lezen.'); }
-    e.target.value = '';
-  });
 }
 
 function teken(index) {
