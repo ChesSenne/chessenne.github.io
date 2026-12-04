@@ -48,6 +48,19 @@ export class Spel {
 
   terug() { return this.c.undo(); }
 
+  // Een stuk neerzetten of weghalen (voor "plaats een stuk"). letter: FEN-letter, hoofdletter = wit.
+  plaats(veld, letter) {
+    const kleur = letter === letter.toUpperCase() ? 'w' : 'b';
+    const ok = this.c.put({ type: letter.toLowerCase(), color: kleur }, veld);
+    this.echt = heeftBeideKoningen(this.c.fen());
+    return ok;
+  }
+
+  verwijder(veld) { const s = this.c.remove(veld); this.echt = heeftBeideKoningen(this.c.fen()); return s; }
+
+  // Alleen het stukkengedeelte van de FEN, om stellingen te vergelijken.
+  stand() { return this.c.fen().split(' ')[0]; }
+
   // Zet de beurt terug naar een kleur (voor oefeningen waar de andere kant niet zet).
   geefBeurt(kleur) {
     const d = this.c.fen().split(' ');

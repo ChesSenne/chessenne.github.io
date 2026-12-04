@@ -1,0 +1,575 @@
+{
+ "id": "L1-M02",
+ "level": 1,
+ "titel": "De toren en de loper",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M02-U1",
+     "type": "zet",
+     "doel": "veld",
+     "doelveld": "a8",
+     "oplossing": [
+      "a1a8"
+     ],
+     "titel": "De toren rijdt rechtdoor",
+     "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+     "pijlen": [
+      [
+       "a1",
+       "a8",
+       "blauw"
+      ]
+     ],
+     "uitleg": "De toren beweegt in rechte lijnen: vooruit, achteruit en opzij. Zo ver als hij wil.",
+     "opdracht": "Zet de toren op a8.",
+     "na": "In één zet helemaal naar boven."
+    },
+    {
+     "id": "L1-M02-U2",
+     "type": "velden",
+     "titel": "14 velden",
+     "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+     "velden": "auto:d4",
+     "uitleg": "Vanaf elk veld kan een toren 14 velden bereiken, op een leeg bord.",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Boven, onder, links en rechts."
+     ],
+     "na": "14 velden!"
+    },
+    {
+     "id": "L1-M02-U3",
+     "type": "zet",
+     "doel": "veld",
+     "doelveld": "h6",
+     "oplossing": [
+      "c1h6"
+     ],
+     "titel": "De loper gaat schuin",
+     "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+     "pijlen": [
+      [
+       "c1",
+       "h6",
+       "blauw"
+      ]
+     ],
+     "uitleg": "De loper beweegt schuin, over de diagonalen. Ook zo ver als hij wil.",
+     "opdracht": "Zet de loper op h6.",
+     "na": "Schuin omhoog, in één zet."
+    },
+    {
+     "id": "L1-M02-U4",
+     "type": "keuze",
+     "titel": "Altijd dezelfde kleur",
+     "fen": "8/8/8/8/8/8/8/2B5 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "c1"
+      ]
+     },
+     "uitleg": "Een loper die op een donker veld staat, blijft altijd op donkere velden. Daarom heeft elke speler een lichte en een donkere loper.",
+     "opdracht": "Deze loper staat op een donker veld. Kan hij ooit op een licht veld komen?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. Schuin gaan houdt je altijd op dezelfde kleur."
+    },
+    {
+     "id": "L1-M02-U5",
+     "type": "zet",
+     "doel": "slaan",
+     "doelveld": "f4",
+     "oplossing": [
+      "d4f4"
+     ],
+     "titel": "Niet springen, wel slaan",
+     "fen": "8/8/3P4/8/3R1p2/8/8/8 w - - 0 1",
+     "uitleg": "Toren en loper kunnen niet over stukken springen. Een eigen stuk houdt ze tegen. Een stuk van de tegenstander mogen ze slaan.",
+     "opdracht": "Sla de zwarte pion.",
+     "na": "Raak! De toren neemt de plaats van de pion in."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M02-S1",
+     "type": "zet",
+     "doel": "exact",
+     "oplossing": [
+      "a1a8",
+      "a8h8"
+     ],
+     "titel": "Samen: een hoek maken",
+     "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+     "pijlen": [
+      [
+       "a1",
+       "a8",
+       "blauw"
+      ]
+     ],
+     "pijlenPerZet": {
+      "1": [
+       [
+        "a8",
+        "h8",
+        "blauw"
+       ]
+      ]
+     },
+     "uitleg": "Volg de blauwe pijlen.",
+     "opdracht": "Breng de toren naar h8 in twee zetten.",
+     "na": "Twee rechte lijnen maken een hoek."
+    },
+    {
+     "id": "L1-M02-S2",
+     "type": "zet",
+     "doel": "exact",
+     "oplossing": [
+      "b1g1",
+      "g7g5",
+      "g1g5"
+     ],
+     "titel": "Samen: de pion loopt weg",
+     "fen": "8/6p1/8/8/8/8/8/1R6 w - - 0 1",
+     "pijlen": [
+      [
+       "b1",
+       "g1",
+       "blauw"
+      ]
+     ],
+     "pijlenPerZet": {
+      "2": [
+       [
+        "g1",
+        "g5",
+        "blauw"
+       ]
+      ]
+     },
+     "uitleg": "Nu speelt zwart mee. De pion probeert weg te lopen. Jij volgt hem met de toren.",
+     "opdracht": "Zet je toren op g1, onder de pion.",
+     "na": "Gevangen!"
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P6-D1",
+     "type": "velden",
+     "titel": "Waar kan de toren naartoe?",
+     "fen": "8/8/8/8/1R6/8/8/8 w - - 0 1",
+     "velden": "auto:b4",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot aan de rand van het bord."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p6 (181528), diagram 1",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P6-D2",
+     "type": "velden",
+     "titel": "Waar kan de loper naartoe?",
+     "fen": "8/3b4/8/8/8/8/8/8 w - - 0 1",
+     "velden": "auto:d7",
+     "opdracht": "Klik alle velden aan waar de loper naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot aan de rand van het bord."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p6 (181528), diagram 2",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P6-D7",
+     "type": "velden",
+     "titel": "Waar kan de toren naartoe?",
+     "fen": "7r/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": "auto:h8",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot aan de rand van het bord."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p6 (181528), diagram 7",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P6-D11",
+     "type": "velden",
+     "titel": "Waar kan de toren naartoe?",
+     "fen": "8/8/8/8/8/8/7R/8 w - - 0 1",
+     "velden": "auto:h2",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot aan de rand van het bord."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p6 (181528), diagram 11",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M02-O1",
+     "type": "velden",
+     "titel": "Met stukken in de weg",
+     "fen": "8/8/8/1P6/8/8/1R3n2/8 w - - 0 1",
+     "velden": "auto:b2",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Vergeet het veld niet waar hij kan slaan.",
+     "hints": [
+      "Je eigen pion op b5 houdt je tegen.",
+      "Het paard op f2 mag je slaan: dat veld telt mee."
+     ],
+     "niveau": 2
+    },
+    {
+     "id": "L1-M02-O2",
+     "type": "velden",
+     "titel": "De loper in de drukte",
+     "fen": "8/6p1/1P6/8/3B4/8/1n6/8 w - - 0 1",
+     "velden": "auto:d4",
+     "opdracht": "Klik alle velden aan waar de loper naartoe kan.",
+     "hints": [
+      "Een eigen stuk mag je niet slaan."
+     ],
+     "niveau": 2
+    },
+    {
+     "id": "L1-M02-O3",
+     "type": "keuze",
+     "titel": "Kan het?",
+     "fen": "q7/8/8/8/P7/8/8/R7 w - - 0 1",
+     "opdracht": "Kan de witte toren de zwarte dame slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. Je eigen pion op a4 staat in de weg.",
+     "niveau": 2
+    },
+    {
+     "id": "L1-M02-O4",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/3p4/8/8/p2p4/8/8/R7 w - - 0 1",
+     "maxZetten": 3,
+     "oplossing": [
+      "a1a4",
+      "a4d4",
+      "d4d7"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je toren. Ze bewegen niet. Lukt het in 3 zetten?",
+     "hints": [
+      "Begin met de pion op dezelfde lijn."
+     ],
+     "niveau": 2
+    },
+    {
+     "id": "L1-M02-G-sla-1",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/8/8/8/4B1p1/5p2/4p3/8 w - - 0 1",
+     "maxZetten": 3,
+     "oplossing": [
+      "e4f3",
+      "f3g4",
+      "g4e2"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je loper. De pionnen bewegen niet. Lukt het in 3 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M02-G-sla-2",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/8/8/6p1/7p/6p1/3B4/8 w - - 0 1",
+     "maxZetten": 3,
+     "oplossing": [
+      "d2g5",
+      "g5h4",
+      "h4g3"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je loper. De pionnen bewegen niet. Lukt het in 3 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M02-G-kan-1",
+     "type": "keuze",
+     "titel": "Kan het?",
+     "fen": "8/8/1B6/8/3N4/5b2/8/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "b6"
+      ],
+      "rood": [
+       "f3"
+      ]
+     },
+     "opdracht": "Kan de witte loper de zwarte loper slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee, dat kan niet. Kijk hoe dit stuk beweegt, en of er iets in de weg staat.",
+     "hints": [
+      "Volg de looprichtingen van je stuk."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M02-G-kan-2",
+     "type": "keuze",
+     "titel": "Kan het?",
+     "fen": "8/3BP3/8/2n5/8/8/8/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "d7"
+      ],
+      "rood": [
+       "c5"
+      ]
+     },
+     "opdracht": "Kan de witte loper het zwarte paard slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee, dat kan niet. Kijk hoe dit stuk beweegt, en of er iets in de weg staat.",
+     "hints": [
+      "Volg de looprichtingen van je stuk."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M02-G-ber-1",
+     "type": "velden",
+     "titel": "Waar kan de toren naartoe?",
+     "fen": "8/8/8/8/8/2R3n1/6p1/8 w - - 0 1",
+     "velden": "auto:c3",
+     "uitleg": "Let op: eigen stukken houden je tegen, stukken van zwart mag je slaan.",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot je de rand of een ander stuk raakt."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M02-G-ber-2",
+     "type": "velden",
+     "titel": "Waar kan de toren naartoe?",
+     "fen": "8/8/7b/8/8/8/p2R4/8 w - - 0 1",
+     "velden": "auto:d2",
+     "uitleg": "Let op: eigen stukken houden je tegen, stukken van zwart mag je slaan.",
+     "opdracht": "Klik alle velden aan waar de toren naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot je de rand of een ander stuk raakt."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P3-D3-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/8/3B4/6n1/8/2N5/8 w - - 0 1",
+     "veld": "d5",
+     "markeer": {
+      "oranje": [
+       "d5"
+      ]
+     },
+     "opdracht": "Op welk veld staat de witte loper?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 3",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D9-1",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/2n5/6r1/1R6/8/8/8 w - - 0 1",
+     "veld": "g5",
+     "markeer": {
+      "oranje": [
+       "g5"
+      ]
+     },
+     "opdracht": "Op welk veld staat de zwarte toren?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M02-M1",
+     "type": "keuze",
+     "titel": "Hoeveel velden?",
+     "fen": "8/8/8/8/8/8/8/R7 w - - 0 1",
+     "opdracht": "Hoeveel velden kan de toren in de hoek bereiken?",
+     "keuzes": [
+      "7",
+      "14",
+      "16"
+     ],
+     "juist": 1,
+     "waarom": "14: zeven omhoog en zeven opzij.",
+     "niveau": 1
+    },
+    {
+     "id": "L1-M02-M2",
+     "type": "zet",
+     "doel": "slaan",
+     "doelveld": "g3",
+     "oplossing": [
+      "c3g3"
+     ],
+     "titel": "Wat kan je slaan?",
+     "fen": "2r5/8/2P5/8/8/2R3p1/8/8 w - - 0 1",
+     "opdracht": "Sla een zwart stuk met je toren.",
+     "fouttekst": "Bijna! Wat staat er tussen jouw toren en de zwarte toren?",
+     "niveau": 2
+    },
+    {
+     "id": "L1-M02-G-mix-1",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/2R1p3/p3p2p/8/8/8/8/8 w - - 0 1",
+     "maxZetten": 4,
+     "oplossing": [
+      "c7e7",
+      "e7e6",
+      "e6h6",
+      "h6a6"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je toren. De pionnen bewegen niet. Lukt het in 4 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M02-B1",
+     "type": "slaalles",
+     "titel": "De grote ronde",
+     "fen": "R1p5/8/6p1/8/8/2p3p1/8/8 w - - 0 1",
+     "maxZetten": 4,
+     "oplossing": [
+      "a8c8",
+      "c8c3",
+      "c3g3",
+      "g3g6"
+     ],
+     "opdracht": "Sla alle pionnen. Lukt het in 4 zetten?",
+     "niveau": 3
+    },
+    {
+     "id": "L1-M02-G-bon-1",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/1p6/p7/5p2/8/3p3B/6p1/8 w - - 0 1",
+     "maxZetten": 5,
+     "oplossing": [
+      "h3f5",
+      "f5d3",
+      "d3a6",
+      "a6b7",
+      "b7g2"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je loper. De pionnen bewegen niet. Lukt het in 5 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M02-G-bon-2",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/8/6p1/1B5p/6p1/8/2p1p3/8 w - - 0 1",
+     "maxZetten": 5,
+     "oplossing": [
+      "b5e2",
+      "e2g4",
+      "g4h5",
+      "h5g6",
+      "g6c2"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je loper. De pionnen bewegen niet. Lukt het in 5 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "bereik",
+    "stukken": "RB",
+    "gewicht": 3
+   },
+   {
+    "soort": "slaalles",
+    "stukken": "RB",
+    "gewicht": 2
+   },
+   {
+    "soort": "kansla",
+    "stukken": "RB",
+    "gewicht": 1
+   }
+  ]
+ }
+}

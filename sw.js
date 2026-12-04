@@ -1,10 +1,10 @@
 // ChesSenne: eenvoudige service worker. Na het eerste bezoek werkt alles offline.
 // Verhoog VERSIE bij elke nieuwe oplevering, dan haalt de app de nieuwe bestanden op.
-const VERSIE = 'chessenne-v4';
+const VERSIE = 'chessenne-v5';
 const KERN = [
   './', 'index.html', 'missie.html', 'instellingen.html', 'css/app.css',
-  'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/missie.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
-  'vendor/chess.js', 'content/index.json', 'content/storm.json', 'content/level1/demo-toren.json',
+  'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/generatoren.js', 'js/missie.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
+  'vendor/chess.js', 'content/index.json', 'content/storm.json', 'content/level1/m01-bord.json', 'content/level1/m02-toren-loper.json', 'content/level1/m03-dame-koning-paard.json', 'content/level1/m04-aanvallen.json',
   'assets/logo/logo.png', 'assets/iconen.svg',
   'assets/fonts/figtree-latin-400-normal.woff2', 'assets/fonts/figtree-latin-500-normal.woff2', 'assets/fonts/figtree-latin-600-normal.woff2', 'assets/fonts/figtree-latin-700-normal.woff2', 'assets/fonts/figtree-latin-800-normal.woff2', 'assets/logo/storm.png', 'assets/logo/icoon-96.png', 'assets/logo/icoon-192.png',
   'assets/fonts/OpenDyslexic-Regular.woff', 'assets/fonts/OpenDyslexic-Bold.woff',

@@ -1,0 +1,1037 @@
+{
+ "id": "L1-M01",
+ "level": 1,
+ "titel": "Het bord",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M01-U1",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "64 velden",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "a1"
+     ],
+     "uitleg": "Het schaakbord heeft 64 velden: 8 rijen en 8 lijnen. Links onderaan ligt altijd een donker veld. Dat veld heet a1.",
+     "opdracht": "Klik op veld a1.",
+     "na": "Juist! a1 is het hoekje links onderaan."
+    },
+    {
+     "id": "L1-M01-U2",
+     "type": "velden",
+     "titel": "Een lijn",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "e1",
+      "e2",
+      "e3",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+     ],
+     "pijlen": [
+      [
+       "e1",
+       "e8",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Een lijn loopt van onder naar boven. Lijnen hebben een letter: van a tot h.",
+     "opdracht": "Klik alle velden van de e-lijn aan. Druk dan op Controleer.",
+     "na": "Alle velden van die lijn beginnen met e."
+    },
+    {
+     "id": "L1-M01-U3",
+     "type": "velden",
+     "titel": "Een rij",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "a4",
+      "b4",
+      "c4",
+      "d4",
+      "e4",
+      "f4",
+      "g4",
+      "h4"
+     ],
+     "pijlen": [
+      [
+       "a4",
+       "h4",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Een rij loopt van links naar rechts. Rijen hebben een cijfer: van 1 tot 8.",
+     "opdracht": "Klik alle velden van de 4de rij aan. Druk dan op Controleer.",
+     "na": "Alle velden van die rij eindigen op 4."
+    },
+    {
+     "id": "L1-M01-U4",
+     "type": "velden",
+     "titel": "Een diagonaal",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "a1",
+      "b2",
+      "c3",
+      "d4",
+      "e5",
+      "f6",
+      "g7",
+      "h8"
+     ],
+     "pijlen": [
+      [
+       "a1",
+       "h8",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Een diagonaal loopt schuin. Alle velden ervan hebben dezelfde kleur. De langste diagonalen hebben 8 velden.",
+     "opdracht": "Klik de lange diagonaal van a1 naar h8 aan. Druk dan op Controleer.",
+     "na": "a1, b2, c3... Letter en cijfer gaan samen omhoog."
+    },
+    {
+     "id": "L1-M01-U5",
+     "type": "benoem",
+     "titel": "Een veld benoemen",
+     "fen": "8/8/8/3R4/8/8/8/8 w - - 0 1",
+     "veld": "d5",
+     "markeer": {
+      "oranje": [
+       "d5"
+      ]
+     },
+     "uitleg": "De naam van een veld: eerst de letter (kijk naar beneden), dan het cijfer (kijk opzij).",
+     "opdracht": "Op welk veld staat de toren? Tik de letter en het cijfer aan.",
+     "na": "d5: eerst de letter, dan het cijfer."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M01-S1",
+     "type": "plaats",
+     "titel": "De koning en de dame",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB2BNR w KQkq - 0 1",
+     "stukken": [
+      "Q",
+      "K"
+     ],
+     "doelStand": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "toon": [
+      "d1",
+      "e1"
+     ],
+     "uitleg": "In de beginstand staat de dame op haar eigen kleur: de witte dame op het witte veld d1. De koning staat ernaast op e1.",
+     "opdracht": "Zet de witte dame en de witte koning op hun plaats.",
+     "hints": [
+      "De dame op d1, de koning op e1."
+     ],
+     "na": "Dame op haar kleur, koning ernaast."
+    },
+    {
+     "id": "L1-M01-S2",
+     "type": "plaats",
+     "titel": "De zwarte dame",
+     "fen": "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "stukken": [
+      "q"
+     ],
+     "doelStand": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "toon": [
+      "d8"
+     ],
+     "uitleg": "Zwart zit tegenover jou. Ook de zwarte dame staat op haar eigen kleur: het donkere veld d8.",
+     "opdracht": "Zet de zwarte dame op haar plaats.",
+     "hints": [
+      "Recht tegenover de witte dame."
+     ],
+     "na": "Zie je? De twee dames kijken elkaar aan."
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-M01-O1",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "Vind het veld",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "h1"
+     ],
+     "opdracht": "Klik op veld h1.",
+     "niveau": 1
+    },
+    {
+     "id": "L1-M01-O2",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "Vind het veld",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "a8"
+     ],
+     "opdracht": "Klik op veld a8.",
+     "niveau": 1
+    },
+    {
+     "id": "L1-M01-O3",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "Vind het veld",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "e4"
+     ],
+     "opdracht": "Klik op veld e4.",
+     "niveau": 2,
+     "hints": [
+      "Zoek de e onderaan en ga 4 velden omhoog."
+     ]
+    },
+    {
+     "id": "L1-M01-O4",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "Vind het veld",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "c6"
+     ],
+     "opdracht": "Klik op veld c6.",
+     "niveau": 2
+    },
+    {
+     "id": "L1-P3-D1-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "Q7/8/2r5/8/8/5N2/8/8 w - - 0 1",
+     "veld": "c6",
+     "markeer": {
+      "oranje": [
+       "c6"
+      ]
+     },
+     "opdracht": "Op welk veld staat de zwarte toren?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 1",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D11-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/8/7Q/8/2K5/4r3/8 w - - 0 1",
+     "veld": "h5",
+     "markeer": {
+      "oranje": [
+       "h5"
+      ]
+     },
+     "opdracht": "Op welk veld staat de witte dame?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p3 (181516), diagram 11",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D4-3",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/8/2p4P/8/8/1K6/8 w - - 0 1",
+     "veld": "b2",
+     "markeer": {
+      "oranje": [
+       "b2"
+      ]
+     },
+     "opdracht": "Op welk veld staat de witte koning?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 4",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D2-3",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "6k1/4Q3/8/8/8/2R5/8/8 w - - 0 1",
+     "veld": "c3",
+     "markeer": {
+      "oranje": [
+       "c3"
+      ]
+     },
+     "opdracht": "Op welk veld staat de witte toren?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 2",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D6-1",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/8/5r2/3Q4/8/2b5/8 w - - 0 1",
+     "veld": "d4",
+     "markeer": {
+      "oranje": [
+       "d4"
+      ]
+     },
+     "opdracht": "Op welk veld staat de witte dame?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 6",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D8-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "3b4/8/4Q3/8/6N1/8/8/8 w - - 0 1",
+     "veld": "g4",
+     "markeer": {
+      "oranje": [
+       "g4"
+      ]
+     },
+     "opdracht": "Op welk veld staat het witte paard?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 8",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D10-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/1N6/4q3/8/5B2/8/8/8 w - - 0 1",
+     "veld": "e6",
+     "markeer": {
+      "oranje": [
+       "e6"
+      ]
+     },
+     "opdracht": "Op welk veld staat de zwarte dame?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 10",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M01-O5",
+     "type": "velden",
+     "titel": "De andere diagonaal",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "a8",
+      "b7",
+      "c6",
+      "d5",
+      "e4",
+      "f3",
+      "g2",
+      "h1"
+     ],
+     "opdracht": "Klik de lange diagonaal van a8 naar h1 aan. Druk dan op Controleer.",
+     "niveau": 3,
+     "hints": [
+      "Deze diagonaal heeft alleen lichte velden."
+     ]
+    },
+    {
+     "id": "L1-M01-O6",
+     "type": "keuze",
+     "titel": "Welke kleur?",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "h1"
+      ]
+     },
+     "opdracht": "Het veld rechts onderaan (h1): is dat een licht of een donker veld?",
+     "keuzes": [
+      "Licht",
+      "Donker"
+     ],
+     "juist": 0,
+     "waarom": "Licht. Onthoud: licht veld rechts onderaan.",
+     "niveau": 1
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P3-D7-1",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/5k2/3Q4/8/8/8/1K6 w - - 0 1",
+     "veld": "f6",
+     "markeer": {
+      "oranje": [
+       "f6"
+      ]
+     },
+     "opdracht": "Op welk veld staat de zwarte koning?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 7",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D9-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/8/2n5/6r1/1R6/8/8/8 w - - 0 1",
+     "veld": "b4",
+     "markeer": {
+      "oranje": [
+       "b4"
+      ]
+     },
+     "opdracht": "Op welk veld staat de witte toren?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D12-3",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/5N2/1K6/8/8/8/8/3n4 w - - 0 1",
+     "veld": "d1",
+     "markeer": {
+      "oranje": [
+       "d1"
+      ]
+     },
+     "opdracht": "Op welk veld staat het zwarte paard?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p3 (181516), diagram 12",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P3-D5-2",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/1R6/3N4/8/8/4P3/8/8 w - - 0 1",
+     "veld": "d6",
+     "markeer": {
+      "oranje": [
+       "d6"
+      ]
+     },
+     "opdracht": "Op welk veld staat het witte paard?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 5",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M01-M1",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "Vind het veld",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "f7"
+     ],
+     "opdracht": "Klik op veld f7.",
+     "niveau": 2
+    },
+    {
+     "id": "L1-M01-M2",
+     "type": "velden",
+     "enkelKlik": true,
+     "titel": "Vind het veld",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "velden": [
+      "b3"
+     ],
+     "opdracht": "Klik op veld b3.",
+     "niveau": 2
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M01-B1",
+     "type": "race",
+     "titel": "Veldenrace",
+     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+     "duur": 60,
+     "drempels": [
+      8,
+      15,
+      22
+     ],
+     "opdracht": "Klik zo snel mogelijk het veld dat bovenaan verschijnt. Haal er 8 voor 1 ster, 15 voor 2 en 22 voor 3 sterren."
+    },
+    {
+     "id": "L1-M01-B2",
+     "type": "plaats",
+     "titel": "De beginstand",
+     "fen": "8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1",
+     "stukken": [
+      "R",
+      "N",
+      "B",
+      "Q",
+      "K",
+      "B",
+      "N",
+      "R"
+     ],
+     "doelStand": "8/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1",
+     "toon": [
+      "a1",
+      "b1",
+      "c1",
+      "d1",
+      "e1",
+      "f1",
+      "g1",
+      "h1"
+     ],
+     "opdracht": "Zet alle witte stukken op de eerste rij, zoals in de beginstand.",
+     "hints": [
+      "Torens in de hoeken, dan de paarden, dan de lopers.",
+      "De dame op haar kleur (d1), de koning op e1."
+     ],
+     "niveau": 2
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [
+   {
+    "id": "L1-P3-D1-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "Q7/8/2r5/8/8/5N2/8/8 w - - 0 1",
+    "veld": "a8",
+    "markeer": {
+     "oranje": [
+      "a8"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte dame?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p3 (181516), diagram 1",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D1-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "Q7/8/2r5/8/8/5N2/8/8 w - - 0 1",
+    "veld": "f3",
+    "markeer": {
+     "oranje": [
+      "f3"
+     ]
+    },
+    "opdracht": "Op welk veld staat het witte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 1",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D2-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "6k1/4Q3/8/8/8/2R5/8/8 w - - 0 1",
+    "veld": "g8",
+    "markeer": {
+     "oranje": [
+      "g8"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte koning?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p3 (181516), diagram 2",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D2-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "6k1/4Q3/8/8/8/2R5/8/8 w - - 0 1",
+    "veld": "e7",
+    "markeer": {
+     "oranje": [
+      "e7"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte dame?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 2",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D3-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/3B4/6n1/8/2N5/8 w - - 0 1",
+    "veld": "g4",
+    "markeer": {
+     "oranje": [
+      "g4"
+     ]
+    },
+    "opdracht": "Op welk veld staat het zwarte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 3",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D3-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/3B4/6n1/8/2N5/8 w - - 0 1",
+    "veld": "d5",
+    "markeer": {
+     "oranje": [
+      "d5"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte loper?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 3",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D3-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/3B4/6n1/8/2N5/8 w - - 0 1",
+    "veld": "c2",
+    "markeer": {
+     "oranje": [
+      "c2"
+     ]
+    },
+    "opdracht": "Op welk veld staat het witte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 3",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D4-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/2p4P/8/8/1K6/8 w - - 0 1",
+    "veld": "c5",
+    "markeer": {
+     "oranje": [
+      "c5"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte pion?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 4",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D4-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/2p4P/8/8/1K6/8 w - - 0 1",
+    "veld": "h5",
+    "markeer": {
+     "oranje": [
+      "h5"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte pion?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p3 (181516), diagram 4",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D5-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/1R6/3N4/8/8/4P3/8/8 w - - 0 1",
+    "veld": "e3",
+    "markeer": {
+     "oranje": [
+      "e3"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte pion?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 5",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D5-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/1R6/3N4/8/8/4P3/8/8 w - - 0 1",
+    "veld": "b7",
+    "markeer": {
+     "oranje": [
+      "b7"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte toren?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 5",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D6-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/5r2/3Q4/8/2b5/8 w - - 0 1",
+    "veld": "f5",
+    "markeer": {
+     "oranje": [
+      "f5"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte toren?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 6",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D6-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/5r2/3Q4/8/2b5/8 w - - 0 1",
+    "veld": "c2",
+    "markeer": {
+     "oranje": [
+      "c2"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte loper?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 6",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D7-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/5k2/3Q4/8/8/8/1K6 w - - 0 1",
+    "veld": "b1",
+    "markeer": {
+     "oranje": [
+      "b1"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte koning?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p3 (181516), diagram 7",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D7-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/5k2/3Q4/8/8/8/1K6 w - - 0 1",
+    "veld": "d5",
+    "markeer": {
+     "oranje": [
+      "d5"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte dame?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 7",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D8-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "3b4/8/4Q3/8/6N1/8/8/8 w - - 0 1",
+    "veld": "d8",
+    "markeer": {
+     "oranje": [
+      "d8"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte loper?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p3 (181516), diagram 8",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D8-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "3b4/8/4Q3/8/6N1/8/8/8 w - - 0 1",
+    "veld": "e6",
+    "markeer": {
+     "oranje": [
+      "e6"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte dame?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 8",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D9-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/2n5/6r1/1R6/8/8/8 w - - 0 1",
+    "veld": "g5",
+    "markeer": {
+     "oranje": [
+      "g5"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte toren?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 9",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D9-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/2n5/6r1/1R6/8/8/8 w - - 0 1",
+    "veld": "c6",
+    "markeer": {
+     "oranje": [
+      "c6"
+     ]
+    },
+    "opdracht": "Op welk veld staat het zwarte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 9",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D10-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/1N6/4q3/8/5B2/8/8/8 w - - 0 1",
+    "veld": "f4",
+    "markeer": {
+     "oranje": [
+      "f4"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte loper?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 10",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D10-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/1N6/4q3/8/5B2/8/8/8 w - - 0 1",
+    "veld": "b7",
+    "markeer": {
+     "oranje": [
+      "b7"
+     ]
+    },
+    "opdracht": "Op welk veld staat het witte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 10",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D11-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/7Q/8/2K5/4r3/8 w - - 0 1",
+    "veld": "c3",
+    "markeer": {
+     "oranje": [
+      "c3"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte koning?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 11",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D11-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/7Q/8/2K5/4r3/8 w - - 0 1",
+    "veld": "e2",
+    "markeer": {
+     "oranje": [
+      "e2"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte toren?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 11",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D12-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/5N2/1K6/8/8/8/8/3n4 w - - 0 1",
+    "veld": "f7",
+    "markeer": {
+     "oranje": [
+      "f7"
+     ]
+    },
+    "opdracht": "Op welk veld staat het witte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 12",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D12-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/5N2/1K6/8/8/8/8/3n4 w - - 0 1",
+    "veld": "b6",
+    "markeer": {
+     "oranje": [
+      "b6"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte koning?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 12",
+    "twijfel": false
+   }
+  ],
+  "generatoren": [
+   {
+    "soort": "veldklik",
+    "gewicht": 2
+   },
+   {
+    "soort": "benoem",
+    "gewicht": 2
+   }
+  ]
+ }
+}

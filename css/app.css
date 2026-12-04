@@ -209,7 +209,8 @@ p { text-wrap: pretty; }
 .sneltoets { font-size: .65rem; color: var(--zacht); text-align: center; margin: -4px 0 0; }
 
 /* ---------- meldingen en confetti ---------- */
-.toasts { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 50; align-items: center; }
+.toasts { position: fixed; top: calc(var(--kop) + 12px); right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 50; align-items: flex-end; pointer-events: none; max-width: min(420px, calc(100vw - 32px)); }
+.toast { pointer-events: auto; }
 .toast { display: flex; align-items: center; gap: 12px; background: var(--inkt); color: #fff; padding: 12px 18px; border-radius: var(--r-klein); font-weight: 600; font-size: .85rem; box-shadow: 0 12px 30px -10px rgba(19,35,74,.6); transition: opacity .4s, transform .4s; }
 .toast.weg { opacity: 0; transform: translateY(8px); }
 .toast button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; height: 40px; padding: 0 14px; font-weight: 700; cursor: pointer; }
@@ -307,3 +308,24 @@ kbd { font-family: inherit; font-weight: 700; font-size: .75rem; background: var
 .blok-chip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .held .cijfers { align-content: stretch; }
 @media (max-width: 640px) { .blok-chip > span { display: none; } .blok-chip { align-items: center; } }
+
+/* extra oefenen, benoem, plaats, race */
+.extraKnop { display: flex; align-items: center; gap: 8px; margin: 6px 12px 8px; padding: 10px 12px; border-radius: var(--r-klein); background: var(--accent-licht); color: var(--accent-donker); font-weight: 700; font-size: .8rem; text-decoration: none; }
+.extraKnop:hover { background: #FBE3C9; }
+.benoemToon { font-size: 2rem; font-weight: 800; color: var(--inkt); letter-spacing: .1em; min-height: 1.2em; }
+.toetsen { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.knop.toets { height: 52px; padding: 0; font-size: 1.05rem; }
+.bakje { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bakstuk { width: 60px; height: 60px; border-radius: var(--r-klein); border: 1px solid var(--lijn); background: var(--papier); cursor: pointer; padding: 4px; }
+.bakstuk img { width: 100%; height: 100%; }
+.bakstuk.gekozen { border: 3px solid var(--accent); background: var(--accent-licht); }
+.race { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.raceVeld { font-size: 3rem; font-weight: 800; color: var(--inkt); line-height: 1; }
+.missies .oefenbak { font-size: .72rem; font-weight: 700; color: var(--accent-donker); text-decoration: none; padding: 2px 4px 8px 42px; display: block; }
+.missies .oefenbak:hover { text-decoration: underline; }
+.lessen { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lessenKop { font-weight: 700; color: var(--accent-donker); font-size: .78rem; margin: 10px 0 4px; }
+.les { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--lijn-zacht); }
+.les span { display: block; font-weight: 700; font-size: .9rem; }
+.les small { color: var(--zacht); font-size: .75rem; }
+.les .knop { height: 44px; font-size: .78rem; flex: none; }

@@ -6,6 +6,7 @@ import * as V from './voortgang.js';
 import { laadStorm, zeg, zin } from './storm.js';
 import { geluid, confetti } from './feest.js';
 import { initAlgemeen, toast, BADGES, wisselVolledigScherm } from './algemeen.js';
+import { volgendeExtra, valtAan } from './generatoren.js';
 
 const $ = (s) => document.querySelector(s);
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -15,12 +16,15 @@ const STUKNAAM = { p: 'pion', n: 'paard', b: 'loper', r: 'toren', q: 'dame', k: 
 
 let missie, items = [], huidig = 0, bord = null, orientatie = null, spel = null;
 let st = null; // toestand van de huidige opdracht
+let extraModus = false, extraNiveau = 1, extraReeks = 0; const extraGezien = new Set();
+let raceTimer = null;
+const STUKLETTER = { P: 'wP', N: 'wN', B: 'wB', R: 'wR', Q: 'wQ', K: 'wK', p: 'bP', n: 'bN', b: 'bB', r: 'bR', q: 'bQ', k: 'bK' };
 
 // ---------- opstart ----------
 async function start() {
   initAlgemeen();
   await laadStorm();
-  const pad = new URLSearchParams(location.search).get('m') || 'level1/demo-toren';
+  const pad = new URLSearchParams(location.search).get('m') || 'level1/m01-bord';
   if (!/^level[1-3]\/[a-z0-9-]+$/.test(pad)) { $('#opdracht').textContent = 'Deze missie bestaat niet.'; return; }
   try {
     missie = await (await fetch(`content/${pad}.json`)).json();
@@ -32,7 +36,18 @@ async function start() {
   $('#wereldNaam').textContent = WERELD[missie.level] || '';
   $('#missieTitel').textContent = missie.titel;
   items = [];
-  for (const blok of missie.blokken) for (const it of blok.items) items.push({ ...it, blok: blok.soort });
+  // Binnen oefenen, mix en bonus oplopend in moeilijkheid (niveau 1, 2, 3), zonder de volgorde binnen een niveau te verliezen.
+  for (const blok of missie.blokken) {
+    const lijst = blok.items.map((it, i) => ({ ...it, blok: blok.soort, _i: i }));
+    if (!LEREN.includes(blok.soort)) lijst.sort((a, b) => (a.niveau || 1) - (b.niveau || 1) || a._i - b._i);
+    items.push(...lijst);
+  }
+  const knopExtra = $('#extraKnop');
+  if (missie.extra) {
+    knopExtra.hidden = false;
+    knopExtra.href = `missie.html?m=${encodeURIComponent(pad)}&extra=1`;
+  }
+  if (missie.extra && new URLSearchParams(location.search).get('extra') === '1') return startExtra();
   bouwBlokken();
   bouwPunten();
   koppelKnoppen();
@@ -42,6 +57,42 @@ async function start() {
   const naam = V.instelling('naam');
   zeg($('#ballon'), 'start', naam ? `Hoi ${naam}! ${zin('start')}` : undefined);
   open(eersteOpen === -1 ? 0 : eersteOpen);
+}
+
+// ---------- extra oefenen: onbeperkt, door elkaar, met stijgend niveau ----------
+function startExtra() {
+  extraModus = true;
+  koppelKnoppen();
+  $('#blokken').innerHTML = '';
+  const s = document.createElement('span'); s.className = 'blok-chip actief';
+  const b = document.createElement('b'); b.textContent = '+';
+  const t = document.createElement('span'); t.id = 'extraTeller'; t.textContent = 'Extra oefenen';
+  s.append(b, t); $('#blokken').appendChild(s);
+  $('#blokken').style.gridTemplateColumns = '1fr';
+  $('#punten').hidden = true;
+  $('#extraKnop').hidden = true;
+  const m = V.missie(missie.id);
+  extraNiveau = Math.min(3, 1 + Math.floor(((m.extra && m.extra.opgelost) || 0) / 12));
+  toonXp();
+  zeg($('#ballon'), 'start', 'Extra oefenen! Hoe meer je oefent, hoe sterker je wordt.');
+  items = [];
+  nieuweExtra();
+}
+
+function nieuweExtra() {
+  const it = volgendeExtra(missie.extra, extraNiveau, extraGezien);
+  if (!it) return;
+  extraGezien.add(it.id);
+  items.push({ ...it, blok: 'extra' });
+  open(items.length - 1);
+}
+
+function updateExtraTeller() {
+  const m = V.missie(missie.id);
+  const e = m.extra || { opgelost: 0 };
+  const sterNaam = ['', 'makkelijk', 'gemiddeld', 'moeilijk'][extraNiveau];
+  $('#extraTeller').textContent = `Extra oefenen: ${e.opgelost} opgelost, niveau ${sterNaam}`;
+  $('#missieBalk').style.width = `${(extraReeks % 10) * 10}%`;
 }
 
 function bouwBlokken() {
@@ -58,6 +109,7 @@ function bouwBlokken() {
 }
 
 function bouwPunten() {
+  if (extraModus) return updateExtraTeller();
   const houder = $('#punten');
   houder.innerHTML = '';
   const m = V.missie(missie.id);
@@ -81,6 +133,7 @@ function bouwPunten() {
 
 function magOpenen(i) {
   const m = V.missie(missie.id);
+  if (m.vrijgegeven) return true; // les met de hand als gekend aangeduid: alles vrij te kiezen
   return i <= huidig || items.slice(0, i).every((it) => m.gedaan[it.id] || it.blok === 'bonus');
 }
 
@@ -93,6 +146,7 @@ function toonXp() {
 // ---------- een opdracht openen ----------
 function open(i) {
   huidig = i;
+  if (raceTimer) { clearInterval(raceTimer); raceTimer = null; }
   const it = items[i];
   const leren = LEREN.includes(it.blok);
   st = { it, leren, fouten: 0, hint: false, oplossing: false, klaar: false, ply: 0, eigenZetten: 0, gekozen: new Set(), begin: performance.now(), zetten: 0, geschiedenis: [] };
@@ -110,7 +164,9 @@ function open(i) {
   bord.toonStippen = it.stippen !== undefined ? it.stippen : leren;
   tekenStelling();
   bord.kleurAanZet = kleur;
-  bord.modus = it.type === 'velden' ? 'klik' : (['keuze', 'ruil'].includes(it.type) ? 'geen' : 'zet');
+  bord.modus = ['velden', 'plaats', 'race'].includes(it.type) ? 'klik' : (['keuze', 'ruil', 'benoem'].includes(it.type) ? 'geen' : 'zet');
+  st.tray = it.type === 'plaats' ? [...(it.stukken || [])] : [];
+  st.geplaatst = [];
 
   document.querySelectorAll('.blok-chip').forEach((c) => c.classList.toggle('actief', c.dataset.soort === it.blok));
   $('#itemTitel').textContent = it.titel || BLOKNAAM[it.blok];
@@ -159,6 +215,29 @@ function bouwExtra() {
     b.className = 'knop hoofd'; b.id = 'controleer'; b.textContent = 'Controleer';
     b.addEventListener('click', controleerVelden);
     extra.appendChild(b);
+  }
+  if (it.type === 'benoem') {
+    st.letter = ''; st.cijfer = '';
+    const toon = document.createElement('div'); toon.className = 'benoemToon'; toon.id = 'benoemToon'; toon.textContent = '_ _';
+    const rij1 = document.createElement('div'); rij1.className = 'toetsen';
+    const rij2 = document.createElement('div'); rij2.className = 'toetsen';
+    'abcdefgh'.split('').forEach((l) => { const b = document.createElement('button'); b.className = 'knop toets'; b.textContent = l; b.addEventListener('click', () => benoemKies(l, null)); rij1.appendChild(b); });
+    '12345678'.split('').forEach((c) => { const b = document.createElement('button'); b.className = 'knop toets'; b.textContent = c; b.addEventListener('click', () => benoemKies(null, c)); rij2.appendChild(b); });
+    extra.append(toon, rij1, rij2);
+  }
+  if (it.type === 'plaats') {
+    const bak = document.createElement('div'); bak.className = 'bakje'; bak.id = 'bakje';
+    extra.appendChild(bak); tekenBakje();
+  }
+  if (it.type === 'race') {
+    const info = document.createElement('div'); info.className = 'race'; info.id = 'race';
+    const groot = document.createElement('div'); groot.className = 'raceVeld'; groot.id = 'raceVeld'; groot.textContent = 'Klaar?';
+    const stand = document.createElement('div'); stand.className = 'teller'; stand.id = 'raceStand';
+    const rec = V.missie(missie.id).record || {};
+    stand.textContent = rec[it.id] ? `Je record: ${rec[it.id]}` : 'Nog geen record';
+    const b = document.createElement('button'); b.className = 'knop accent'; b.id = 'raceStart'; b.textContent = `Start (${it.duur || 60} seconden)`;
+    b.addEventListener('click', startRace);
+    info.append(groot, stand, b); extra.appendChild(info);
   }
   if (it.type === 'slaalles' || it.type === 'uitspelen') {
     const t = document.createElement('div');
@@ -215,6 +294,7 @@ function volgende() {
     $('#feedback').className = 'feedback info';
     return;
   }
+  if (extraModus) { if (huidig < items.length - 1) open(huidig + 1); else nieuweExtra(); return; }
   if (huidig < items.length - 1) open(huidig + 1);
   else location.href = 'index.html';
 }
@@ -251,7 +331,17 @@ function gelukt() {
   const sec = (performance.now() - st.begin) / 1000;
   let sterren = 0;
   if (!st.leren) sterren = st.oplossing ? 1 : (st.fouten > 0 || st.hint || st.teVeel) ? 2 : 3;
-  const xp = V.registreer(missie.id, st.it.id, { sterren, fouten: st.fouten, seconden: sec });
+  if (st.vasteSterren !== undefined) sterren = st.vasteSterren;
+  let xp;
+  if (extraModus) {
+    xp = V.registreerExtra(missie.id, { sterren, fouten: st.fouten, seconden: sec });
+    extraReeks++;
+    const m = V.missie(missie.id);
+    const nieuwNiveau = Math.min(3, 1 + Math.floor(m.extra.opgelost / 12));
+    if (nieuwNiveau > extraNiveau) { extraNiveau = nieuwNiveau; toast('Knap! De extra oefeningen worden nu iets moeilijker.'); }
+  } else {
+    xp = V.registreer(missie.id, st.it.id, { sterren, fouten: st.fouten, seconden: sec });
+  }
   geluid('goed');
   zeg($('#ballon'), 'goed');
   const fb = $('#feedback');
@@ -259,12 +349,12 @@ function gelukt() {
   fb.textContent = (st.it.na ? st.it.na + ' ' : '') + (sterren ? `${'★'.repeat(sterren)}${'☆'.repeat(3 - sterren)}` : '') + (xp ? `  +${xp} XP` : '');
   bord.modus = 'geen';
   bord.wisPijlen();
-  if (st.it.type === 'velden') { bord.wisMarkeringen(); bord.markeer(st.juisteVelden, 'groen'); }
+  if (st.it.type === 'velden') { bord.wisMarkeringen(); bord.markeer(st.juisteVelden || [], 'groen'); }
   controleerBadges(sterren);
   toonXp();
   zetKnoppen();
   bouwPunten();
-  controleerMissieKlaar();
+  if (!extraModus) controleerMissieKlaar();
 }
 
 function controleerBadges(sterren) {
@@ -323,6 +413,17 @@ async function opZet(van, naar) {
     if (!ok) return fout(naar);
     spel.doe(zet); await speelZet(zet, anim); bord.zetStelling(spel.bord());
     return gelukt();
+  }
+
+  if (doel === 'veiligaanval') {
+    if (zet.captured) return fout(naar, 'Hier sla je een stuk. De opdracht is: aanvallen, nog niet slaan.');
+    spel.doe(zet);
+    const aanval = valtAan(spel, naar);
+    const veilig = !spel.aangevallen(naar, 'b');
+    if (aanval && veilig) { await speelZet(zet, anim); bord.zetStelling(spel.bord()); return gelukt(); }
+    spel.terug();
+    if (!aanval) return fout(naar, 'Vanaf dat veld val je nog geen zwart stuk aan.');
+    return fout(naar, 'Je valt aan, maar daar kan zwart je stuk slaan. Zoek een veilig veld.');
   }
 
   if (doel === 'vrij') {
@@ -455,7 +556,13 @@ function juisteVelden() {
 }
 
 function opKlik(veld) {
+  if (st.it.type === 'race') return raceKlik(veld); // ook na het halen mag je je record verbeteren
   if (st.klaar) return;
+  if (st.it.type === 'plaats') return plaatsKlik(veld);
+  if (st.it.enkelKlik) {
+    if ((st.it.velden || []).includes(veld)) { st.juisteVelden = [veld]; return gelukt(); }
+    return fout(veld, `Dat is ${veld}. Zoek ${st.it.velden[0]}.`);
+  }
   if (st.gekozen.has(veld)) st.gekozen.delete(veld); else st.gekozen.add(veld);
   geluid('zet');
   tekenStelling();
@@ -510,6 +617,20 @@ async function toonOplossing() {
       st.gekozen.clear(); tekenStelling();
       return;
     }
+    if (it.type === 'benoem') {
+      $('#feedback').textContent = `Het antwoord is ${it.veld}. Tik het nu zelf in.`;
+      $('#feedback').className = 'feedback info';
+      bord.markeer([it.veld], 'groen');
+      return;
+    }
+    if (it.type === 'plaats') {
+      const doelen = it.toon || [];
+      bord.markeer(doelen, 'groen');
+      $('#feedback').textContent = it.waarom || 'Kijk naar de groene velden en probeer opnieuw.';
+      $('#feedback').className = 'feedback info';
+      return;
+    }
+    if (it.type === 'race') return;
     if (it.type === 'uitspelen') {
       const tips = it.hints || [];
       $('#hintvak').textContent = tips.join(' ');
@@ -541,5 +662,119 @@ async function toonOplossing() {
     $('#toon').disabled = false;
   }
 }
+
+// ---------- benoem het veld ----------
+function benoemKies(letter, cijfer) {
+  if (st.klaar) return;
+  if (letter) st.letter = letter;
+  if (cijfer) st.cijfer = cijfer;
+  geluid('zet');
+  $('#benoemToon').textContent = `${st.letter || '_'} ${st.cijfer || '_'}`;
+  if (st.letter && st.cijfer) {
+    const antwoord = st.letter + st.cijfer;
+    if (antwoord === st.it.veld) { $('#benoemToon').textContent = antwoord; return gelukt(); }
+    fout(antwoord, `${antwoord} is niet juist. ${st.letter === st.it.veld[0] ? 'De letter klopt al!' : st.cijfer === st.it.veld[1] ? 'Het cijfer klopt al!' : 'Kijk eerst onderaan voor de letter.'}`);
+    st.letter = ''; st.cijfer = '';
+    setTimeout(() => { if (!st.klaar) $('#benoemToon').textContent = '_ _'; }, 900);
+  }
+}
+
+// ---------- plaats een stuk ----------
+function tekenBakje() {
+  const bak = $('#bakje'); if (!bak) return;
+  bak.innerHTML = '';
+  if (!st.tray.length) return;
+  if (st.gekozenStuk === undefined || st.gekozenStuk >= st.tray.length) st.gekozenStuk = 0;
+  st.tray.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.className = 'bakstuk' + (i === st.gekozenStuk ? ' gekozen' : '');
+    b.setAttribute('aria-label', `Stuk ${i + 1}`);
+    const img = document.createElement('img'); img.src = `assets/stukken/${STUKLETTER[l]}.svg`; img.alt = '';
+    b.appendChild(img);
+    b.addEventListener('click', () => { st.gekozenStuk = i; tekenBakje(); });
+    bak.appendChild(b);
+  });
+  const t = document.createElement('span'); t.className = 'teller'; t.textContent = 'Kies een stuk en tik dan op een veld.';
+  bak.appendChild(t);
+}
+
+function plaatsKlik(veld) {
+  if (bord.stukken.has(veld)) {
+    // eigen geplaatst stuk terug in het bakje
+    const idx = st.geplaatst.findIndex((g) => g.veld === veld);
+    if (idx >= 0) { const g = st.geplaatst.splice(idx, 1)[0]; spel.verwijder(veld); st.tray.push(g.letter); tekenStelling(); tekenBakje(); }
+    return;
+  }
+  const l = st.tray[st.gekozenStuk || 0];
+  if (!l) return;
+  spel.plaats(veld, l);
+  st.geplaatst.push({ veld, letter: l });
+  st.tray.splice(st.gekozenStuk || 0, 1);
+  geluid('zet');
+  tekenStelling(); tekenBakje();
+  if (!st.tray.length) controleerPlaats();
+}
+
+function controleerPlaats() {
+  const it = st.it;
+  let ok = false;
+  if (it.doel === 'mat') { spel.geefBeurt('b'); ok = spel.mat(); }
+  else if (it.doelStand) ok = spel.stand() === it.doelStand.split(' ')[0];
+  if (ok) return gelukt();
+  const fouteVelden = it.doelStand ? st.geplaatst.filter((g) => new Spel(it.doelStand).stuk(g.veld)?.type !== g.letter.toLowerCase()).map((g) => g.veld) : st.geplaatst.map((g) => g.veld);
+  fout(fouteVelden[0], it.doel === 'mat' ? 'Dat is nog geen mat. Kan de koning nog weg of het stuk slaan?' : `${fouteVelden.length} ${fouteVelden.length === 1 ? 'stuk staat' : 'stukken staan'} nog niet goed. Ze gaan terug in het bakje.`);
+  setTimeout(() => {
+    for (const g of st.geplaatst.filter((x) => !it.doelStand || fouteVelden.includes(x.veld))) { spel.verwijder(g.veld); st.tray.push(g.letter); }
+    st.geplaatst = st.geplaatst.filter((x) => it.doelStand && !fouteVelden.includes(x.veld));
+    if (it.doel === 'mat') spel.geefBeurt('w');
+    tekenStelling(); tekenBakje();
+  }, 700);
+}
+
+// ---------- veldenrace ----------
+function startRace() {
+  const it = st.it;
+  st.raceScore = 0; st.raceEinde = performance.now() + (it.duur || 60) * 1000;
+  $('#raceStart').hidden = true;
+  nieuwRaceVeld();
+  raceTimer = setInterval(() => {
+    const rest = Math.max(0, Math.ceil((st.raceEinde - performance.now()) / 1000));
+    $('#raceStand').textContent = `Score: ${st.raceScore}   Tijd: ${rest} s`;
+    if (rest <= 0) eindeRace();
+  }, 200);
+}
+
+function nieuwRaceVeld() {
+  let v;
+  do { v = 'abcdefgh'[Math.floor(Math.random() * 8)] + (1 + Math.floor(Math.random() * 8)); } while (v === st.raceVeld);
+  st.raceVeld = v;
+  $('#raceVeld').textContent = v;
+}
+
+function raceKlik(veld) {
+  if (!raceTimer) return;
+  if (veld === st.raceVeld) { st.raceScore++; geluid('zet'); bord.markeer([veld], 'groen'); setTimeout(() => bord.wisMarkeringen(), 180); nieuwRaceVeld(); }
+  else { bord.flits(veld, 'rood'); geluid('fout'); }
+}
+
+function eindeRace() {
+  clearInterval(raceTimer); raceTimer = null;
+  const it = st.it, score = st.raceScore;
+  const d = it.drempels || [8, 15, 22];
+  st.vasteSterren = score >= d[2] ? 3 : score >= d[1] ? 2 : score >= d[0] ? 1 : 0;
+  const m = V.missie(missie.id);
+  m.record = m.record || {};
+  const nieuwRecord = !m.record[it.id] || score > m.record[it.id];
+  if (nieuwRecord) { m.record[it.id] = score; V.bewaar(); }
+  $('#raceVeld').textContent = `${score} velden`;
+  $('#raceStand').textContent = nieuwRecord ? 'Nieuw record!' : `Je record: ${m.record[it.id]}`;
+  $('#raceStart').hidden = false; $('#raceStart').textContent = 'Nog eens';
+  if (st.klaar) { V.registreer(missie.id, it.id, { sterren: st.vasteSterren, fouten: 0, seconden: it.duur || 60 }); toonXp(); bouwPunten(); return; }
+  if (st.vasteSterren === 0) { $('#feedback').textContent = `Je haalde er ${score}. Haal er ${d[0]} om deze opdracht te halen.`; $('#feedback').className = 'feedback info'; return; }
+  gelukt();
+}
+
+// Testhaak: alleen actief met ?test=1 in het adres (voor automatische tests).
+if (new URLSearchParams(location.search).get('test') === '1') window.__cs = { it: () => st.it, st: () => st, juist: () => juisteVelden() };
 
 start();

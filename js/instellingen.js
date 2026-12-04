@@ -41,8 +41,37 @@ function vraagImport(ander) {
   $('#importKeuze').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+async function toonLessen() {
+  const ul = $('#lessen');
+  let index;
+  try { index = await (await fetch('content/index.json')).json(); } catch { return; }
+  const teken = () => {
+    ul.innerHTML = '';
+    const d = V.laad();
+    for (const w of index.werelden) {
+      if (!w.missies.length) continue;
+      const kop = document.createElement('li'); kop.className = 'lessenKop'; kop.textContent = w.naam; ul.appendChild(kop);
+      for (const m of w.missies) {
+        const li = document.createElement('li'); li.className = 'les';
+        const mm = d.missies[m.id] || {};
+        const t = document.createElement('span'); t.textContent = m.titel;
+        const st = document.createElement('small');
+        st.textContent = mm.vrijgegeven ? 'Aangeduid als gekend' : mm.klaar ? 'Voltooid' : 'Nog niet voltooid';
+        const tekst = document.createElement('div'); tekst.append(t, st);
+        const b = document.createElement('button');
+        b.className = 'knop' + (mm.vrijgegeven ? '' : ' hoofd');
+        b.textContent = mm.vrijgegeven ? 'Ongedaan maken' : 'Deze les ken ik al';
+        b.addEventListener('click', () => { V.zetVrijgegeven(m.id, !mm.vrijgegeven); teken(); toonStatus(); });
+        li.append(tekst, b); ul.appendChild(li);
+      }
+    }
+  };
+  teken();
+}
+
 function start() {
   initAlgemeen();
+  toonLessen();
 
   const naam = $('#naam');
   naam.value = V.instelling('naam') || '';

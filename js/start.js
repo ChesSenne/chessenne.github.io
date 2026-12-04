@@ -27,6 +27,7 @@ async function start() {
         const d = await (await fetch(`content/${m.pad}.json`)).json();
         const verplicht = d.blokken.filter((b) => ['oefenen', 'mix'].includes(b.soort)).flatMap((b) => b.items);
         const alle = d.blokken.filter((b) => !['uitleg', 'samen'].includes(b.soort)).flatMap((b) => b.items);
+        m.heeftExtra = !!d.extra;
         m.maxSterren = alle.length * 3;
         m.minSterren = d.minSterren ?? Math.ceil(verplicht.length * 3 * ONTGRENDEL_DEEL);
       } catch { m.maxSterren = 0; m.minSterren = 0; }
@@ -71,6 +72,13 @@ function teken(index) {
         const s = document.createElement('span'); s.className = 'ster';
         s.append(svg('ster'), document.createTextNode(`${sterren}/${m.maxSterren}`));
         a.append(status, titel, s); li.appendChild(a);
+        if (m.heeftExtra) {
+          const x = document.createElement('a'); x.className = 'oefenbak';
+          x.href = `missie.html?m=${encodeURIComponent(m.pad)}&extra=1`;
+          const e = (d.missies[m.id] && d.missies[m.id].extra) || null;
+          x.textContent = e ? `Extra oefenen (${e.opgelost} opgelost)` : 'Extra oefenen';
+          li.appendChild(x);
+        }
       } else {
         const s = document.createElement('div'); s.className = 'slot';
         status.appendChild(svg('slot'));
@@ -78,7 +86,8 @@ function teken(index) {
         li.appendChild(s);
       }
       ul.appendChild(li);
-      vorigeOk = vorigeOk && klaar && sterren >= m.minSterren;
+      const vrij = !!(d.missies[m.id] && d.missies[m.id].vrijgegeven);
+      vorigeOk = vorigeOk && (vrij || (klaar && sterren >= m.minSterren));
     });
     if (!w.missies.length) {
       const li = document.createElement('li');

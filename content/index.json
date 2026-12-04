@@ -6,7 +6,26 @@
       "sub": "Stap 1: de stukken, slaan, schaak en je eerste mat",
       "badge": "pionnenkamp",
       "missies": [
-        { "pad": "level1/demo-toren", "id": "L1-DEMO", "titel": "Hoe beweegt de toren?", "demo": true }
+        {
+          "pad": "level1/m01-bord",
+          "id": "L1-M01",
+          "titel": "Het bord"
+        },
+        {
+          "pad": "level1/m02-toren-loper",
+          "id": "L1-M02",
+          "titel": "De toren en de loper"
+        },
+        {
+          "pad": "level1/m03-dame-koning-paard",
+          "id": "L1-M03",
+          "titel": "De dame, de koning en het paard"
+        },
+        {
+          "pad": "level1/m04-aanvallen",
+          "id": "L1-M04",
+          "titel": "Aanvallen en slaan"
+        }
       ]
     },
     {

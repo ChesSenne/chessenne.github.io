@@ -1,0 +1,462 @@
+{
+ "id": "L1-M04",
+ "level": 1,
+ "titel": "Aanvallen en slaan",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M04-U1",
+     "type": "velden",
+     "titel": "Wat is aanvallen?",
+     "fen": "8/1n6/8/8/1R2b3/8/8/8 w - - 0 1",
+     "velden": [
+      "b7",
+      "e4"
+     ],
+     "uitleg": "Je valt een stuk aan als je het met je volgende zet kan slaan. Bij schaken wint vaak de aanvaller.",
+     "opdracht": "Welke zwarte stukken valt de toren aan? Klik ze aan en druk op Controleer.",
+     "na": "De toren valt het paard en de loper aan."
+    },
+    {
+     "id": "L1-M04-U2",
+     "type": "zet",
+     "doel": "slaan",
+     "doelveld": "e4",
+     "oplossing": [
+      "b4e4"
+     ],
+     "titel": "Slaan",
+     "fen": "8/1n6/8/8/1R2b3/8/8/8 w - - 0 1",
+     "uitleg": "Slaan doe je door je stuk op het veld van het andere stuk te zetten. Dat stuk gaat van het bord.",
+     "opdracht": "Sla de loper.",
+     "na": "Weg is de loper!"
+    },
+    {
+     "id": "L1-M04-U3",
+     "type": "keuze",
+     "titel": "Slaan is niet verplicht",
+     "fen": "8/8/8/3q4/8/8/8/3R4 w - - 0 1",
+     "uitleg": "Je mag slaan, maar het hoeft niet. Soms is iets anders beter.",
+     "opdracht": "Moet wit de dame slaan?",
+     "keuzes": [
+      "Ja, het moet",
+      "Nee, het mag"
+     ],
+     "juist": 1,
+     "waarom": "Slaan is nooit verplicht. Maar een gratis dame laat je natuurlijk niet liggen!"
+    },
+    {
+     "id": "L1-M04-U4",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "oplossing": [
+      "a1a5"
+     ],
+     "titel": "Veilig aanvallen",
+     "fen": "8/8/8/2n5/8/8/8/R7 w - - 0 1",
+     "pijlen": [
+      [
+       "a1",
+       "a5",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Val een stuk aan vanaf een veld waar de tegenstander jou niet kan slaan. Dat heet veilig aanvallen.",
+     "opdracht": "Val het paard aan met je toren, op een veilig veld.",
+     "na": "Het paard staat aangevallen en jouw toren staat veilig."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M04-S1",
+     "type": "zet",
+     "doel": "exact",
+     "oplossing": [
+      "d1d5",
+      "b5b7",
+      "d5b7"
+     ],
+     "titel": "Samen: aanvallen en slaan",
+     "fen": "8/8/8/1r6/8/8/8/3Q4 w - - 0 1",
+     "pijlen": [
+      [
+       "d1",
+       "d5",
+       "blauw"
+      ]
+     ],
+     "pijlenPerZet": {
+      "2": [
+       [
+        "d5",
+        "b7",
+        "blauw"
+       ]
+      ]
+     },
+     "uitleg": "Eerst val je aan. Zwart vlucht, maar niet ver genoeg.",
+     "opdracht": "Zet je dame op d5. Ze valt de toren aan.",
+     "na": "Aanvallen, en dan slaan."
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-M04-G-va1-1",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/8/4b3/8/1R6/8/8 w - - 0 1",
+     "oplossing": [
+      "b3b5"
+     ],
+     "opdracht": "Zet je toren zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va1-2",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/7R/8/3p4/8/8/8 w - - 0 1",
+     "oplossing": [
+      "h6h4"
+     ],
+     "opdracht": "Zet je toren zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va2-1",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/7r/8/8/2B5/8/8 w - - 0 1",
+     "oplossing": [
+      "c3g7"
+     ],
+     "opdracht": "Zet je loper zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va2-2",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/8/5B2/8/5p2/8/8 w - - 0 1",
+     "oplossing": [
+      "f5g4"
+     ],
+     "opdracht": "Zet je loper zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va3-1",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/8/8/2N1p3/8/8/8 w - - 0 1",
+     "oplossing": [
+      "c4d6"
+     ],
+     "opdracht": "Zet je paard zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va4-1",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/8/7R/2p5/1b6/8/8 w - - 0 1",
+     "oplossing": [
+      "h5h4"
+     ],
+     "opdracht": "Zet je toren zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va4-2",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/2r5/5N2/8/8/2n5/8 w - - 0 1",
+     "oplossing": [
+      "f5e7"
+     ],
+     "opdracht": "Zet je paard zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va4-3",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/8/8/3Q4/5r2/7p/8 w - - 0 1",
+     "oplossing": [
+      "d4d5"
+     ],
+     "opdracht": "Zet je dame zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va5-1",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/2p5/6q1/8/3R4/2r5/8/8 w - - 0 1",
+     "oplossing": [
+      "d4d7"
+     ],
+     "opdracht": "Zet je toren zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-va5-2",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/rn6/7Q/8/1r6/8/8 w - - 0 1",
+     "oplossing": [
+      "h5g6"
+     ],
+     "opdracht": "Zet je dame zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-M04-G-mk-1",
+     "type": "keuze",
+     "titel": "Kan het?",
+     "fen": "8/8/6N1/5N2/2r5/8/8/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "f5"
+      ],
+      "rood": [
+       "c4"
+      ]
+     },
+     "opdracht": "Kan het witte paard de zwarte toren slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee, dat kan niet. Kijk hoe dit stuk beweegt, en of er iets in de weg staat.",
+     "hints": [
+      "Volg de looprichtingen van je stuk."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-mk-2",
+     "type": "keuze",
+     "titel": "Kan het?",
+     "fen": "8/6B1/6n1/8/8/4p3/8/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "g7"
+      ],
+      "rood": [
+       "g6"
+      ]
+     },
+     "opdracht": "Kan de witte loper het zwarte paard slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee, dat kan niet. Kijk hoe dit stuk beweegt, en of er iets in de weg staat.",
+     "hints": [
+      "Volg de looprichtingen van je stuk."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-ms-1",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/8/8/8/5p2/8/3p1p1Q/8 w - - 0 1",
+     "maxZetten": 3,
+     "oplossing": [
+      "h2f2",
+      "f2f4",
+      "f4d2"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je dame. De pionnen bewegen niet. Lukt het in 3 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-ms-2",
+     "type": "slaalles",
+     "titel": "Sla ze allemaal",
+     "fen": "8/8/2Q5/8/p7/8/2p2p2/8 w - - 0 1",
+     "maxZetten": 3,
+     "oplossing": [
+      "c6a4",
+      "a4c2",
+      "c2f2"
+     ],
+     "opdracht": "Sla alle zwarte pionnen met je dame. De pionnen bewegen niet. Lukt het in 3 zetten?",
+     "hints": [
+      "Zoek eerst een pion die je meteen kan slaan.",
+      "Denk vooruit: van welk veld kan je de volgende pion pakken?"
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-P3-D10-3",
+     "type": "benoem",
+     "titel": "Benoem het veld",
+     "fen": "8/1N6/4q3/8/5B2/8/8/8 w - - 0 1",
+     "veld": "b7",
+     "markeer": {
+      "oranje": [
+       "b7"
+      ]
+     },
+     "opdracht": "Op welk veld staat het witte paard?",
+     "hints": [
+      "Eerst de letter onderaan, dan het cijfer opzij."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p3 (181516), diagram 10",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M04-G-bon-1",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/8/4p3/6n1/8/2N3p1/8/8 w - - 0 1",
+     "oplossing": [
+      "c3e2"
+     ],
+     "opdracht": "Zet je paard zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-bon-2",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/7R/4n3/6q1/8/8/2p5/8 w - - 0 1",
+     "oplossing": [
+      "h7h2"
+     ],
+     "opdracht": "Zet je toren zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M04-G-bon-3",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/p6r/8/8/3R4/8/6b1/8 w - - 0 1",
+     "oplossing": [
+      "d4g4"
+     ],
+     "opdracht": "Zet je toren zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "valaan",
+    "stukken": "RBQN",
+    "gewicht": 3
+   },
+   {
+    "soort": "kansla",
+    "stukken": "RBQN",
+    "gewicht": 1
+   },
+   {
+    "soort": "slaalles",
+    "stukken": "RBQN",
+    "gewicht": 1
+   }
+  ],
+  "noot": "De oefeningen Val veilig aan (werkboek p9) en Aanval bedenken (p12) komen erbij na de nieuwe foto's."
+ }
+}

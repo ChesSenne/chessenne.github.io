@@ -56,12 +56,33 @@ export function registreer(missieId, itemId, { sterren, fouten, seconden }) {
   return nieuwXp;
 }
 
+// Extra oefenen: telt opgeloste oefeningen; 1 XP per ster. Telt niet mee voor het openen van missies.
+export function registreerExtra(missieId, { sterren, fouten, seconden }) {
+  const d = laad();
+  const m = missie(missieId);
+  m.extra = m.extra || { opgelost: 0, sterren: 0, fouten: 0, tijd: 0 };
+  m.extra.opgelost++; m.extra.sterren += sterren; m.extra.fouten += fouten; m.extra.tijd += Math.round(seconden);
+  d.xp += sterren;
+  d.extraXp = (d.extraXp || 0) + sterren;
+  markeerDag();
+  bewaar();
+  return sterren;
+}
+
 export function sterrenVan(missieId) {
   const m = laad().missies[missieId];
   return m ? Object.values(m.sterren).reduce((a, b) => a + b, 0) : 0;
 }
 
 export function markeerKlaar(missieId) { missie(missieId).klaar = true; bewaar(); }
+
+// Een les met de hand als gekend aanduiden (bv. na verlies van de voortgang). Sterren blijven zoals ze zijn.
+export function zetVrijgegeven(missieId, aan) {
+  const m = missie(missieId);
+  m.vrijgegeven = !!aan;
+  if (aan) m.klaar = true;
+  bewaar();
+}
 
 // Milde dagreeks: we tellen gewoon het aantal dagen dat je oefende. Een gemiste dag kost niets.
 export function markeerDag() {
@@ -116,12 +137,15 @@ function controleer(nieuw) {
       fouten: schoonObject(m.fouten, (v) => getal(v, 100000)),
       tijd: schoonObject(m.tijd, (v) => getal(v, 10000000)),
       klaar: m.klaar === true,
+      vrijgegeven: m.vrijgegeven === true,
+      extra: m.extra && typeof m.extra === 'object' ? { opgelost: getal(m.extra.opgelost, 1e6), sterren: getal(m.extra.sterren, 3e6), fouten: getal(m.extra.fouten, 1e7), tijd: getal(m.extra.tijd, 1e9) } : undefined,
+      record: schoonObject(m.record, (v) => getal(v, 1000)),
       laatst: typeof m.laatst === 'string' && !Number.isNaN(Date.parse(m.laatst)) ? new Date(m.laatst).toISOString() : null,
     };
   }
   if (Array.isArray(nieuw.badges)) schoon.badges = [...new Set(nieuw.badges.filter((b) => typeof b === 'string' && ID.test(b)))];
   if (Array.isArray(nieuw.dagen)) schoon.dagen = [...new Set(nieuw.dagen.filter((d) => typeof d === 'string' && DAG.test(d)))].sort();
-  schoon.xp = Object.values(schoon.missies).reduce((s, m) => s + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10, 0);
+  schoon.xp = Object.values(schoon.missies).reduce((s, m) => s + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10 + ((m.extra && m.extra.sterren) || 0), 0);
   return schoon;
 }
 
@@ -136,13 +160,16 @@ export function samenvoegen(ander) {
     for (const [it, f] of Object.entries(m2.fouten || {})) m.fouten[it] = Math.max(m.fouten[it] || 0, f);
     for (const [it, t] of Object.entries(m2.tijd || {})) m.tijd[it] = Math.max(m.tijd[it] || 0, t);
     m.klaar = m.klaar || !!m2.klaar;
+    m.vrijgegeven = m.vrijgegeven || m2.vrijgegeven === true;
+    if (m2.extra) { m.extra = m.extra || { opgelost: 0, sterren: 0, fouten: 0, tijd: 0 }; for (const k of ['opgelost', 'sterren', 'fouten', 'tijd']) m.extra[k] = Math.max(m.extra[k] || 0, m2.extra[k] || 0); }
+    if (m2.record) { m.record = m.record || {}; for (const [k, v] of Object.entries(m2.record)) m.record[k] = Math.max(m.record[k] || 0, v); }
     if (m2.laatst && (!m.laatst || m2.laatst > m.laatst)) m.laatst = m2.laatst;
   }
   d.badges = [...new Set([...d.badges, ...(ander.badges || [])])];
   d.dagen = [...new Set([...d.dagen, ...(ander.dagen || [])])].sort();
   d.opRij = Math.max(d.opRij, ander.opRij || 0);
   // XP is altijd 10 per ster: opnieuw uitrekenen zodat niets dubbel telt.
-  d.xp = Object.values(d.missies).reduce((som, m) => som + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10, 0);
+  d.xp = Object.values(d.missies).reduce((som, m) => som + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10 + ((m.extra && m.extra.sterren) || 0), 0);
   bewaar();
   return d;
 }

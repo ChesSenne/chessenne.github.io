@@ -82,6 +82,23 @@ Naar een ander toestel overzetten kan op twee manieren:
 
 Kies daarna "Samenvoegen": van elke opdracht blijft het beste resultaat van beide toestellen bewaard.
 
+Voortgang verloren? Bij **Voortgang herstellen** duid je per les aan "Deze les ken ik al". De les telt dan als voltooid en de volgende gaat open.
+
+### Nieuwe oefenvormen (pakket 1)
+
+- **benoem**: `veld` is het juiste antwoord. Het kind tikt een letter en een cijfer.
+- **plaats**: `stukken` is het bakje (FEN-letters, hoofdletter is wit), `toon` zijn de juiste velden. Met `doel: "mat"` of `doelStand` (FEN die bereikt moet worden).
+- **race**: veldenrace met `duur` (seconden) en `drempels` voor 1, 2 en 3 sterren.
+- **zet met `doel: "veiligaanval"`**: elke zet die een zwart stuk aanvalt vanaf een veld dat zwart niet aanvalt, is goed.
+- **velden met `enkelKlik: true`**: één veld aanklikken, meteen gecontroleerd.
+
+### Opbouw en Extra oefenen
+
+- Geef elke oefening een `niveau` (1, 2 of 3). Binnen Zelf oefenen, Mix en Bonus sorteert de app van makkelijk naar moeilijk.
+- Een missie mag een blok `extra` hebben: `items` (vaste oefeningen, bv. de rest van een werkboekpagina) en `generatoren`
+  (`veldklik`, `benoem`, `bereik`, `slaalles`, `valaan`, `kansla`, met `stukken` en `gewicht`). "Extra oefenen" kiest daaruit
+  onbeperkt nieuwe oefeningen. Na elke 12 opgeloste oefeningen wordt het niveau hoger. Extra oefeningen geven 1 XP per ster.
+
 ## Sterren en XP
 
 3 sterren zonder fout of hint, 2 met een fout, hint of "Zet terug", 1 na "Toon oplossing". Elke ster is 10 XP.
