@@ -217,3 +217,5 @@ textarea.veldinvoer { width: 100%; min-height: 110px; font-family: ui-monospace,
 .knop.gevaar.hoofd { background: var(--rood); color: var(--wit); }
 .info-klein { font-size: .85rem; color: var(--tekst-zacht); }
 a.knop { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.keuzeknop.groot { font-size: 1.15rem; } .keuzeknop.extragroot { font-size: 1.3rem; }
+.vraag { margin: 0 0 10px; } .rij.ruimte { margin-top: 10px; }

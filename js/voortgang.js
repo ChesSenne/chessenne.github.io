@@ -92,19 +92,47 @@ export function exporteer() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+// Ingelezen voortgang (bestand of code) nooit blind vertrouwen: alles opnieuw opbouwen
+// met enkel geldige sleutels en waarden. Zo kan een vreemd bestand niets kapotmaken.
+const ID = /^[A-Za-z0-9-]{1,40}$/;
+const DAG = /^\d{4}-\d{2}-\d{2}$/;
+const getal = (v, max) => (Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : 0);
+
+function schoonObject(bron, waarde) {
+  const uit = Object.create(null);
+  if (!bron || typeof bron !== 'object') return {};
+  for (const [k, v] of Object.entries(bron)) if (ID.test(k)) uit[k] = waarde(v);
+  return { ...uit };
+}
+
 function controleer(nieuw) {
-  if (!nieuw || typeof nieuw !== 'object' || typeof nieuw.missies !== 'object') throw new Error('Geen ChesSenne-voortgang');
-  return nieuw;
+  if (!nieuw || typeof nieuw !== 'object' || !nieuw.missies || typeof nieuw.missies !== 'object') throw new Error('Geen ChesSenne-voortgang');
+  const schoon = { versie: 1, missies: {}, badges: [], dagen: [], opRij: getal(nieuw.opRij, 100000), xp: 0 };
+  for (const [id, m] of Object.entries(nieuw.missies)) {
+    if (!ID.test(id) || !m || typeof m !== 'object') continue;
+    schoon.missies[id] = {
+      sterren: schoonObject(m.sterren, (v) => getal(v, 3)),
+      gedaan: schoonObject(m.gedaan, (v) => v === true),
+      fouten: schoonObject(m.fouten, (v) => getal(v, 100000)),
+      tijd: schoonObject(m.tijd, (v) => getal(v, 10000000)),
+      klaar: m.klaar === true,
+      laatst: typeof m.laatst === 'string' && !Number.isNaN(Date.parse(m.laatst)) ? new Date(m.laatst).toISOString() : null,
+    };
+  }
+  if (Array.isArray(nieuw.badges)) schoon.badges = [...new Set(nieuw.badges.filter((b) => typeof b === 'string' && ID.test(b)))];
+  if (Array.isArray(nieuw.dagen)) schoon.dagen = [...new Set(nieuw.dagen.filter((d) => typeof d === 'string' && DAG.test(d)))].sort();
+  schoon.xp = Object.values(schoon.missies).reduce((s, m) => s + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10, 0);
+  return schoon;
 }
 
 // Twee toestellen samenvoegen: van elke opdracht blijft het beste resultaat bewaard.
 export function samenvoegen(ander) {
   const d = laad();
-  controleer(ander);
+  ander = controleer(ander);
   for (const [id, m2] of Object.entries(ander.missies)) {
     const m = missie(id);
     for (const [it, s] of Object.entries(m2.sterren || {})) m.sterren[it] = Math.max(m.sterren[it] || 0, s);
-    for (const it of Object.keys(m2.gedaan || {})) m.gedaan[it] = true;
+    for (const [it, ok] of Object.entries(m2.gedaan || {})) if (ok === true) m.gedaan[it] = true;
     for (const [it, f] of Object.entries(m2.fouten || {})) m.fouten[it] = Math.max(m.fouten[it] || 0, f);
     for (const [it, t] of Object.entries(m2.tijd || {})) m.tijd[it] = Math.max(m.tijd[it] || 0, t);
     m.klaar = m.klaar || !!m2.klaar;
@@ -121,7 +149,7 @@ export function samenvoegen(ander) {
 
 // Alles vervangen door de andere voortgang (instellingen van dit toestel blijven).
 export function vervang(ander) {
-  controleer(ander);
+  ander = controleer(ander);
   const inst = laad().instellingen;
   data = Object.assign(leeg(), ander, { instellingen: inst });
   bewaar();

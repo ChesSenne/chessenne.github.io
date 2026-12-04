@@ -2,6 +2,8 @@
 <html lang="nl-BE">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Instellingen | ChesSenne</title>
   <link rel="icon" href="assets/logo/icoon-96.png">
@@ -37,8 +39,8 @@
       <h2>Lettergrootte</h2>
       <div class="rij" id="grootte">
         <button class="keuzeknop" data-waarde="100">Normaal</button>
-        <button class="keuzeknop" data-waarde="115" style="font-size:1.15rem">Groot</button>
-        <button class="keuzeknop" data-waarde="130" style="font-size:1.3rem">Extra groot</button>
+        <button class="keuzeknop groot" data-waarde="115">Groot</button>
+        <button class="keuzeknop extragroot" data-waarde="130">Extra groot</button>
       </div>
     </section>
 
@@ -69,10 +71,10 @@
       <p class="info-klein">Zonder bestand: maak hier een code, stuur die naar jezelf (bv. via WhatsApp of mail) en plak hem op het andere toestel.</p>
       <div class="rij"><button class="knop" id="maakCode">Maak code</button><button class="knop" id="kopieerCode" hidden>&#128203; Kopieer code</button></div>
       <textarea class="veldinvoer" id="code" placeholder="Plak hier een code die begint met CS1:" spellcheck="false"></textarea>
-      <div class="rij" style="margin-top:10px"><button class="knop hoofd" id="leesCodeKnop">Code laden</button></div>
+      <div class="rij ruimte"><button class="knop hoofd" id="leesCodeKnop">Code laden</button></div>
 
       <div class="bevestig" id="importKeuze" hidden>
-        <p style="margin:0 0 10px"><strong id="importInfo"></strong></p>
+        <p class="vraag"><strong id="importInfo"></strong></p>
         <div class="rij">
           <button class="knop hoofd" id="doeSamen">Samenvoegen (aangeraden)</button>
           <button class="knop" id="doeVervang">Vervangen</button>
@@ -88,7 +90,7 @@
       <p class="uitleg">Wist alle sterren, XP en badges op dit toestel. Je instellingen blijven.</p>
       <button class="knop gevaar" id="wis">Alles wissen</button>
       <div class="bevestig" id="wisBevestig" hidden>
-        <p style="margin:0 0 10px"><strong>Zeker? Dit kan je niet ongedaan maken. Bewaar eerst je voortgang als bestand.</strong></p>
+        <p class="vraag"><strong>Zeker? Dit kan je niet ongedaan maken. Bewaar eerst je voortgang als bestand.</strong></p>
         <div class="rij">
           <button class="knop gevaar hoofd" id="wisJa">Ja, alles wissen</button>
           <button class="knop" id="wisNee">Nee, toch niet</button>
