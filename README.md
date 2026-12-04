@@ -103,7 +103,7 @@ Voortgang verloren? Bij **Voortgang herstellen** duid je per les aan "Deze les k
 
 - **Uitdaging van vandaag** (startpagina): 5 oefeningen uit de lessen die voltooid of als gekend aangeduid zijn. Op dezelfde dag krijgt iedereen dezelfde 5. 2 XP per ster.
 - **Hints**: eerst de teksthints, daarna een pijl of een groen veld op het bord. Een hint gebruiken geeft maximaal 2 sterren.
-- **controle.html** (voor ouders, link op de instellingenpagina): de stellingen uit het boek naast de foto. Je kiest de foto's uit je eigen map; ze gaan niet online.
+- Boekstellingen worden niet als foto getoond. Ze worden nagebouwd en vooraf gecontroleerd; twijfelgevallen krijgen `"twijfel": true`.
 
 ## Sterren en XP
 
