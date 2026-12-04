@@ -114,6 +114,9 @@ function teken(index) {
     $('#verderKnop').textContent = 'Speel een missie opnieuw';
     verder.href = '#kaart';
   }
+  const dag = V.dagUitdaging(V.vandaag());
+  const gedaan = Object.keys(dag.sterren).length;
+  $('#dagTekst').textContent = gedaan >= 5 ? 'Uitdaging van vandaag: voltooid' : gedaan ? `Uitdaging van vandaag: ${gedaan} van 5` : 'Uitdaging van vandaag';
   $('#xp').textContent = d.xp;
   $('#cXp').textContent = d.xp;
   $('#cSterren').textContent = totaalSterren;

@@ -17,6 +17,7 @@ const STUKNAAM = { p: 'pion', n: 'paard', b: 'loper', r: 'toren', q: 'dame', k: 
 let missie, items = [], huidig = 0, bord = null, orientatie = null, spel = null;
 let st = null; // toestand van de huidige opdracht
 let extraModus = false, extraNiveau = 1, extraReeks = 0; const extraGezien = new Set();
+let dagModus = false, dagLijst = [], dagDatum = '';
 let raceTimer = null;
 const STUKLETTER = { P: 'wP', N: 'wN', B: 'wB', R: 'wR', Q: 'wQ', K: 'wK', p: 'bP', n: 'bN', b: 'bB', r: 'bR', q: 'bQ', k: 'bK' };
 
@@ -24,6 +25,7 @@ const STUKLETTER = { P: 'wP', N: 'wN', B: 'wB', R: 'wR', Q: 'wQ', K: 'wK', p: 'b
 async function start() {
   initAlgemeen();
   await laadStorm();
+  if (new URLSearchParams(location.search).get('dag') === '1') return startDag();
   const pad = new URLSearchParams(location.search).get('m') || 'level1/m01-bord';
   if (!/^level[1-3]\/[a-z0-9-]+$/.test(pad)) { $('#opdracht').textContent = 'Deze missie bestaat niet.'; return; }
   try {
@@ -79,7 +81,57 @@ function startExtra() {
   nieuweExtra();
 }
 
+// ---------- uitdaging van vandaag: 5 oefeningen uit de lessen die je al deed, voor iedereen dezelfde op dezelfde dag ----------
+function zaadRandom(zaad) {
+  let a = 0; for (const c of zaad) a = (a * 31 + c.charCodeAt(0)) >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+
+async function startDag() {
+  dagModus = true; extraModus = true;
+  dagDatum = V.vandaag();
+  let index;
+  try { index = await (await fetch('content/index.json')).json(); } catch { $('#opdracht').textContent = 'De uitdaging kon niet geladen worden.'; return; }
+  const d = V.laad();
+  const bronnen = [];
+  for (const w of index.werelden) for (const m of w.missies) {
+    const mm = d.missies[m.id];
+    if (mm && (mm.klaar || mm.vrijgegeven)) { try { const j = await (await fetch(`content/${m.pad}.json`)).json(); if (j.extra) bronnen.push(j); } catch { /* overslaan */ } }
+  }
+  if (!bronnen.length) { try { bronnen.push(await (await fetch(`content/${index.werelden[0].missies[0].pad}.json`)).json()); } catch { /* niets */ } }
+  missie = { id: 'DAG', titel: 'Uitdaging van vandaag', level: 1, blokken: [] };
+  $('#missieTitel').textContent = missie.titel;
+  $('#wereldNaam').textContent = dagDatum;
+  document.title = 'Uitdaging van vandaag | ChesSenne';
+  // Math.random tijdelijk vastleggen op de datum: dezelfde dag geeft dezelfde 5 oefeningen
+  const echt = Math.random; Math.random = zaadRandom(dagDatum);
+  try {
+    for (let i = 0; i < 5; i++) {
+      const bron = bronnen[Math.floor(Math.random() * bronnen.length)];
+      const it = volgendeExtra({ generatoren: bron.extra.generatoren, items: bron.extra.items }, 2, new Set());
+      if (it) dagLijst.push({ ...it, id: `DAG-${dagDatum}-${i + 1}`, blok: 'extra' });
+    }
+  } finally { Math.random = echt; }
+  koppelKnoppen();
+  $('#blokken').innerHTML = '';
+  const chip = document.createElement('span'); chip.className = 'blok-chip actief';
+  const b = document.createElement('b'); b.textContent = '5';
+  const t = document.createElement('span'); t.id = 'extraTeller'; t.textContent = 'Uitdaging van vandaag';
+  chip.append(b, t); $('#blokken').appendChild(chip);
+  $('#blokken').style.gridTemplateColumns = '1fr';
+  $('#punten').hidden = true;
+  $('#extraKnop').hidden = true;
+  toonXp();
+  zeg($('#ballon'), 'start', 'Vijf oefeningen, elke dag nieuwe. Laat zien wat je kan!');
+  items = [];
+  nieuweExtra();
+}
+
 function nieuweExtra() {
+  if (dagModus) {
+    if (!dagLijst.length) return eindeDag();
+    items.push(dagLijst.shift()); open(items.length - 1); return;
+  }
   const it = volgendeExtra(missie.extra, extraNiveau, extraGezien);
   if (!it) return;
   extraGezien.add(it.id);
@@ -87,7 +139,23 @@ function nieuweExtra() {
   open(items.length - 1);
 }
 
+function eindeDag() {
+  const dag = V.dagUitdaging(dagDatum);
+  const totaal = Object.values(dag.sterren).reduce((a, b) => a + b, 0);
+  confetti(); geluid('klaar');
+  zeg($('#ballon'), 'klaar', `Uitdaging voltooid! ${totaal} van de 15 sterren. Morgen staan er nieuwe klaar.`);
+  $('#feedback').textContent = 'Klaar voor vandaag. Terug naar de kaart?'; $('#feedback').className = 'feedback goed';
+  $('#volgende span').textContent = 'Naar de kaart';
+  $('#volgende').onclick = () => { location.href = 'index.html'; };
+}
+
 function updateExtraTeller() {
+  if (dagModus) {
+    const dag = V.dagUitdaging(dagDatum);
+    $('#extraTeller').textContent = `Uitdaging van vandaag: ${Object.keys(dag.sterren).length} van 5`;
+    $('#missieBalk').style.width = `${Object.keys(dag.sterren).length * 20}%`;
+    return;
+  }
   const m = V.missie(missie.id);
   const e = m.extra || { opgelost: 0 };
   const sterNaam = ['', 'makkelijk', 'gemiddeld', 'moeilijk'][extraNiveau];
@@ -277,7 +345,7 @@ function zetKnoppen() {
   $('#vorige').disabled = huidig === 0;
   $('#volgende').classList.toggle('klaarvoor', st.klaar);
   $('#volgende').setAttribute('aria-disabled', String(!st.klaar));
-  const heeftHint = (st.it.hints && st.it.hints.length) > 0;
+  const heeftHint = (st.it.hints && st.it.hints.length) > 0 || heeftVisueleHint(st.it);
   $('#hint').hidden = !heeftHint || st.klaar;
   $('#hint').classList.toggle('licht-op', st.fouten >= 2);
   const kanTonen = st.leren || st.fouten >= 3;
@@ -301,12 +369,51 @@ function volgende() {
 
 function toonHint() {
   const h = st.it.hints || [];
-  if (!h.length) return;
   const n = st.hintNr || 0;
-  $('#hintvak').textContent = h[Math.min(n, h.length - 1)];
-  $('#hintvak').hidden = false;
   st.hintNr = n + 1;
   if (!st.leren) st.hint = true;
+  if (n < h.length) {
+    $('#hintvak').textContent = h[n];
+    $('#hintvak').hidden = false;
+    return;
+  }
+  // Tekst op? Dan een hint op het bord.
+  if (visueleHint()) {
+    $('#hintvak').textContent = 'Kijk naar het bord: de pijl of het groene veld helpt je op weg.';
+    $('#hintvak').hidden = false;
+  }
+}
+
+// Een hint op het bord: een pijl voor de volgende zet, of een groen veld.
+function heeftVisueleHint(it) {
+  if (it.type === 'velden') return true;
+  if (['zet', 'slaalles', 'mat'].includes(it.type) && it.oplossing && it.oplossing.length) return true;
+  if (it.type === 'benoem') return true;
+  return false;
+}
+
+function visueleHint() {
+  const it = st.it;
+  if (it.type === 'velden') {
+    const juist = juisteVelden().filter((v) => !st.gekozen.has(v));
+    if (!juist.length) return false;
+    bord.markeer([juist[0]], 'groen'); return true;
+  }
+  if (it.type === 'benoem') {
+    bord.pijlen([[it.veld[0] + '1', it.veld, 'groen']]); return true;
+  }
+  if (it.type === 'slaalles' && spel) {
+    // liefst een slagzet; anders de volgende zet uit de oplossing
+    const slag = spel.alleZetten().find((z) => z.captured);
+    const z = slag || null;
+    if (z) { bord.pijlen([[z.from, z.to, 'groen']]); return true; }
+    const u = it.oplossing[Math.min(st.zetten, it.oplossing.length - 1)];
+    bord.pijlen([[u.slice(0, 2), u.slice(2, 4), 'groen']]); return true;
+  }
+  if (it.doel === 'veiligaanval') { const u = it.oplossing[0]; bord.markeer([u.slice(2, 4)], 'groen'); return true; }
+  const u = it.type === 'mat' ? it.oplossing[st.eigenZetten * 2] : it.oplossing[it.doel === 'exact' ? st.ply : 0];
+  if (!u) return false;
+  bord.pijlen([[u.slice(0, 2), u.slice(2, 4), 'groen']]); return true;
 }
 
 // ---------- feedback ----------
@@ -333,12 +440,14 @@ function gelukt() {
   if (!st.leren) sterren = st.oplossing ? 1 : (st.fouten > 0 || st.hint || st.teVeel) ? 2 : 3;
   if (st.vasteSterren !== undefined) sterren = st.vasteSterren;
   let xp;
-  if (extraModus) {
+  if (dagModus) {
+    xp = V.registreerDag(dagDatum, st.it.id, sterren);
+  } else if (extraModus) {
     xp = V.registreerExtra(missie.id, { sterren, fouten: st.fouten, seconden: sec });
     extraReeks++;
     const m = V.missie(missie.id);
-    const nieuwNiveau = Math.min(3, 1 + Math.floor(m.extra.opgelost / 12));
-    if (nieuwNiveau > extraNiveau) { extraNiveau = nieuwNiveau; toast('Knap! De extra oefeningen worden nu iets moeilijker.'); }
+    const nieuwNiveau = Math.min(3, 1 + Math.floor(((m.extra && m.extra.opgelost) || 0) / 12));
+    if (!dagModus && nieuwNiveau > extraNiveau) { extraNiveau = nieuwNiveau; toast('Knap! De extra oefeningen worden nu iets moeilijker.'); }
   } else {
     xp = V.registreer(missie.id, st.it.id, { sterren, fouten: st.fouten, seconden: sec });
   }

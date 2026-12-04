@@ -69,6 +69,30 @@ export function registreerExtra(missieId, { sterren, fouten, seconden }) {
   return sterren;
 }
 
+export function vandaag() {
+  const d = new Date(); // lokale datum, niet UTC
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+// Uitdaging van vandaag: per datum de sterren per oefening. 2 XP per ster.
+export function dagUitdaging(datum) {
+  const d = laad();
+  d.dagen2 = d.dagen2 || {};
+  if (!d.dagen2[datum]) d.dagen2[datum] = { sterren: {} };
+  return d.dagen2[datum];
+}
+
+export function registreerDag(datum, itemId, sterren) {
+  const d = laad();
+  const dag = dagUitdaging(datum);
+  const oud = dag.sterren[itemId] || 0;
+  let xp = 0;
+  if (sterren > oud) { xp = (sterren - oud) * 2; dag.sterren[itemId] = sterren; d.xp += xp; d.dagXp = (d.dagXp || 0) + xp; }
+  markeerDag();
+  bewaar();
+  return xp;
+}
+
 export function sterrenVan(missieId) {
   const m = laad().missies[missieId];
   return m ? Object.values(m.sterren).reduce((a, b) => a + b, 0) : 0;
@@ -87,8 +111,8 @@ export function zetVrijgegeven(missieId, aan) {
 // Milde dagreeks: we tellen gewoon het aantal dagen dat je oefende. Een gemiste dag kost niets.
 export function markeerDag() {
   const d = laad();
-  const vandaag = new Date().toISOString().slice(0, 10);
-  if (!d.dagen.includes(vandaag)) d.dagen.push(vandaag);
+  const nu = vandaag();
+  if (!d.dagen.includes(nu)) d.dagen.push(nu);
 }
 
 export function geefBadge(id) {
@@ -126,6 +150,14 @@ function schoonObject(bron, waarde) {
   return { ...uit };
 }
 
+// XP is altijd af te leiden uit de sterren: 10 per les-ster, 1 per extra-ster, 2 per ster van de dagelijkse uitdaging.
+function rekenXp(d) {
+  let xp = 0;
+  for (const m of Object.values(d.missies || {})) xp += Object.values(m.sterren || {}).reduce((a, b) => a + b, 0) * 10 + ((m.extra && m.extra.sterren) || 0);
+  for (const dag of Object.values(d.dagen2 || {})) xp += Object.values(dag.sterren || {}).reduce((a, b) => a + b, 0) * 2;
+  return xp;
+}
+
 function controleer(nieuw) {
   if (!nieuw || typeof nieuw !== 'object' || !nieuw.missies || typeof nieuw.missies !== 'object') throw new Error('Geen ChesSenne-voortgang');
   const schoon = { versie: 1, missies: {}, badges: [], dagen: [], opRij: getal(nieuw.opRij, 100000), xp: 0 };
@@ -145,7 +177,9 @@ function controleer(nieuw) {
   }
   if (Array.isArray(nieuw.badges)) schoon.badges = [...new Set(nieuw.badges.filter((b) => typeof b === 'string' && ID.test(b)))];
   if (Array.isArray(nieuw.dagen)) schoon.dagen = [...new Set(nieuw.dagen.filter((d) => typeof d === 'string' && DAG.test(d)))].sort();
-  schoon.xp = Object.values(schoon.missies).reduce((s, m) => s + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10 + ((m.extra && m.extra.sterren) || 0), 0);
+  schoon.dagen2 = {};
+  if (nieuw.dagen2 && typeof nieuw.dagen2 === 'object') for (const [datum, dag] of Object.entries(nieuw.dagen2)) if (DAG.test(datum)) schoon.dagen2[datum] = { sterren: schoonObject(dag && dag.sterren, (v) => getal(v, 3)) };
+  schoon.xp = rekenXp(schoon);
   return schoon;
 }
 
@@ -169,7 +203,12 @@ export function samenvoegen(ander) {
   d.dagen = [...new Set([...d.dagen, ...(ander.dagen || [])])].sort();
   d.opRij = Math.max(d.opRij, ander.opRij || 0);
   // XP is altijd 10 per ster: opnieuw uitrekenen zodat niets dubbel telt.
-  d.xp = Object.values(d.missies).reduce((som, m) => som + Object.values(m.sterren).reduce((a, b) => a + b, 0) * 10 + ((m.extra && m.extra.sterren) || 0), 0);
+  d.dagen2 = d.dagen2 || {};
+  for (const [datum, dag] of Object.entries(ander.dagen2 || {})) {
+    const hier = d.dagen2[datum] = d.dagen2[datum] || { sterren: {} };
+    for (const [it, v] of Object.entries(dag.sterren)) hier.sterren[it] = Math.max(hier.sterren[it] || 0, v);
+  }
+  d.xp = rekenXp(d);
   bewaar();
   return d;
 }
