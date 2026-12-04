@@ -18,15 +18,41 @@ export const BADGES = {
   'koningstoren': 'Koningstoren veroverd',
 };
 
-export function toast(tekst) {
+export function toast(tekst, actie) {
   let houder = document.querySelector('.toasts');
   if (!houder) { houder = document.createElement('div'); houder.className = 'toasts'; houder.setAttribute('role', 'status'); document.body.appendChild(houder); }
   const t = document.createElement('div');
-  t.className = 'toast'; t.textContent = tekst;
+  t.className = 'toast';
+  const s = document.createElement('span'); s.textContent = tekst; t.appendChild(s);
+  if (actie) {
+    const b = document.createElement('button'); b.textContent = actie.label;
+    b.addEventListener('click', actie.doe); t.appendChild(b);
+    houder.appendChild(t);
+    return; // blijft staan tot er geklikt wordt
+  }
   houder.appendChild(t);
   setTimeout(() => t.classList.add('weg'), 3200);
   setTimeout(() => t.remove(), 3800);
 }
+
+export function icoon(el, naam) {
+  const use = el.querySelector('use');
+  if (use) use.setAttribute('href', `assets/iconen.svg#${naam}`);
+}
+
+export function wisselVolledigScherm() {
+  const d = document;
+  if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+  else { const e = d.documentElement; const f = e.requestFullscreen || e.webkitRequestFullscreen; if (f) f.call(e); }
+}
+
+// Installeren als app (Chrome, Edge, Android). Safari toont dit niet: daar staat uitleg op de instellingenpagina.
+export let installeerVraag = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  installeerVraag = e;
+  document.dispatchEvent(new CustomEvent('kan-installeren'));
+});
 
 export function initAlgemeen() {
   pasInstellingenToe();
@@ -35,19 +61,23 @@ export function initAlgemeen() {
   if (vs) {
     const kan = document.fullscreenEnabled || document.webkitFullscreenEnabled;
     if (!kan) vs.hidden = true;
-    vs.addEventListener('click', () => {
-      const d = document;
-      if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
-      else { const e = d.documentElement; (e.requestFullscreen || e.webkitRequestFullscreen).call(e); }
-    });
+    vs.addEventListener('click', wisselVolledigScherm);
   }
   const gl = document.querySelector('#geluid');
   if (gl) {
-    const zet = () => { const aan = instelling('geluid'); gl.textContent = aan ? '🔊' : '🔇'; gl.setAttribute('aria-label', aan ? 'Geluid uitzetten' : 'Geluid aanzetten'); };
+    const zet = () => { const aan = instelling('geluid'); icoon(gl, aan ? 'geluid-aan' : 'geluid-uit'); gl.setAttribute('aria-label', aan ? 'Geluid uitzetten' : 'Geluid aanzetten'); };
     zet();
     gl.addEventListener('click', () => { instelling('geluid', !instelling('geluid')); zet(); });
   }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    const hadBeheerder = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').catch(() => {});
+    // Nieuwe versie geïnstalleerd: vriendelijk melden in plaats van stil een oude versie te tonen.
+    let gemeld = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadBeheerder || gemeld) return;
+      gemeld = true;
+      toast('Er is een nieuwe versie van ChesSenne.', { label: 'Vernieuwen', doe: () => location.reload() });
+    });
   }
 }

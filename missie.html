@@ -13,20 +13,22 @@
 </head>
 <body>
   <header class="kop">
-    <a class="terug" href="index.html">&#8592; Kaart</a>
-    <h1 id="missieTitel">ChesSenne</h1>
-    <span class="stat" title="Sterren in deze missie">&#9733; <span id="sterTotaal">0</span></span>
-    <span class="stat" id="xp">0 XP</span>
-    <button class="ikoon" id="geluid" aria-label="Geluid">&#128266;</button>
-    <button class="ikoon" id="volledig" aria-label="Volledig scherm">&#9974;</button>
-    <a class="ikoon" href="instellingen.html" aria-label="Instellingen">&#9881;</a>
+    <a class="terug" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#kaart"/></svg><span>Kaart</span></a>
+    <h1 class="titel"><small id="wereldNaam">Het Pionnenkamp</small><span id="missieTitel">ChesSenne</span></h1>
+    <span class="stat" title="Sterren in deze missie"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="sterTotaal">0</span></span>
+    <span class="stat" id="xpStat"><span id="xp">0</span>&nbsp;XP</span>
+    <button class="ikoon" id="geluid" aria-label="Geluid"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#geluid-aan"/></svg></button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
+    <a class="ikoon" href="instellingen.html" aria-label="Instellingen"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#tandwiel"/></svg></a>
   </header>
   <main class="speel">
     <div class="bordvak"><div id="bord"></div></div>
     <aside class="paneel">
-      <div class="blokken" id="blokken"></div>
-      <div class="balk" aria-hidden="true"><div id="missieBalk"></div></div>
-      <div class="punten" id="punten"></div>
+      <div class="notatie">
+        <div class="blokken" id="blokken"></div>
+        <div class="balk" aria-hidden="true"><div id="missieBalk"></div></div>
+        <div class="punten" id="punten"></div>
+      </div>
       <section class="kaart" aria-live="polite">
         <h2 id="itemTitel"></h2>
         <p class="uitleg" id="uitleg"></p>
@@ -36,16 +38,21 @@
       </section>
       <div class="hintvak" id="hintvak" hidden></div>
       <div class="storm">
-        <img src="assets/logo/storm.png" alt="Storm, het paardje">
-        <div class="ballon" id="ballon">Hoi!</div>
+        <img src="assets/logo/storm.png" alt="Storm">
+        <div class="ballon" id="ballon"></div>
       </div>
-      <div class="knoppen">
-        <button class="knop" id="vorige">&#8592; Vorige</button>
-        <button class="knop" id="opnieuw">&#8635; Opnieuw</button>
-        <button class="knop" id="hint">&#128161; Hint</button>
-        <button class="knop" id="toon">Toon het mij</button>
-        <button class="knop" id="terugzet" hidden>&#8630; Zet terug</button>
-        <button class="knop" id="volgende">Volgende &#8594;</button>
+      <div class="acties">
+        <div class="knoppen">
+          <button class="knop" id="hint"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#hint"/></svg><span>Hint</span></button>
+          <button class="knop" id="toon"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#oog"/></svg><span>Toon het mij</span></button>
+          <button class="knop" id="terugzet" hidden><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#terug"/></svg><span>Zet terug</span></button>
+          <button class="knop" id="opnieuw"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#opnieuw"/></svg><span>Opnieuw</span></button>
+        </div>
+        <div class="navigatie">
+          <button class="knop" id="vorige" aria-label="Vorige opdracht"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#links"/></svg></button>
+          <button class="knop" id="volgende"><span>Volgende</span><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#rechts"/></svg></button>
+        </div>
+        <p class="sneltoets">Sneltoetsen: <kbd>Enter</kbd> volgende, <kbd>H</kbd> hint, <kbd>R</kbd> opnieuw</p>
       </div>
     </aside>
   </main>

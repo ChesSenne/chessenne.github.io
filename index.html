@@ -13,31 +13,33 @@
 </head>
 <body>
   <header class="kop">
-    <img class="logo" src="assets/logo/icoon-96.png" alt="">
-    <h1>Mijn schaakkaart</h1>
-    <span class="stat" id="xp">0 XP</span>
-    <button class="ikoon" id="geluid" aria-label="Geluid">&#128266;</button>
-    <button class="ikoon" id="volledig" aria-label="Volledig scherm">&#9974;</button>
-    <a class="ikoon" href="instellingen.html" aria-label="Instellingen">&#9881;</a>
+    <a class="merk" href="index.html"><img src="assets/logo/logo.png" alt="ChesSenne"></a>
+    <span class="titel"></span>
+    <span class="stat"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="xp">0</span>&nbsp;XP</span>
+    <button class="ikoon" id="geluid" aria-label="Geluid"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#geluid-aan"/></svg></button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
+    <a class="ikoon" href="instellingen.html" aria-label="Instellingen"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#tandwiel"/></svg></a>
   </header>
   <main class="start">
-    <div class="welkom">
-      <img class="groot-logo" src="assets/logo/logo.png" alt="ChesSenne">
-      <div class="storm">
-        <img src="assets/logo/storm.png" alt="Storm, het paardje">
-        <div class="ballon" id="ballon">Hoi! Ik ben Storm.</div>
+    <section class="held">
+      <div class="welkom">
+        <h1 id="groet">Welkom in je schaakschool</h1>
+        <p id="verderTekst">Leer schaken stap voor stap, met korte uitleg en veel oefenen.</p>
+        <div class="storm"><img src="assets/logo/storm.png" alt="Storm"><div class="ballon" id="ballon"></div></div>
+        <a class="knop accent" id="verder" href="missie.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#spelen"/></svg><span id="verderKnop">Start</span></a>
       </div>
-    </div>
-    <div class="cijfers">
-      <div class="cijfer"><span id="cXp">0</span><small>XP</small></div>
-      <div class="cijfer"><span id="cSterren">0</span><small>sterren</small></div>
-      <div class="cijfer"><span id="cDagen">0</span><small>dagen geoefend</small></div>
-      <div class="cijfer"><span id="cBadges">0</span><small>badges</small></div>
-    </div>
+      <div class="cijfers">
+        <div class="cijfer"><span id="cXp">0</span><small>XP verdiend</small></div>
+        <div class="cijfer"><span id="cSterren">0</span><small>sterren</small></div>
+        <div class="cijfer"><span id="cDagen">0</span><small>dagen geoefend</small></div>
+        <div class="cijfer"><span id="cBadges">0</span><small>badges</small></div>
+      </div>
+    </section>
+    <div class="sectiekop"><h2>Mijn schaakkaart</h2></div>
     <div class="kaartpad" id="kaart"></div>
     <div class="bewaar">
-      <button class="knop" id="bewaarKnop">&#11015; Voortgang bewaren</button>
-      <a class="knop" href="instellingen.html#voortgang">&#11014; Voortgang laden of overzetten</a>
+      <button class="knop" id="bewaarKnop"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#download"/></svg><span>Voortgang bewaren</span></button>
+      <a class="knop" href="instellingen.html#voortgang"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#upload"/></svg><span>Voortgang laden</span></a>
     </div>
   </main>
   <script type="module" src="js/start.js"></script>

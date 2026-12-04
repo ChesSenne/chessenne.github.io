@@ -5,7 +5,7 @@ import { kiesVerdediging, kiesAntwoordInMatOefening } from './tegenstander.js';
 import * as V from './voortgang.js';
 import { laadStorm, zeg, zin } from './storm.js';
 import { geluid, confetti } from './feest.js';
-import { initAlgemeen, toast, BADGES } from './algemeen.js';
+import { initAlgemeen, toast, BADGES, wisselVolledigScherm } from './algemeen.js';
 
 const $ = (s) => document.querySelector(s);
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -28,6 +28,8 @@ async function start() {
     $('#opdracht').textContent = 'Deze missie kon niet geladen worden.'; return;
   }
   document.title = `${missie.titel} | ChesSenne`;
+  const WERELD = { 1: 'Het Pionnenkamp', 2: 'De Ridderburcht', 3: 'De Koningstoren' };
+  $('#wereldNaam').textContent = WERELD[missie.level] || '';
   $('#missieTitel').textContent = missie.titel;
   items = [];
   for (const blok of missie.blokken) for (const it of blok.items) items.push({ ...it, blok: blok.soort });
@@ -45,12 +47,14 @@ async function start() {
 function bouwBlokken() {
   const houder = $('#blokken');
   houder.innerHTML = '';
-  for (const blok of missie.blokken) {
+  missie.blokken.forEach((blok, i) => {
     const s = document.createElement('span');
     s.className = 'blok-chip'; s.dataset.soort = blok.soort;
-    s.textContent = BLOKNAAM[blok.soort] || blok.soort;
+    const n = document.createElement('b'); n.textContent = String(i + 1);
+    const t = document.createElement('span'); t.textContent = BLOKNAAM[blok.soort] || blok.soort;
+    s.append(n, t);
     houder.appendChild(s);
-  }
+  });
 }
 
 function bouwPunten() {
@@ -67,6 +71,10 @@ function bouwPunten() {
     b.addEventListener('click', () => { if (magOpenen(i)) open(i); });
     houder.appendChild(b);
   });
+  document.querySelectorAll('.blok-chip').forEach((c) => {
+    const vanBlok = items.filter((it) => it.blok === c.dataset.soort);
+    c.classList.toggle('klaar', vanBlok.length > 0 && vanBlok.every((it) => m.gedaan[it.id]));
+  });
   const klaar = items.filter((it) => m.gedaan[it.id]).length;
   $('#missieBalk').style.width = `${Math.round((klaar / items.length) * 100)}%`;
 }
@@ -78,7 +86,7 @@ function magOpenen(i) {
 
 function toonXp() {
   const d = V.laad();
-  $('#xp').textContent = `${d.xp} XP`;
+  $('#xp').textContent = d.xp;
   $('#sterTotaal').textContent = V.sterrenVan(missie.id);
 }
 
@@ -174,6 +182,16 @@ function koppelKnoppen() {
   $('#hint').addEventListener('click', toonHint);
   $('#toon').addEventListener('click', toonOplossing);
   $('#terugzet').addEventListener('click', () => { if (!bord.bezig) zetTerug(true); });
+  // Sneltoetsen voor laptop en digibord
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const k = e.key.toLowerCase();
+    if (k === 'enter' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); volgende(); }
+    else if (k === 'h' && !$('#hint').hidden) toonHint();
+    else if (k === 'r') open(huidig);
+    else if (k === 'z' && !$('#terugzet').hidden && !$('#terugzet').disabled && !bord.bezig) zetTerug(true);
+    else if (k === 'f') wisselVolledigScherm();
+  });
 }
 
 function zetKnoppen() {
@@ -185,7 +203,7 @@ function zetKnoppen() {
   $('#hint').classList.toggle('licht-op', st.fouten >= 2);
   const kanTonen = st.leren || st.fouten >= 3;
   $('#toon').hidden = !kanTonen || st.klaar;
-  $('#toon').textContent = st.leren ? 'Toon het mij' : 'Toon oplossing';
+  $('#toon span').textContent = st.leren ? 'Toon het mij' : 'Toon oplossing';
   const kanTerug = ['uitspelen', 'slaalles'].includes(st.it.type);
   $('#terugzet').hidden = !kanTerug || st.klaar;
   $('#terugzet').disabled = !st.geschiedenis.length;

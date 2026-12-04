@@ -1,6 +1,7 @@
 // ChesSenne: instellingenpagina (naam, lettertype, grootte, geluid, voortgang overzetten).
 import * as V from './voortgang.js';
 import { initAlgemeen, pasInstellingenToe } from './algemeen.js';
+import * as A from './algemeen.js';
 
 const $ = (s) => document.querySelector(s);
 let teImporteren = null;
@@ -52,6 +53,16 @@ function start() {
   keuzeGroep('#geluidKeuze', 'geluid', (v) => v === 'aan', (v) => (v ? 'aan' : 'uit'));
 
   toonStatus();
+
+  // Installeerknop verschijnt alleen als de browser het aanbiedt (Chrome, Edge, Android)
+  const toonInstalleer = () => { $('#installeerRij').hidden = !A.installeerVraag; };
+  document.addEventListener('kan-installeren', toonInstalleer);
+  toonInstalleer();
+  $('#installeer').addEventListener('click', async () => {
+    const v = A.installeerVraag; if (!v) return;
+    v.prompt();
+    try { const r = await v.userChoice; if (r.outcome === 'accepted') { $('#installeerRij').hidden = true; } } catch { /* niets */ }
+  });
 
   $('#bewaarBestand').addEventListener('click', () => { V.exporteer(); melding('Bestand gemaakt. Kijk bij je downloads.'); });
 

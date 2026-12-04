@@ -13,11 +13,12 @@
 </head>
 <body>
   <header class="kop">
-    <a class="terug" href="index.html">&#8592; Kaart</a>
-    <h1>Instellingen</h1>
-    <button class="ikoon" id="volledig" aria-label="Volledig scherm">&#9974;</button>
+    <a class="terug" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#kaart"/></svg><span>Kaart</span></a>
+    <span class="titel"></span>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
   </header>
   <main class="instel">
+    <h1>Instellingen</h1>
 
     <section class="kaart">
       <h2>Jouw naam</h2>
@@ -47,8 +48,8 @@
     <section class="kaart">
       <h2>Geluid</h2>
       <div class="rij" id="geluidKeuze">
-        <button class="keuzeknop" data-waarde="aan">&#128266; Aan</button>
-        <button class="keuzeknop" data-waarde="uit">&#128263; Uit</button>
+        <button class="keuzeknop" data-waarde="aan">Aan</button>
+        <button class="keuzeknop" data-waarde="uit">Uit</button>
       </div>
     </section>
 
@@ -59,17 +60,17 @@
 
       <h3>Bewaren als bestand</h3>
       <p class="info-klein">Handig als reservekopie, of om naar een ander toestel te sturen (bv. via mail).</p>
-      <div class="rij"><button class="knop" id="bewaarBestand">&#11015; Voortgang bewaren</button></div>
+      <div class="rij"><button class="knop" id="bewaarBestand"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#download"/></svg><span>Voortgang bewaren</span></button></div>
 
       <h3>Laden uit een bestand</h3>
       <div class="rij">
-        <button class="knop" id="kiesBestand">&#11014; Bestand kiezen</button>
+        <button class="knop" id="kiesBestand"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#upload"/></svg><span>Bestand kiezen</span></button>
         <input type="file" id="bestand" accept="application/json,.json" hidden>
       </div>
 
       <h3>Overzetten met een code</h3>
       <p class="info-klein">Zonder bestand: maak hier een code, stuur die naar jezelf (bv. via WhatsApp of mail) en plak hem op het andere toestel.</p>
-      <div class="rij"><button class="knop" id="maakCode">Maak code</button><button class="knop" id="kopieerCode" hidden>&#128203; Kopieer code</button></div>
+      <div class="rij"><button class="knop" id="maakCode">Maak code</button><button class="knop" id="kopieerCode" hidden>Kopieer code</button></div>
       <textarea class="veldinvoer" id="code" placeholder="Plak hier een code die begint met CS1:" spellcheck="false"></textarea>
       <div class="rij ruimte"><button class="knop hoofd" id="leesCodeKnop">Code laden</button></div>
 
@@ -85,11 +86,28 @@
       <p class="melding" id="melding" role="status"></p>
     </section>
 
+    <section class="kaart" id="app">
+      <h2>Als app op je toestel</h2>
+      <p class="uitleg">Zet ChesSenne op je beginscherm. Dan opent het zonder adresbalk, op volledig scherm, en werkt het ook zonder internet.</p>
+      <div class="rij" id="installeerRij" hidden><button class="knop hoofd" id="installeer"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#download"/></svg><span>Installeer ChesSenne</span></button></div>
+      <h3>iPad of iPhone (Safari)</h3>
+      <ol class="stappen"><li>Open chessenne.github.io in Safari.</li><li>Tik op het deel-icoon: het vierkantje met een pijl omhoog, bovenaan of onderaan.</li><li>Scrol en tik op <strong>Zet op beginscherm</strong>, daarna op <strong>Voeg toe</strong>.</li></ol>
+      <h3>Android-tablet (Chrome)</h3>
+      <ol class="stappen"><li>Open chessenne.github.io in Chrome.</li><li>Tik rechtsboven op de drie puntjes.</li><li>Tik op <strong>App installeren</strong> of <strong>Toevoegen aan startscherm</strong>.</li></ol>
+      <h3>Laptop of pc (Chrome of Edge)</h3>
+      <ol class="stappen"><li>Klik rechts in de adresbalk op het icoon met een schermpje en een pijl.</li><li>Klik op <strong>Installeren</strong>. ChesSenne staat dan bij je programma's.</li></ol>
+    </section>
+
+    <section class="kaart">
+      <h2>Sneltoetsen op de laptop</h2>
+      <p class="uitleg"><kbd>Enter</kbd> volgende opdracht &nbsp; <kbd>H</kbd> hint &nbsp; <kbd>R</kbd> opnieuw &nbsp; <kbd>Z</kbd> zet terug &nbsp; <kbd>F</kbd> volledig scherm</p>
+    </section>
+
     <section class="kaart">
       <h2>Opnieuw beginnen</h2>
       <p class="uitleg">Wist alle sterren, XP en badges op dit toestel. Je instellingen blijven.</p>
       <button class="knop gevaar" id="wis">Alles wissen</button>
-      <div class="bevestig" id="wisBevestig" hidden>
+      <div class="bevestig gevaarzone" id="wisBevestig" hidden>
         <p class="vraag"><strong>Zeker? Dit kan je niet ongedaan maken. Bewaar eerst je voortgang als bestand.</strong></p>
         <div class="rij">
           <button class="knop gevaar hoofd" id="wisJa">Ja, alles wissen</button>
