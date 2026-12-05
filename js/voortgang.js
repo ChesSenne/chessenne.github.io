@@ -100,6 +100,13 @@ export function sterrenVan(missieId) {
 
 export function markeerKlaar(missieId) { missie(missieId).klaar = true; bewaar(); }
 
+// Gaat het goed: rest van de reeks overslaan. Telt als voltooid en opent de volgende missie.
+export function zetMeester(missieId) {
+  const m = missie(missieId);
+  m.meester = true; m.klaar = true;
+  bewaar();
+}
+
 // Een les met de hand als gekend aanduiden (bv. na verlies van de voortgang). Sterren blijven zoals ze zijn.
 export function zetVrijgegeven(missieId, aan) {
   const m = missie(missieId);
@@ -170,6 +177,7 @@ function controleer(nieuw) {
       tijd: schoonObject(m.tijd, (v) => getal(v, 10000000)),
       klaar: m.klaar === true,
       vrijgegeven: m.vrijgegeven === true,
+      meester: m.meester === true,
       extra: m.extra && typeof m.extra === 'object' ? { opgelost: getal(m.extra.opgelost, 1e6), sterren: getal(m.extra.sterren, 3e6), fouten: getal(m.extra.fouten, 1e7), tijd: getal(m.extra.tijd, 1e9) } : undefined,
       record: schoonObject(m.record, (v) => getal(v, 1000)),
       laatst: typeof m.laatst === 'string' && !Number.isNaN(Date.parse(m.laatst)) ? new Date(m.laatst).toISOString() : null,
@@ -195,6 +203,7 @@ export function samenvoegen(ander) {
     for (const [it, t] of Object.entries(m2.tijd || {})) m.tijd[it] = Math.max(m.tijd[it] || 0, t);
     m.klaar = m.klaar || !!m2.klaar;
     m.vrijgegeven = m.vrijgegeven || m2.vrijgegeven === true;
+    m.meester = m.meester || m2.meester === true;
     if (m2.extra) { m.extra = m.extra || { opgelost: 0, sterren: 0, fouten: 0, tijd: 0 }; for (const k of ['opgelost', 'sterren', 'fouten', 'tijd']) m.extra[k] = Math.max(m.extra[k] || 0, m2.extra[k] || 0); }
     if (m2.record) { m.record = m.record || {}; for (const [k, v] of Object.entries(m2.record)) m.record[k] = Math.max(m.record[k] || 0, v); }
     if (m2.laatst && (!m.laatst || m2.laatst > m.laatst)) m.laatst = m2.laatst;

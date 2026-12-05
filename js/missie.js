@@ -201,7 +201,7 @@ function bouwPunten() {
 
 function magOpenen(i) {
   const m = V.missie(missie.id);
-  if (m.vrijgegeven) return true; // les met de hand als gekend aangeduid: alles vrij te kiezen
+  if (m.vrijgegeven || m.meester) return true; // les met de hand als gekend aangeduid: alles vrij te kiezen
   return i <= huidig || items.slice(0, i).every((it) => m.gedaan[it.id] || it.blok === 'bonus');
 }
 
@@ -463,7 +463,36 @@ function gelukt() {
   toonXp();
   zetKnoppen();
   bouwPunten();
-  if (!extraModus) controleerMissieKlaar();
+  if (!extraModus) { controleerMissieKlaar(); biedOverslaanAan(); }
+}
+
+// Gaat het goed? Na minstens 10 sterke oefeningen mag je de reeks afmaken of doorgaan naar de volgende missie.
+const OVERSLAAN_MIN = 10, OVERSLAAN_GEMIDDELDE = 2.5;
+let overslaanGetoond = false;
+function biedOverslaanAan() {
+  const m = V.missie(missie.id);
+  if (m.klaar || m.meester || m.overslaanNee || overslaanGetoond) return;
+  const oef = items.filter((it) => ['oefenen', 'mix'].includes(it.blok));
+  const gedaan = oef.filter((it) => m.gedaan[it.id]);
+  if (gedaan.length < OVERSLAAN_MIN || gedaan.length >= oef.length) return;
+  const sterren = gedaan.reduce((s, it) => s + (m.sterren[it.id] || 0), 0);
+  if (sterren / gedaan.length < OVERSLAAN_GEMIDDELDE) return;
+  overslaanGetoond = true;
+  const vak = document.createElement('div'); vak.className = 'overslaan';
+  const t = document.createElement('p'); t.className = 'vraag';
+  t.textContent = `Knap! Je deed al ${gedaan.length} oefeningen heel goed. Wil je de reeks afmaken, of meteen door naar de volgende missie?`;
+  const rij = document.createElement('div'); rij.className = 'rij';
+  const af = document.createElement('button'); af.className = 'knop'; af.textContent = 'Reeks afmaken';
+  const door = document.createElement('button'); door.className = 'knop accent'; door.textContent = 'Overslaan en doorgaan';
+  af.addEventListener('click', () => { m.overslaanNee = true; V.bewaar(); vak.remove(); });
+  door.addEventListener('click', () => {
+    V.zetMeester(missie.id);
+    confetti(); geluid('klaar');
+    toast('Missie voltooid! De volgende missie staat open.');
+    setTimeout(() => { location.href = 'index.html'; }, 1600);
+  });
+  rij.append(af, door); vak.append(t, rij);
+  $('.kaart').appendChild(vak);
 }
 
 function controleerBadges(sterren) {

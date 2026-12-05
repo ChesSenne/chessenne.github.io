@@ -86,7 +86,7 @@ function teken(index) {
         li.appendChild(s);
       }
       ul.appendChild(li);
-      const vrij = !!(d.missies[m.id] && d.missies[m.id].vrijgegeven);
+      const vrij = !!(d.missies[m.id] && (d.missies[m.id].vrijgegeven || d.missies[m.id].meester));
       vorigeOk = vorigeOk && (vrij || (klaar && sterren >= m.minSterren));
     });
     if (!w.missies.length) {

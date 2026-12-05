@@ -333,3 +333,5 @@ kbd { font-family: inherit; font-weight: 700; font-size: .75rem; background: var
 .welkom .knop.dagknop { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); color: #fff; }
 .welkom .knop.dagknop:hover { background: rgba(255,255,255,.2); }
 .welkom .knop.dagknop .ic { color: #FFC266; }
+.overslaan { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-klein); background: var(--goed-licht); border: 1px solid #B7DEC9; }
+.overslaan .vraag { color: var(--goed); }

@@ -1,6 +1,6 @@
 // ChesSenne: eenvoudige service worker. Na het eerste bezoek werkt alles offline.
 // Verhoog VERSIE bij elke nieuwe oplevering, dan haalt de app de nieuwe bestanden op.
-const VERSIE = 'chessenne-v7';
+const VERSIE = 'chessenne-v8';
 const KERN = [
   './', 'index.html', 'missie.html', 'instellingen.html', 'css/app.css',
   'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/generatoren.js', 'js/missie.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
