@@ -88,9 +88,9 @@ p { text-wrap: pretty; }
 /* ---------- knoppen ---------- */
 .knop {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: 52px; padding: 0 18px; border-radius: var(--r-klein);
+  min-height: 52px; padding: 8px 18px; border-radius: var(--r-klein); max-width: 100%;
   border: 1px solid var(--lijn); background: var(--vlak); color: var(--inkt);
-  font-weight: 700; font-size: .85rem; cursor: pointer; white-space: nowrap; text-decoration: none;
+  font-weight: 700; font-size: .85rem; line-height: 1.25; text-align: center; cursor: pointer; text-decoration: none;
   transition: background .15s, border-color .15s;
 }
 .knop:hover { background: var(--papier); border-color: #C5CEDD; }
@@ -184,7 +184,7 @@ p { text-wrap: pretty; }
 .waardes { display: flex; flex-wrap: wrap; gap: 6px; font-size: .75rem; }
 .waardes span { background: var(--papier); border-radius: 6px; padding: 4px 10px; font-weight: 700; color: var(--inkt); }
 .teller { font-weight: 700; color: var(--zacht); font-size: .85rem; }
-.knop.keuze { height: 56px; font-size: .95rem; }
+.knop.keuze { min-height: 56px; font-size: .95rem; }
 .knop.keuze.juist { background: var(--goed); border-color: var(--goed); color: #fff; opacity: 1; }
 .knop.keuze.mis { border-color: var(--fout); color: var(--fout); animation: schud .35s; }
 .knop.keuze.wijs { box-shadow: 0 0 0 3px var(--accent); }
@@ -211,9 +211,10 @@ p { text-wrap: pretty; }
 /* ---------- meldingen en confetti ---------- */
 .toasts { position: fixed; top: calc(var(--kop) + 12px); right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 50; align-items: flex-end; pointer-events: none; max-width: min(420px, calc(100vw - 32px)); }
 .toast { pointer-events: auto; }
-.toast { display: flex; align-items: center; gap: 12px; background: var(--inkt); color: #fff; padding: 12px 18px; border-radius: var(--r-klein); font-weight: 600; font-size: .85rem; box-shadow: 0 12px 30px -10px rgba(19,35,74,.6); transition: opacity .4s, transform .4s; }
+.toast { display: flex; flex-wrap: wrap; align-items: center; max-width: 100%; gap: 12px; background: var(--inkt); color: #fff; padding: 12px 18px; border-radius: var(--r-klein); font-weight: 600; font-size: .85rem; box-shadow: 0 12px 30px -10px rgba(19,35,74,.6); transition: opacity .4s, transform .4s; }
 .toast.weg { opacity: 0; transform: translateY(8px); }
-.toast button { background: var(--accent); color: #fff; border: 0; border-radius: 8px; height: 40px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+.toast span { flex: 1 1 180px; min-width: 0; }
+.toast button { flex: none; min-height: 40px; background: var(--accent); color: #fff; border: 0; border-radius: 8px; height: 40px; padding: 0 14px; font-weight: 700; cursor: pointer; }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
 
 /* ---------- startpagina ---------- */
@@ -256,7 +257,7 @@ p { text-wrap: pretty; }
 .instel > h1 { margin: 0 0 4px; font-size: 1.6rem; color: var(--inkt); }
 .instel h3 { margin: 20px 0 6px; font-size: .9rem; color: var(--inkt); }
 .rij { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.keuzeknop { height: 52px; padding: 0 18px; border-radius: var(--r-klein); border: 1px solid var(--lijn); background: var(--vlak); cursor: pointer; font-weight: 700; color: var(--inkt); font-size: .85rem; }
+.keuzeknop { min-height: 52px; padding: 8px 18px; line-height: 1.25; max-width: 100%; border-radius: var(--r-klein); border: 1px solid var(--lijn); background: var(--vlak); cursor: pointer; font-weight: 700; color: var(--inkt); font-size: .85rem; }
 .keuzeknop:hover { background: var(--papier); }
 .keuzeknop[aria-pressed="true"] { border: 2px solid var(--inkt); background: var(--info-licht); }
 .keuzeknop.dys { font-family: "OpenDyslexic", sans-serif; }
@@ -328,10 +329,20 @@ kbd { font-family: inherit; font-weight: 700; font-size: .75rem; background: var
 .les { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--lijn-zacht); }
 .les span { display: block; font-weight: 700; font-size: .9rem; }
 .les small { color: var(--zacht); font-size: .75rem; }
-.les .knop { height: 44px; font-size: .78rem; flex: none; }
+.les .knop { min-height: 44px; font-size: .78rem; flex: none; }
 .heldKnoppen { position: relative; z-index: 1; gap: 10px; }
 .welkom .knop.dagknop { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.35); color: #fff; }
 .welkom .knop.dagknop:hover { background: rgba(255,255,255,.2); }
 .welkom .knop.dagknop .ic { color: #FFC266; }
 .overslaan { margin-top: 16px; padding: 14px 16px; border-radius: var(--r-klein); background: var(--goed-licht); border: 1px solid #B7DEC9; }
 .overslaan .vraag { color: var(--goed); }
+
+/* smalle schermen: knoppen nooit breder dan het scherm, tekst loopt mee */
+.knop > span, .knop { overflow-wrap: anywhere; }
+.knop .ic, .knop svg { flex: none; }
+@media (max-width: 700px) {
+  .heldKnoppen { display: flex; flex-direction: column; align-items: stretch; }
+  .heldKnoppen .knop, .welkom .knop { align-self: stretch; width: 100%; justify-content: flex-start; text-align: left; }
+  .toasts { left: 12px; right: 12px; max-width: none; align-items: stretch; }
+  .welkom { padding: 24px 20px; }
+}
