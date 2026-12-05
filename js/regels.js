@@ -34,6 +34,12 @@ export class Spel {
 
   alleZetten() { return this.c.moves({ verbose: true }); }
 
+  // Kan het stuk zo bewegen als we de eigen koning even vergeten? (voor uitleg bij een verboden zet)
+  kanBewegen(van, naar) {
+    const veld = (sq) => 'abcdefgh'[sq & 15] + (8 - (sq >> 4));
+    try { return this.c._moves({ legal: false, square: van }).some((m) => veld(m.to) === naar); } catch { return false; }
+  }
+
   vind(van, naar) {
     const z = this.zettenVan(van).filter((m) => m.to === naar);
     if (!z.length) return null;

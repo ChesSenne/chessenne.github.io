@@ -89,7 +89,16 @@ Voortgang verloren? Bij **Voortgang herstellen** duid je per les aan "Deze les k
 - **benoem**: `veld` is het juiste antwoord. Het kind tikt een letter en een cijfer.
 - **plaats**: `stukken` is het bakje (FEN-letters, hoofdletter is wit), `toon` zijn de juiste velden. Met `doel: "mat"` of `doelStand` (FEN die bereikt moet worden).
 - **race**: veldenrace met `duur` (seconden) en `drempels` voor 1, 2 en 3 sterren.
-- **zet met `doel: "veiligaanval"`**: elke zet die een zwart stuk aanvalt vanaf een veld dat zwart niet aanvalt, is goed.
+- **zet met `doel: "veiligaanval"`**: elke zet die een stuk van de tegenstander aanvalt vanaf een veld waar het niet geslagen kan worden, is goed. Werkt voor wit en zwart.
+
+### Nieuwe oefenvormen (pakket 2)
+
+- **zet met `doel: "beste"`**: de app rekent met de materiaalrekenaar (js/analyse.js) uit welke zetten niets verliezen. Elke zet die even goed is als de beste, telt als juist. Zo werken Verdedigen, Sla een ongedekt stuk en Schaak opheffen. Extra velden: `moetSlaan: true` (alleen slagzetten) en `fouttekst` (eigen melding bij een slechtere zet).
+- **zet met `doel: "schaak"`**: elke zet die schaak geeft is goed. Met `veilig: true` moet het schakende stuk ook veilig staan.
+- **plaats met `doel: "veiligaanval"`**: zet het stuk uit het bakje op een veld waar het iets veilig aanvalt. In `toon` staan alle goede velden (voor de hint).
+- Is zwart aan zet (`b` in de FEN), dan draait het bord vanzelf mee.
+- Een verboden zet bij schaak krijgt een eigen uitleg: "Dan blijft je koning schaak staan."
+- Nieuwe generatoren: `pion`, `schaak` (snel, live in de app) en `verdedig`, `ongedekt`, `ophef` (zwaarder: die zijn vooraf gemaakt en staan als vaste extra oefeningen in de missie).
 - **velden met `enkelKlik: true`**: één veld aanklikken, meteen gecontroleerd.
 
 ### Opbouw en Extra oefenen

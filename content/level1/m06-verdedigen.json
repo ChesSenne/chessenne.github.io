@@ -1,0 +1,1335 @@
+{
+ "id": "L1-M06",
+ "level": 1,
+ "titel": "Verdedigen",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M06-U1",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Weggaan",
+     "fen": "2r5/8/8/8/2B5/8/8/8 w - - 0 1",
+     "oplossing": [
+      "c4d5"
+     ],
+     "markeer": {
+      "oranje": [
+       "c4"
+      ]
+     },
+     "uitleg": "Slaan is leuk, maar je tegenstander mag ook slaan. Staat jouw stuk aangevallen, dan kan je het vaak redden. Manier 1: weggaan.",
+     "opdracht": "De zwarte toren valt je loper aan. Zet de loper op een veilig veld.",
+     "na": "Weg uit de aanval. De loper is gered."
+    },
+    {
+     "id": "L1-M06-U2",
+     "type": "zet",
+     "doel": "exact",
+     "titel": "Dekken",
+     "fen": "3r4/8/8/8/3N4/8/2P5/8 w - - 0 1",
+     "oplossing": [
+      "c2c3"
+     ],
+     "pijlen": [
+      [
+       "c2",
+       "c3",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Manier 2: dekken. Je zet een ander stuk zo dat het je aangevallen stuk beschermt. Slaat zwart, dan sla jij terug.",
+     "opdracht": "De toren valt je paard aan. Dek het paard met je pion.",
+     "na": "Slaat de toren nu het paard, dan pakt jouw pion de toren."
+    },
+    {
+     "id": "L1-M06-U3",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "De aanvaller slaan",
+     "fen": "8/8/8/1b6/P7/8/4Q3/8 w - - 0 1",
+     "oplossing": [
+      "a4b5"
+     ],
+     "markeer": {
+      "oranje": [
+       "e2"
+      ],
+      "rood": [
+       "b5"
+      ]
+     },
+     "uitleg": "Manier 3: sla de aanvaller. Dat is vaak de beste manier, want dan win je meteen iets.",
+     "opdracht": "De loper valt je dame aan. Sla de loper.",
+     "na": "Weg is de aanvaller!"
+    },
+    {
+     "id": "L1-M06-U4",
+     "type": "zet",
+     "doel": "exact",
+     "titel": "Tussenplaatsen",
+     "fen": "r7/8/8/8/8/8/Q1N5/8 w - - 0 1",
+     "oplossing": [
+      "c2a3"
+     ],
+     "ookGoed": [
+      "c2a1"
+     ],
+     "uitleg": "Manier 4: tussenplaatsen. Je zet een stuk tussen de aanvaller en je aangevallen stuk.",
+     "opdracht": "De toren valt je dame aan. Zet je paard ertussen, op een veld dat gedekt is.",
+     "hints": [
+      "Het paard moet op de a-lijn komen, tussen de toren en de dame."
+     ],
+     "na": "De weg naar de dame is versperd."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M06-S1",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Samen: dek het paard",
+     "fen": "8/3r1p2/pk4p1/1p6/2pNP3/5P2/PPP1B1P1/6K1 w - - 0 1",
+     "oplossing": [
+      "c2c3"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p14 (181550), diagram 1",
+     "twijfel": false,
+     "goedeZetten": [
+      "c2c3"
+     ],
+     "pijlen": [
+      [
+       "d7",
+       "d4",
+       "rood"
+      ]
+     ],
+     "uitleg": "Samen: de zwarte toren valt je paard aan. Het paard kan nergens veilig heen. Welke pion kan het paard dekken?"
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P17-D2",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "2r5/pk4p1/1p4Rb/3b4/4P3/1NP4P/1PK5/8 w - - 0 1",
+     "oplossing": [
+      "e4d5"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 2",
+     "twijfel": false,
+     "goedeZetten": [
+      "e4d5"
+     ]
+    },
+    {
+     "id": "L1-P17-D10",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "3q3r/5pk1/1p3p2/3Q4/8/1P4P1/P2B1PK1/8 w - - 0 1",
+     "oplossing": [
+      "d5d8"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 10",
+     "twijfel": false,
+     "goedeZetten": [
+      "d5d8"
+     ]
+    },
+    {
+     "id": "L1-P17-D1",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "8/1p2npk1/6p1/3Np3/8/4P1P1/1P3PK1/8 b - - 0 1",
+     "oplossing": [
+      "e7d5"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 1",
+     "twijfel": false,
+     "goedeZetten": [
+      "e7d5"
+     ]
+    },
+    {
+     "id": "L1-P17-D3",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "r2k4/8/6p1/1pPn1p2/4B3/1P6/2RK4/8 b - - 0 1",
+     "oplossing": [
+      "f5e4"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 3",
+     "twijfel": false,
+     "goedeZetten": [
+      "f5e4"
+     ]
+    },
+    {
+     "id": "L1-P14-D4",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "2n5/5kpp/2p5/prB1p3/8/P3PP2/K5PP/5R2 w - - 0 1",
+     "oplossing": [
+      "f1c1"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p14 (181550), diagram 4",
+     "twijfel": false,
+     "goedeZetten": [
+      "f1c1"
+     ]
+    },
+    {
+     "id": "L1-P14-D2",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "6k1/4b1p1/3p3p/5n2/8/2PB2PP/2P2P2/6K1 b - - 0 1",
+     "oplossing": [
+      "g7g6"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p14 (181550), diagram 2",
+     "twijfel": false,
+     "goedeZetten": [
+      "g7g6"
+     ]
+    },
+    {
+     "id": "L1-P14-D3",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "k3b3/ppn5/5p2/1P3Pp1/P3K3/8/8/2R5 b - - 0 1",
+     "oplossing": [
+      "a8b8"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 3",
+     "twijfel": false,
+     "goedeZetten": [
+      "a8b8"
+     ]
+    },
+    {
+     "id": "L1-P17-D6",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "8/1k5p/2p1prp1/4b3/6P1/2B4P/1P4K1/7R b - - 0 1",
+     "oplossing": [
+      "e5c3"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 6",
+     "twijfel": false,
+     "goedeZetten": [
+      "e5c3"
+     ]
+    },
+    {
+     "id": "L1-P17-D9",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "8/2p5/1prk1p2/6n1/1P6/1P2RB2/1K4P1/8 b - - 0 1",
+     "oplossing": [
+      "g5f3"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 9",
+     "twijfel": false,
+     "goedeZetten": [
+      "g5f3"
+     ]
+    },
+    {
+     "id": "L1-P17-D4",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "7r/1k5p/1p4p1/2b5/2PB3P/6P1/2P3K1/1R6 b - - 0 1",
+     "oplossing": [
+      "c5d4"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 4",
+     "twijfel": false,
+     "goedeZetten": [
+      "c5d4"
+     ]
+    },
+    {
+     "id": "L1-P14-D5",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "4k3/p3n3/1p3bp1/4N2p/2P1p3/1PP3P1/5BKP/8 w - - 0 1",
+     "oplossing": [
+      "f2d4"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 5",
+     "twijfel": false,
+     "goedeZetten": [
+      "f2d4"
+     ]
+    },
+    {
+     "id": "L1-P14-D8",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "1k1r4/pp6/1np2p2/6p1/3Pb1P1/4PN2/P2B1P1P/4R1K1 w - - 0 1",
+     "oplossing": [
+      "g1g2"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 8",
+     "twijfel": false,
+     "goedeZetten": [
+      "g1g2"
+     ]
+    },
+    {
+     "id": "L1-P14-D7",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "6k1/1p3pp1/1p6/pP1b1P1p/6n1/2K5/3R2P1/4R3 b - - 0 1",
+     "oplossing": [
+      "g4f6"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 7",
+     "twijfel": false,
+     "goedeZetten": [
+      "g4f6"
+     ]
+    },
+    {
+     "id": "L1-P17-D7",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "5k2/4r3/1b6/5p2/1p3p2/1P5P/3NRP2/1K6 w - - 0 1",
+     "oplossing": [
+      "e2e7"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p17 (181556), diagram 7",
+     "twijfel": false,
+     "goedeZetten": [
+      "e2e7"
+     ]
+    },
+    {
+     "id": "L1-P17-D11",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "8/1p3k2/2p1n1pb/5p2/2PNp3/1P4P1/2B1KP1P/8 w - - 0 1",
+     "oplossing": [
+      "d4e6"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p17 (181556), diagram 11",
+     "twijfel": false,
+     "goedeZetten": [
+      "d4e6"
+     ]
+    },
+    {
+     "id": "L1-P17-D8",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "3q4/4b1pk/7p/4p1B1/4P2P/4Q1P1/8/7K w - - 0 1",
+     "oplossing": [
+      "g5e7"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p17 (181556), diagram 8",
+     "twijfel": false,
+     "goedeZetten": [
+      "g5e7"
+     ]
+    },
+    {
+     "id": "L1-P14-D9",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "2r2nk1/2P3p1/p7/8/8/P1N2RK1/8/8 w - - 0 1",
+     "oplossing": [
+      "c3d5"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 9",
+     "twijfel": false,
+     "goedeZetten": [
+      "c3d5"
+     ]
+    },
+    {
+     "id": "L1-P14-D10",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "8/1pk1b3/2p2p1p/7P/5R1n/PP6/8/5K2 b - - 0 1",
+     "oplossing": [
+      "f6f5"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 10",
+     "twijfel": false,
+     "goedeZetten": [
+      "f6f5"
+     ]
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P9-D8-H",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "8/5r2/2b5/8/8/8/4N1R1/8 w - - 0 1",
+     "oplossing": [
+      "e2d4"
+     ],
+     "opdracht": "Val een stuk van zwart aan, op een veld waar zwart jou niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart aanvalt. Daar mag je niet staan.",
+      "Probeer elk van je stukken: waar kan het naartoe?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p9 (072557), diagram 8",
+     "twijfel": false,
+     "aantalOplossingen": 2
+    },
+    {
+     "id": "L1-P17-D12",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "4r1k1/3bRpp1/3p1n1p/8/2PP4/R1K3P1/7P/8 w - - 0 1",
+     "oplossing": [
+      "e7e8"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p17 (181556), diagram 12",
+     "twijfel": false,
+     "goedeZetten": [
+      "e7e8"
+     ]
+    },
+    {
+     "id": "L1-P11-D6-H",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/2p1b3/3P4/4q3/8/8/8 w - - 0 1",
+     "velden": "auto:d5",
+     "markeer": {
+      "oranje": [
+       "d5"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op d5 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 6",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P14-D6",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "8/1p1k1p1p/p2pbn2/4p3/4P3/P7/1PPB2PP/1N2K3 w - - 0 1",
+     "oplossing": [
+      "b1c3"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p14 (181550), diagram 6",
+     "twijfel": false,
+     "goedeZetten": [
+      "b1c3"
+     ]
+    },
+    {
+     "id": "L1-P12-D8-H",
+     "type": "plaats",
+     "doel": "veiligaanval",
+     "titel": "Bedenk een aanval",
+     "fen": "8/8/8/8/3p4/1P6/P7/R7 w - - 0 1",
+     "stukken": [
+      "q"
+     ],
+     "toon": [
+      "a3",
+      "a5",
+      "a6",
+      "a7",
+      "a8",
+      "b2",
+      "b4",
+      "b5",
+      "b6",
+      "b7",
+      "b8",
+      "c2",
+      "c3",
+      "d2",
+      "d3",
+      "d5",
+      "e2",
+      "e3",
+      "e6",
+      "f2",
+      "f3",
+      "f7",
+      "g2",
+      "g3",
+      "g8",
+      "h2",
+      "h3"
+     ],
+     "opdracht": "Zet de zwarte dame op een veld waar hij een stuk van wit aanvalt. Wit mag hem daar niet kunnen slaan.",
+     "hints": [
+      "Kies eerst welk stuk je wil aanvallen.",
+      "Controleer: kan wit dat veld bereiken? Dan is het niet veilig."
+     ],
+     "waarom": "Op de groene velden val je veilig aan. Er zijn 27 goede velden.",
+     "niveau": 2,
+     "bron": "werkboek p12 (072615), diagram 8",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P17-D5",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "2b5/6kp/5np1/8/8/2r2P2/5PK1/2R4R b - - 0 1",
+     "oplossing": [
+      "c3c1"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p17 (181556), diagram 5",
+     "twijfel": false,
+     "goedeZetten": [
+      "c3c1"
+     ]
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-P14-D11",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "r7/2p1k2p/4p1n1/1pP1Ppp1/1P1R4/P5P1/1B1K3P/8 w - - 0 1",
+     "oplossing": [
+      "d4d3"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p14 (181550), diagram 11",
+     "twijfel": false,
+     "goedeZetten": [
+      "d4d3"
+     ]
+    },
+    {
+     "id": "L1-P14-D12",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "r7/3k4/2p3bp/PpPp2p1/3P4/2N2P1P/P5P1/3KB3 w - - 0 1",
+     "oplossing": [
+      "c3e2"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p14 (181550), diagram 12",
+     "twijfel": false,
+     "goedeZetten": [
+      "c3e2"
+     ]
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [
+   {
+    "id": "L1-M06-X-n1-1",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/k7/1N6/7K/1P6/8/4r3/6q1 w - - 0 1",
+    "oplossing": [
+     "b6c8"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-2",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "5k2/8/8/8/5N2/1p4q1/4B3/7K w - - 0 1",
+    "oplossing": [
+     "f4d5"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-3",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "4k3/1N2r3/6K1/1p5N/8/8/8/8 w - - 0 1",
+    "oplossing": [
+     "b7d6"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-4",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/2K3k1/7N/8/1p6/3P4/8/3n4 w - - 0 1",
+    "oplossing": [
+     "h6g4"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-5",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/4K3/8/8/8/6p1/k2q2R1/1R6 w - - 0 1",
+    "oplossing": [
+     "g2d2"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-6",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "6R1/8/8/1n2K3/8/8/7r/2Nk4 w - - 0 1",
+    "oplossing": [
+     "g8g1"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-7",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/6K1/2P5/2p5/6Nk/8/8/1n6 w - - 0 1",
+    "oplossing": [
+     "c6c7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-8",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/3bp3/8/7N/4R2K/3k4/8/8 w - - 0 1",
+    "oplossing": [
+     "e4e7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-9",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/4k3/2p5/2q3Q1/K7/8/6P1/8 w - - 0 1",
+    "oplossing": [
+     "g5c5"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-10",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "6q1/7Q/8/8/1KN4k/8/6p1/8 w - - 0 1",
+    "oplossing": [
+     "h7g8"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-11",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "4k2R/N5b1/8/5p2/8/8/4K3/8 w - - 0 1",
+    "oplossing": [
+     "h8h7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-12",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/4K3/8/r6P/8/8/1n4k1/5R2 w - - 0 1",
+    "oplossing": [
+     "f1b1"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-13",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "5R2/4p3/8/5q2/1k6/8/P7/6K1 w - - 0 1",
+    "oplossing": [
+     "f8f5"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n1-14",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "1n5Q/7k/8/1p6/8/8/6KP/8 w - - 0 1",
+    "oplossing": [
+     "h8b8"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-1",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/8/5r2/8/4k3/N4b2/5KR1/6Qq w - - 0 1",
+    "oplossing": [
+     "g1h1"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-2",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "6q1/8/1B6/8/8/7K/kRR5/b1r5 w - - 0 1",
+    "oplossing": [
+     "b2a2"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-3",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/7P/8/6p1/6K1/8/1q2RQ2/5b1k w - - 0 1",
+    "oplossing": [
+     "h7h8r"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-4",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "3n3K/R7/b7/5P2/8/2Rb4/1k6/8 w - - 0 1",
+    "oplossing": [
+     "c3c5"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-5",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "6K1/5P2/1k6/8/3b4/8/1p6/1bB4N w - - 0 1",
+    "oplossing": [
+     "c1b2"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-6",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "2K1Q3/B5n1/8/8/1p6/8/kP1r4/8 w - - 0 1",
+    "oplossing": [
+     "e8g8"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-7",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "4N3/8/2P3Np/5k2/8/6b1/8/5n1K w - - 0 1",
+    "oplossing": [
+     "g6e7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-8",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "r7/8/8/6k1/1KN3R1/4P3/p7/6n1 w - - 0 1",
+    "oplossing": [
+     "g4g1"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-9",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "k7/8/3P3K/4P1Q1/8/7n/8/n6b w - - 0 1",
+    "oplossing": [
+     "g5f6"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-10",
+    "type": "zet",
+    "doel": "veiligaanval",
+    "titel": "Val veilig aan",
+    "fen": "8/8/8/8/2r5/6q1/3Q4/8 w - - 0 1",
+    "oplossing": [
+     "d2d5"
+    ],
+    "opdracht": "Zet je dame zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+    "hints": [
+     "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-11",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/8/1K3pq1/8/7k/2P2Q1r/8/R7 w - - 0 1",
+    "oplossing": [
+     "a1a4"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-12",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "n1r5/8/3Pq3/8/5R2/8/3K1k2/6Q1 w - - 0 1",
+    "oplossing": [
+     "f4f2"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-13",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/3p4/8/3nR3/5k1K/6N1/1b6/3R4 w - - 0 1",
+    "oplossing": [
+     "e5f5"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n2-14",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/4K3/8/6Nb/2p1Pk2/2Q5/4q3/8 w - - 0 1",
+    "oplossing": [
+     "e7f6"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-1",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "Rr6/4p3/2R5/8/k7/P5K1/b7/q4N2 w - - 0 1",
+    "oplossing": [
+     "c6c1"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-2",
+    "type": "zet",
+    "doel": "veiligaanval",
+    "titel": "Val veilig aan",
+    "fen": "8/7q/3r4/8/8/1r6/4Q3/8 w - - 0 1",
+    "oplossing": [
+     "e2c4"
+    ],
+    "opdracht": "Zet je dame zo dat hij een zwart stuk aanvalt, op een veld waar zwart hem niet kan slaan.",
+    "hints": [
+     "Kijk eerst welke velden zwart allemaal aanvalt. Daar mag je niet staan."
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-3",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/3B4/2R5/2q3P1/8/5k2/1K4n1/1b2r1Q1 w - - 0 1",
+    "oplossing": [
+     "g1c5"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-4",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/4Rk2/2P5/1r4R1/3Kpq2/2N5/8/3n4 w - - 0 1",
+    "oplossing": [
+     "g5g7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-5",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "1Nk2R2/8/8/2b1P1r1/2p4p/2K5/3Q4/8 w - - 0 1",
+    "oplossing": [
+     "d2d7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-6",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "8/1P6/1p5k/6Q1/4Pq2/2p5/2p4R/K7 w - - 0 1",
+    "oplossing": [
+     "g5f6"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-7",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "6n1/2R5/r1q1N3/k7/8/3pB3/P7/K7 w - - 0 1",
+    "oplossing": [
+     "c7c6"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M06-X-n3-8",
+    "type": "zet",
+    "doel": "beste",
+    "titel": "Red je stuk",
+    "fen": "4nb2/7K/2Qb4/R1k2p2/8/8/P1N5/8 w - - 0 1",
+    "oplossing": [
+     "c6c7"
+    ],
+    "opdracht": "Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.",
+    "hints": [
+     "Welk wit stuk staat aangevallen en is niet gedekt?",
+     "Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   }
+  ],
+  "generatoren": [
+   {
+    "soort": "valaan",
+    "stukken": "RBQN",
+    "gewicht": 1
+   },
+   {
+    "soort": "pion",
+    "stukken": "",
+    "gewicht": 1
+   }
+  ]
+ }
+}

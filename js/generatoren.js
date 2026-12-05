@@ -1,6 +1,8 @@
 // ChesSenne: maakt onbeperkt nieuwe oefeningen voor "Extra oefenen".
 // Elke oefening wordt met de echte schaakregels gecontroleerd voor ze getoond wordt.
 import { Spel } from './regels.js';
+import { Chess } from '../vendor/chess.js';
+import { besteZetten, dreiging, stand } from './analyse.js';
 
 const FILES = 'abcdefgh';
 const NAAM = { p: 'pion', n: 'paard', b: 'loper', r: 'toren', q: 'dame', k: 'koning' };
@@ -123,6 +125,105 @@ const GENERATOREN = {
     return GENERATOREN.bereik({ niveau });
   },
 
+  pion({ niveau = 1 }) {
+    for (let poging = 0; poging < 80; poging++) {
+      const zwart = niveau >= 2 && r(2) === 0;
+      const rij = niveau === 1 ? (zwart ? 7 : 2) : 2 + r(6);
+      const v = veld(r(8), rij);
+      const lijst = [[v, zwart ? 'p' : 'P']];
+      const bezet = new Set([v]);
+      const voor = zwart ? -1 : 1;
+      const f = FILES.indexOf(v[0]);
+      const extra = niveau === 1 ? r(2) : niveau === 2 ? 2 : 3;
+      const kandidaten = [];
+      for (const df of [-1, 0, 1]) for (const dr of [1, 2]) {
+        const ff = f + df, rr = rij + voor * dr;
+        if (ff >= 0 && ff < 8 && rr >= 2 && rr <= 7) kandidaten.push(veld(ff, rr));
+      }
+      for (let i = 0; i < extra && kandidaten.length; i++) {
+        const w = kandidaten.splice(r(kandidaten.length), 1)[0];
+        if (bezet.has(w)) continue; bezet.add(w);
+        lijst.push([w, kies(zwart ? ['N', 'B', 'R', 'P', 'p', 'n'] : ['n', 'b', 'r', 'p', 'P', 'N'])]);
+      }
+      const fen = maakFen(lijst, zwart ? 'b' : 'w');
+      const spel = new Spel(fen);
+      if (!spel.bereik(v).length) continue;
+      return { id: nieuwId('pion'), type: 'velden', titel: `Waar kan de ${zwart ? 'zwarte' : 'witte'} pion naartoe?`, fen, velden: `auto:${v}`, markeer: { oranje: [v] }, opdracht: `Klik alle velden aan waar de ${zwart ? 'zwarte' : 'witte'} pion naartoe kan. Druk dan op Controleer.`, hints: ['Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen.'] };
+    }
+    return GENERATOREN.bereik({ stukken: 'RBN', niveau });
+  },
+
+  verdedig({ niveau = 1 }) {
+    const t0 = Date.now();
+    for (let poging = 0; poging < 2000 && Date.now() - t0 < 600; poging++) {
+      const st = echteStelling(niveau, 'verdedig');
+      if (!st) continue;
+      const { fen, spel } = st;
+      if (spel.schaak()) continue;
+      if (!stukkenVan(spel, 'w').some(([v, t]) => t !== 'k' && t !== 'p' && hangt(spel, v, t))) continue;
+      if (dreiging(spel) < 3) continue;
+      const { beste, max } = besteZetten(spel);
+      if (!beste.length || max < stand(spel) - 0.5) continue;
+      if (beste.some((b) => b.slaat) && niveau === 1 && r(2)) continue;
+      return { id: nieuwId('verdedig'), type: 'zet', doel: 'beste', titel: 'Red je stuk', fen, oplossing: [beste[0].uci], opdracht: 'Zwart valt een stuk van je aan. Verdedig het: ga weg, dek het of sla de aanvaller.', hints: ['Welk wit stuk staat aangevallen en is niet gedekt?', 'Kan je het wegzetten op een veilig veld, of er een ander stuk naast zetten dat het dekt?'] };
+    }
+    return GENERATOREN.valaan({ niveau });
+  },
+
+  ongedekt({ niveau = 1 }) {
+    const t0 = Date.now();
+    for (let poging = 0; poging < 2000 && Date.now() - t0 < 600; poging++) {
+      const st = echteStelling(niveau, 'ongedekt');
+      if (!st) continue;
+      const { fen, spel } = st;
+      if (spel.schaak()) continue;
+      if (!spel.alleZetten().some((z) => z.captured && z.captured !== 'p' && !spel.c.attackers(z.to, 'b').length)) continue;
+      const { beste, max } = besteZetten(spel);
+      if (!beste.length || max - stand(spel) < 1 || !beste.every((b) => b.slaat)) continue;
+      // er moet ook een slagzet zijn die slecht is (een gedekt stuk), anders is het te makkelijk
+      if (niveau >= 2 && !spel.alleZetten().some((z) => z.captured && !beste.some((b) => b.van === z.from && b.naar === z.to))) continue;
+      return { id: nieuwId('ongedekt'), type: 'zet', doel: 'beste', moetSlaan: true, titel: 'Sla een ongedekt stuk', fen, oplossing: [beste[0].uci], opdracht: 'Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.', hints: ['Welke zwarte stukken kan je slaan?', 'Kijk per stuk: kan zwart na het slaan terugslaan?'] };
+    }
+    return GENERATOREN.kansla({ niveau });
+  },
+
+  schaak({ niveau = 1 }) {
+    const t0 = Date.now();
+    for (let poging = 0; poging < 2000 && Date.now() - t0 < 600; poging++) {
+      const st = echteStelling(niveau, 'schaak');
+      if (!st) continue;
+      const { fen, spel } = st;
+      if (spel.schaak()) continue;
+      const veilig = niveau >= 2;
+      const goed = [], slecht = [];
+      for (const z of spel.alleZetten()) {
+        spel.doe(z);
+        if (spel.schaak()) (staatVeilig(spel, z.to) ? goed : slecht).push(z.from + z.to + (z.promotion || ''));
+        spel.terug();
+      }
+      if (!goed.length || goed.length > 3) continue;
+      if (veilig && !slecht.length) continue;
+      return { id: nieuwId('schaak'), type: 'zet', doel: 'schaak', veilig, titel: veilig ? 'Geef veilig schaak' : 'Geef schaak', fen, oplossing: [goed[0]], opdracht: veilig ? 'Geef schaak, op een veld waar zwart je stuk niet kan slaan.' : 'Geef schaak aan de zwarte koning.', hints: ['Welke van je stukken kan de zwarte koning aanvallen?'] };
+    }
+    return GENERATOREN.valaan({ niveau });
+  },
+
+  ophef({ niveau = 1 }) {
+    const t0 = Date.now();
+    for (let poging = 0; poging < 3000 && Date.now() - t0 < 600; poging++) {
+      const st = echteStelling(niveau, 'ophef');
+      if (!st) continue;
+      const { fen, spel } = st;
+      if (!spel.schaak() || spel.mat()) continue;
+      if (spel.c.attackers(spel.c.findPiece({ type: 'k', color: 'w' })[0], 'b').length !== 1) continue;
+      const { beste, scores } = besteZetten(spel);
+      if (!beste.length) continue;
+      if (niveau >= 2 && scores.length - beste.length < 1) continue;
+      return { id: nieuwId('ophef'), type: 'zet', doel: 'beste', titel: 'Hef het schaak op', fen, oplossing: [beste[0].uci], opdracht: 'Je koning staat schaak. Hef het schaak op zonder iets weg te geven.', fouttekst: 'Zo hef je het schaak wel op, maar dan verlies je iets. Er is een betere manier.', hints: ['Drie manieren: weggaan, slaan of een stuk ertussen zetten.'] };
+    }
+    return GENERATOREN.valaan({ niveau });
+  },
+
   kansla({ stukken = 'RBQN', niveau = 1 }) {
     for (let poging = 0; poging < 60; poging++) {
       const l = kies(stukken.split(''));
@@ -141,6 +242,40 @@ const GENERATOREN = {
   },
 };
 
+// Alle stukken van een kleur: [veld, type]
+function stukkenVan(spel, kleur) {
+  const uit = [];
+  spel.c.board().forEach((rij) => rij.forEach((v) => { if (v && v.color === kleur) uit.push([v.square, v.type]); }));
+  return uit;
+}
+// Staat dit stuk in gevaar? (aangevallen en niet gedekt, of aangevallen door iets goedkopers)
+const W = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+function hangt(spel, v, type) {
+  const tegen = spel.c.attackers(v, 'b');
+  if (!tegen.length) return false;
+  if (!spel.c.attackers(v, 'w').length) return true;
+  return tegen.some((a) => W[spel.c.get(a).type] < W[type]);
+}
+
+// Een echte stelling met twee koningen. Wit aan zet. Soort bepaalt welke stukken er komen.
+function echteStelling(niveau, soort) {
+  const bezet = new Set();
+  const lijst = [];
+  const zet = (l, zonderRand = l.toLowerCase() === 'p') => { const v = vrijVeld(bezet, zonderRand); if (!v) return null; bezet.add(v); lijst.push([v, l]); return v; };
+  const wk = zet('K', false);
+  let zk;
+  for (let i = 0; i < 30; i++) { zk = vrijVeld(bezet); if (Math.abs(FILES.indexOf(zk[0]) - FILES.indexOf(wk[0])) > 1 || Math.abs(+zk[1] - +wk[1]) > 1) break; }
+  bezet.add(zk); lijst.push([zk, 'k']);
+  const stuks = { 1: [2, 2], 2: [3, 3], 3: [4, 4] }[niveau] || [2, 2];
+  const wit = ['Q', 'R', 'R', 'B', 'N', 'N', 'P', 'P', 'P'];
+  const zw = ['q', 'r', 'r', 'b', 'b', 'n', 'n', 'p', 'p', 'p'];
+  const trek = (pot, n) => { const p = [...pot]; for (let i = 0; i < n && p.length; i++) zet(p.splice(r(p.length), 1)[0]); };
+  trek(wit, stuks[0]); trek(zw, stuks[1]);
+  const fen = maakFen(lijst, 'w');
+  try { new Chess(fen); } catch { return null; }
+  return { fen, spel: new Spel(fen) };
+}
+
 // Alle zetten van het stuk op veld v die een zwart stuk aanvallen op een veilig veld (geen slagzet).
 export function veiligeAanvallen(spel, v) {
   const res = [];
@@ -148,7 +283,7 @@ export function veiligeAanvallen(spel, v) {
     if (z.captured) continue;
     spel.doe(z);
     const aanval = valtAan(spel, z.to);
-    const veilig = !spel.aangevallen(z.to, 'b');
+    const veilig = !spel.aangevallen(z.to, z.color === 'w' ? 'b' : 'w');
     spel.terug();
     if (aanval && veilig) res.push(z.from + z.to);
   }
@@ -156,7 +291,12 @@ export function veiligeAanvallen(spel, v) {
 }
 
 export function valtAan(spel, v) {
-  return spel.bereik(v).some((w) => { const s = spel.stuk(w); return s && s.color === 'b'; });
+  const eigen = spel.stuk(v); if (!eigen) return false;
+  return spel.bereik(v).some((w) => { const s = spel.stuk(w); return s && s.color !== eigen.color && s.type !== 'k'; });
+}
+// Staat het stuk op v veilig (de tegenstander kan het niet slaan)?
+export function staatVeilig(spel, v) {
+  const eigen = spel.stuk(v); return !!eigen && !spel.aangevallen(v, eigen.color === 'w' ? 'b' : 'w');
 }
 
 // Kies een nieuwe oefening uit de bak: vaste oefeningen uit het boek en gemaakte oefeningen door elkaar.

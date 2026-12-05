@@ -1,0 +1,825 @@
+{
+ "id": "L1-M07",
+ "level": 1,
+ "titel": "Sla een ongedekt stuk",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M07-U1",
+     "type": "keuze",
+     "titel": "Wat is een stuk waard?",
+     "fen": "8/8/8/8/8/8/8/1NBRQ3 w - - 0 1",
+     "uitleg": "Niet elk stuk is evenveel waard. Pion 1, paard 3, loper 3, toren 5, dame 9. De koning is onbetaalbaar.",
+     "opdracht": "Wat is meer waard: een toren, of een paard en een pion samen?",
+     "keuzes": [
+      "De toren",
+      "Het paard en de pion",
+      "Evenveel"
+     ],
+     "juist": 0,
+     "waarom": "Toren 5. Paard en pion samen: 3 + 1 = 4."
+    },
+    {
+     "id": "L1-M07-U2",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Een ongedekt stuk",
+     "fen": "8/8/2n5/8/8/8/8/2R5 w - - 0 1",
+     "oplossing": [
+      "c1c6"
+     ],
+     "uitleg": "Een stuk is ongedekt als niemand het beschermt. Sla je het, dan kan de tegenstander niet terugslaan. Gratis!",
+     "opdracht": "Sla het ongedekte paard.",
+     "na": "Gratis 3 punten."
+    },
+    {
+     "id": "L1-M07-U3",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Gedekt of ongedekt?",
+     "fen": "8/1p6/2n5/8/8/5b2/8/2R2R2 w - - 0 1",
+     "oplossing": [
+      "f1f3"
+     ],
+     "uitleg": "Is het stuk gedekt, dan slaat de tegenstander terug. Dan ruil je, of verlies je zelfs je eigen stuk. Kijk dus altijd eerst of het gedekt is.",
+     "opdracht": "Je kan het paard en de loper slaan. Welk stuk is ongedekt? Sla dat.",
+     "hints": [
+      "De pion op b7 beschermt het paard."
+     ],
+     "na": "Het paard was gedekt door de pion. De loper niet."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M07-S1",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Samen: zoek het ongedekte stuk",
+     "fen": "4k3/8/4np2/4p3/2B1P3/8/5P2/4K3 w - - 0 1",
+     "oplossing": [
+      "c4e6"
+     ],
+     "opdracht": "Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p16 (072627), diagram 1",
+     "twijfel": false,
+     "goedeZetten": [
+      "c4e6"
+     ],
+     "pijlen": [
+      [
+       "c4",
+       "e6",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Je loper valt het paard aan. Dekt de koning het paard? Kijk goed: de koning staat twee velden verder."
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P16-D3",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "r7/5kp1/5p2/3b4/p7/P1N3P1/5P2/4R1K1 w - - 0 1",
+     "oplossing": [
+      "c3d5"
+     ],
+     "opdracht": "Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p16 (072627), diagram 3",
+     "twijfel": false,
+     "goedeZetten": [
+      "c3d5"
+     ]
+    },
+    {
+     "id": "L1-P16-D5",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "4r1k1/1p3pp1/2pn4/8/7P/5BP1/1P3PK1/3R4 w - - 0 1",
+     "oplossing": [
+      "d1d6"
+     ],
+     "opdracht": "Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p16 (072627), diagram 5",
+     "twijfel": false,
+     "goedeZetten": [
+      "d1d6"
+     ]
+    },
+    {
+     "id": "L1-P16-D2",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "6k1/2p1b1pp/1pn5/4p1B1/8/P1N1P3/1P3PP1/4K3 b - - 0 1",
+     "oplossing": [
+      "e7g5"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p16 (072627), diagram 2",
+     "twijfel": false,
+     "goedeZetten": [
+      "e7g5"
+     ]
+    },
+    {
+     "id": "L1-P16-D4",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "r7/8/3k4/p2p4/3Pn3/2P3P1/3B2K1/2R5 b - - 0 1",
+     "oplossing": [
+      "e4d2"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 4",
+     "twijfel": false,
+     "goedeZetten": [
+      "e4d2"
+     ]
+    },
+    {
+     "id": "L1-P16-D6",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "8/r4pkp/4np2/2p5/8/BP6/2P2PP1/4R1K1 b - - 0 1",
+     "oplossing": [
+      "a7a3"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 6",
+     "twijfel": false,
+     "goedeZetten": [
+      "a7a3"
+     ]
+    },
+    {
+     "id": "L1-P16-D7",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "7k/4q1p1/2p4r/rp6/8/7P/2PQ2P1/3R1RK1 w - - 0 1",
+     "oplossing": [
+      "d2a5"
+     ],
+     "opdracht": "Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 7",
+     "twijfel": false,
+     "goedeZetten": [
+      "d2a5"
+     ]
+    },
+    {
+     "id": "L1-P16-D10",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "3r1bk1/5Npp/1pp5/8/1P6/2P5/5PPP/4R1K1 b - - 0 1",
+     "oplossing": [
+      "g8f7"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 10",
+     "twijfel": false,
+     "goedeZetten": [
+      "g8f7"
+     ]
+    },
+    {
+     "id": "L1-P16-D8",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "4n1k1/1p3qbp/2p5/2Q4N/8/1P5P/P5PK/5B2 b - - 0 1",
+     "oplossing": [
+      "f7f1"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 8",
+     "twijfel": false,
+     "goedeZetten": [
+      "f7f1"
+     ]
+    },
+    {
+     "id": "L1-P16-D9",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "6k1/5pp1/8/1p6/4n3/1B3KP1/1BP2b1P/8 w - - 0 1",
+     "oplossing": [
+      "f3e4"
+     ],
+     "opdracht": "Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 9",
+     "twijfel": false,
+     "goedeZetten": [
+      "f3e4"
+     ]
+    },
+    {
+     "id": "L1-P16-D11",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "r5k1/p5pp/1p3b2/3p4/2P5/5N1P/PP2RPP1/6K1 b - - 0 1",
+     "oplossing": [
+      "d5c4"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p16 (072627), diagram 11",
+     "twijfel": false,
+     "goedeZetten": [
+      "d5c4"
+     ]
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P17-D3-H",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "r2k4/8/6p1/1pPn1p2/4B3/1P6/2RK4/8 b - - 0 1",
+     "oplossing": [
+      "f5e4"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 3",
+     "twijfel": false,
+     "goedeZetten": [
+      "f5e4"
+     ]
+    },
+    {
+     "id": "L1-P14-D4-H",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "2n5/5kpp/2p5/prB1p3/8/P3PP2/K5PP/5R2 w - - 0 1",
+     "oplossing": [
+      "f1c1"
+     ],
+     "opdracht": "Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p14 (181550), diagram 4",
+     "twijfel": false,
+     "goedeZetten": [
+      "f1c1"
+     ]
+    },
+    {
+     "id": "L1-P9-D10-H",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "5n2/8/2B5/B4r2/8/8/8/8 w - - 0 1",
+     "oplossing": [
+      "c6e4"
+     ],
+     "opdracht": "Val een stuk van zwart aan, op een veld waar zwart jou niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart aanvalt. Daar mag je niet staan.",
+      "Probeer elk van je stukken: waar kan het naartoe?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p9 (072557), diagram 10",
+     "twijfel": false,
+     "aantalOplossingen": 2
+    },
+    {
+     "id": "L1-P11-D8-H",
+     "type": "velden",
+     "titel": "Waar kan de zwarte pion naartoe?",
+     "fen": "8/8/3nn3/8/8/8/4p3/3N1B2 b - - 0 1",
+     "velden": "auto:e2",
+     "markeer": {
+      "oranje": [
+       "e2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de zwarte pion op e2 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p11 (181541), diagram 8",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-P16-D12",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "4r3/1p3pkp/1Pp2np1/8/3b4/1P4N1/4BPPP/2R3K1 b - - 0 1",
+     "oplossing": [
+      "d4b6"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p16 (072627), diagram 12",
+     "twijfel": false,
+     "goedeZetten": [
+      "d4b6"
+     ]
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [
+   {
+    "id": "L1-M07-X-n1-1",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/4r3/4p1N1/4k3/8/8/7P/7K w - - 0 1",
+    "oplossing": [
+     "g6e7"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-2",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/1n1P3k/5P2/8/8/4bK2/8/8 w - - 0 1",
+    "oplossing": [
+     "f3e3"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-3",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "4B3/8/4n3/5P2/8/6p1/8/4k1K1 w - - 0 1",
+    "oplossing": [
+     "f5e6"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-4",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/8/P7/8/1K2k3/1p6/8/R2b4 w - - 0 1",
+    "oplossing": [
+     "a1d1"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-6",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "7k/8/1n6/1NP5/3p4/8/8/1K6 w - - 0 1",
+    "oplossing": [
+     "c5b6"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-9",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/K7/3B4/7p/8/2R3r1/8/6k1 w - - 0 1",
+    "oplossing": [
+     "d6g3"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-10",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/1Q2N3/r2r4/5k2/8/8/5K2/8 w - - 0 1",
+    "oplossing": [
+     "b7a6"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-11",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/3n1P2/8/1k3Q2/8/6K1/4r3/8 w - - 0 1",
+    "oplossing": [
+     "f5d7"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-12",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/8/B2p3k/8/P1b5/8/7K/8 w - - 0 1",
+    "oplossing": [
+     "a6c4"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-13",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "5R2/8/3nK3/1k1B4/8/p7/8/8 w - - 0 1",
+    "oplossing": [
+     "e6d6"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n1-14",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/5B2/8/8/6k1/1p6/7N/3K3b w - - 0 1",
+    "oplossing": [
+     "f7b3"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 1,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n2-1",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "b7/4kN2/r7/8/1B2Q2p/7K/8/8 w - - 0 1",
+    "oplossing": [
+     "e4e7"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n2-5",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/7K/1p5p/3Q4/8/R3k3/r4P2/8 w - - 0 1",
+    "oplossing": [
+     "d5a2"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n2-6",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/8/8/Rp6/2P5/5bp1/3k4/4NK2 w - - 0 1",
+    "oplossing": [
+     "e1f3"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n2-11",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "1r6/2K2pkR/8/3Q4/8/7R/b7/8 w - - 0 1",
+    "oplossing": [
+     "d5f7"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n2-12",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "1K6/1b6/8/8/1R4k1/B2b4/3P4/4r3 w - - 0 1",
+    "oplossing": [
+     "b8b7"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n2-14",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "8/2K5/8/3pR2k/4q3/8/1B5R/5n2 w - - 0 1",
+    "oplossing": [
+     "h2h5"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n3-1",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "6K1/2q5/8/P2r1Rk1/8/5B2/1p1p3N/8 w - - 0 1",
+    "oplossing": [
+     "f5d5"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n3-2",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "2nN4/7k/6P1/1K6/8/4B3/R3np1q/8 w - - 0 1",
+    "oplossing": [
+     "a2e2"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n3-5",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "2B3nR/8/1K6/2p5/8/4pQ2/5b1k/6N1 w - - 0 1",
+    "oplossing": [
+     "f3f2"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M07-X-n3-6",
+    "type": "zet",
+    "doel": "beste",
+    "moetSlaan": true,
+    "titel": "Sla een ongedekt stuk",
+    "fen": "3b4/5pK1/3R4/7P/1kp5/4n3/1Q2B3/8 w - - 0 1",
+    "oplossing": [
+     "g7f7"
+    ],
+    "opdracht": "Sla een stuk van zwart dat niet gedekt is. Zo win je materiaal.",
+    "hints": [
+     "Welke zwarte stukken kan je slaan?",
+     "Kijk per stuk: kan zwart na het slaan terugslaan?"
+    ],
+    "niveau": 3,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   }
+  ],
+  "generatoren": [
+   {
+    "soort": "kansla",
+    "stukken": "RBQN",
+    "gewicht": 1
+   },
+   {
+    "soort": "valaan",
+    "stukken": "RBQN",
+    "gewicht": 1
+   }
+  ]
+ }
+}

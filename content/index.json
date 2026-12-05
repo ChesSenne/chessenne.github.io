@@ -1,46 +1,66 @@
 {
-  "werelden": [
+ "werelden": [
+  {
+   "level": 1,
+   "naam": "Het Pionnenkamp",
+   "sub": "Stap 1: de stukken, slaan, schaak en je eerste mat",
+   "badge": "pionnenkamp",
+   "missies": [
     {
-      "level": 1,
-      "naam": "Het Pionnenkamp",
-      "sub": "Stap 1: de stukken, slaan, schaak en je eerste mat",
-      "badge": "pionnenkamp",
-      "missies": [
-        {
-          "pad": "level1/m01-bord",
-          "id": "L1-M01",
-          "titel": "Het bord"
-        },
-        {
-          "pad": "level1/m02-toren-loper",
-          "id": "L1-M02",
-          "titel": "De toren en de loper"
-        },
-        {
-          "pad": "level1/m03-dame-koning-paard",
-          "id": "L1-M03",
-          "titel": "De dame, de koning en het paard"
-        },
-        {
-          "pad": "level1/m04-aanvallen",
-          "id": "L1-M04",
-          "titel": "Aanvallen en slaan"
-        }
-      ]
+     "pad": "level1/m01-bord",
+     "id": "L1-M01",
+     "titel": "Het bord"
     },
     {
-      "level": 2,
-      "naam": "De Ridderburcht",
-      "sub": "Stap 2: slimme aanvallen en sterke matbeelden",
-      "badge": "ridderburcht",
-      "missies": []
+     "pad": "level1/m02-toren-loper",
+     "id": "L1-M02",
+     "titel": "De toren en de loper"
     },
     {
-      "level": 3,
-      "naam": "De Koningstoren",
-      "sub": "Stap 3: plannen maken als een echte kampioen",
-      "badge": "koningstoren",
-      "missies": []
+     "pad": "level1/m03-dame-koning-paard",
+     "id": "L1-M03",
+     "titel": "De dame, de koning en het paard"
+    },
+    {
+     "pad": "level1/m04-aanvallen",
+     "id": "L1-M04",
+     "titel": "Aanvallen en slaan"
+    },
+    {
+     "pad": "level1/m05-pion",
+     "id": "L1-M05",
+     "titel": "De pion"
+    },
+    {
+     "pad": "level1/m06-verdedigen",
+     "id": "L1-M06",
+     "titel": "Verdedigen"
+    },
+    {
+     "pad": "level1/m07-ongedekt",
+     "id": "L1-M07",
+     "titel": "Sla een ongedekt stuk"
+    },
+    {
+     "pad": "level1/m08-schaak",
+     "id": "L1-M08",
+     "titel": "Schaak"
     }
-  ]
+   ]
+  },
+  {
+   "level": 2,
+   "naam": "De Ridderburcht",
+   "sub": "Stap 2: slimme aanvallen en sterke matbeelden",
+   "badge": "ridderburcht",
+   "missies": []
+  },
+  {
+   "level": 3,
+   "naam": "De Koningstoren",
+   "sub": "Stap 3: plannen maken als een echte kampioen",
+   "badge": "koningstoren",
+   "missies": []
+  }
+ ]
 }

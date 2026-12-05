@@ -6,7 +6,8 @@ import * as V from './voortgang.js';
 import { laadStorm, zeg, zin } from './storm.js';
 import { geluid, confetti } from './feest.js';
 import { initAlgemeen, toast, BADGES, wisselVolledigScherm } from './algemeen.js';
-import { volgendeExtra, valtAan } from './generatoren.js';
+import { volgendeExtra, valtAan, staatVeilig } from './generatoren.js';
+import { besteZetten } from './analyse.js';
 
 const $ = (s) => document.querySelector(s);
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -530,7 +531,11 @@ async function opZet(van, naar) {
   const zet = spel.vind(van, naar);
   if (!zet) {
     const s = spel.stuk(van);
-    return fout(naar, s ? `Zo kan de ${STUKNAAM[s.type]} niet bewegen.` : undefined);
+    if (s && spel.schaak() && spel.kanBewegen(van, naar))
+      return fout(naar, 'Dan blijft je koning schaak staan. Dat mag niet: zoek een zet die het schaak opheft.');
+    if (s && spel.kanBewegen(van, naar))
+      return fout(naar, 'Dan zou je eigen koning schaak komen te staan. Dat mag niet.');
+    return fout(naar, s ? `Zo kan ${s.type === 'n' ? 'het' : 'de'} ${STUKNAAM[s.type]} niet bewegen.` : undefined);
   }
   const doel = it.type === 'mat' ? 'mat' : it.type === 'slaalles' ? 'slaalles' : it.type === 'uitspelen' ? 'uitspelen' : (it.doel || 'exact');
   const anim = !bord.sleepZet;
@@ -557,11 +562,35 @@ async function opZet(van, naar) {
     if (zet.captured) return fout(naar, 'Hier sla je een stuk. De opdracht is: aanvallen, nog niet slaan.');
     spel.doe(zet);
     const aanval = valtAan(spel, naar);
-    const veilig = !spel.aangevallen(naar, 'b');
+    const veilig = staatVeilig(spel, naar);
     if (aanval && veilig) { await speelZet(zet, anim); bord.zetStelling(spel.bord()); return gelukt(); }
     spel.terug();
-    if (!aanval) return fout(naar, 'Vanaf dat veld val je nog geen zwart stuk aan.');
-    return fout(naar, 'Je valt aan, maar daar kan zwart je stuk slaan. Zoek een veilig veld.');
+    if (!aanval) return fout(naar, 'Vanaf dat veld val je nog geen stuk van de tegenstander aan.');
+    return fout(naar, 'Je valt aan, maar daar kan de tegenstander je stuk slaan. Zoek een veilig veld.');
+  }
+
+  if (doel === 'beste') {
+    if (it.moetSlaan && !zet.captured) return fout(naar, 'Zoek een stuk dat je kan slaan zonder iets terug te verliezen.');
+    const { beste, max, scores } = besteZetten(spel);
+    const mijn = scores.find((x) => x.van === van && x.naar === naar);
+    if (beste.some((x) => x.van === van && x.naar === naar)) {
+      spel.doe(zet); await speelZet(zet, anim); bord.zetStelling(spel.bord());
+      return gelukt();
+    }
+    const verlies = mijn ? max - mijn.score : 0;
+    let tekst = it.fouttekst || 'Bijna! Na die zet kan de tegenstander iets van je winnen. Kijk goed wat er aangevallen staat.';
+    if (mijn && zet.captured && verlies > 0) tekst = 'Dat stuk is gedekt. Na het slaan verlies je je eigen stuk. Zoek een ongedekt stuk.';
+    else if (mijn && verlies >= 3) tekst = it.fouttekst || 'Pas op: dan verlies je een stuk. Kijk wat de tegenstander allemaal aanvalt.';
+    return fout(naar, tekst);
+  }
+
+  if (doel === 'schaak') {
+    spel.doe(zet);
+    const ok = spel.schaak() && (!it.veilig || staatVeilig(spel, naar));
+    if (ok) { await speelZet(zet, anim); bord.zetStelling(spel.bord()); return gelukt(); }
+    const wasSchaak = spel.schaak();
+    spel.terug();
+    return fout(naar, wasSchaak ? 'Dat is schaak, maar daar kan je stuk geslagen worden. Zoek een veilig schaak.' : 'Dat is nog geen schaak. Valt je stuk de koning aan?');
   }
 
   if (doel === 'vrij') {
@@ -856,11 +885,19 @@ function plaatsKlik(veld) {
 function controleerPlaats() {
   const it = st.it;
   let ok = false;
+  let uitleg = null;
   if (it.doel === 'mat') { spel.geefBeurt('b'); ok = spel.mat(); }
+  else if (it.doel === 'veiligaanval') {
+    const v = st.geplaatst[0].veld;
+    const aanval = valtAan(spel, v), veilig = staatVeilig(spel, v);
+    ok = aanval && veilig;
+    if (!aanval) uitleg = 'Vanaf dat veld val je nog niets aan. Kijk langs de lijnen van je stuk.';
+    else if (!veilig) uitleg = 'Je valt aan, maar daar kan de tegenstander je stuk slaan. Zoek een veilig veld.';
+  }
   else if (it.doelStand) ok = spel.stand() === it.doelStand.split(' ')[0];
   if (ok) return gelukt();
   const fouteVelden = it.doelStand ? st.geplaatst.filter((g) => new Spel(it.doelStand).stuk(g.veld)?.type !== g.letter.toLowerCase()).map((g) => g.veld) : st.geplaatst.map((g) => g.veld);
-  fout(fouteVelden[0], it.doel === 'mat' ? 'Dat is nog geen mat. Kan de koning nog weg of het stuk slaan?' : `${fouteVelden.length} ${fouteVelden.length === 1 ? 'stuk staat' : 'stukken staan'} nog niet goed. Ze gaan terug in het bakje.`);
+  fout(fouteVelden[0], uitleg || (it.doel === 'mat' ? 'Dat is nog geen mat. Kan de koning nog weg of het stuk slaan?' : `${fouteVelden.length} ${fouteVelden.length === 1 ? 'stuk staat' : 'stukken staan'} nog niet goed. Ze gaan terug in het bakje.`));
   setTimeout(() => {
     for (const g of st.geplaatst.filter((x) => !it.doelStand || fouteVelden.includes(x.veld))) { spel.verwijder(g.veld); st.tray.push(g.letter); }
     st.geplaatst = st.geplaatst.filter((x) => it.doelStand && !fouteVelden.includes(x.veld));

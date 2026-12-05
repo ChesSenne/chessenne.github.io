@@ -1,0 +1,777 @@
+{
+ "id": "L1-M05",
+ "level": 1,
+ "titel": "De pion",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M05-U1",
+     "type": "velden",
+     "titel": "Rechtdoor",
+     "fen": "8/8/8/8/8/8/4P3/8 w - - 0 1",
+     "velden": [
+      "e3",
+      "e4"
+     ],
+     "markeer": {
+      "oranje": [
+       "e2"
+      ]
+     },
+     "uitleg": "De pion gaat rechtdoor, één veld per zet. Staat hij nog op zijn beginrij? Dan mag hij ook twee velden in één keer.",
+     "opdracht": "Klik de velden aan waar deze pion naartoe kan. Druk dan op Controleer.",
+     "na": "e3 of meteen e4. Daarna altijd één stapje."
+    },
+    {
+     "id": "L1-M05-U2",
+     "type": "velden",
+     "titel": "Schuin slaan",
+     "fen": "8/8/2b1n3/3P4/8/8/8/8 w - - 0 1",
+     "velden": [
+      "c6",
+      "d6",
+      "e6"
+     ],
+     "markeer": {
+      "oranje": [
+       "d5"
+      ]
+     },
+     "uitleg": "De pion is het enige stuk dat anders slaat dan hij gaat. Hij slaat schuin vooruit, één veld ver.",
+     "opdracht": "Waar kan de pion op d5 naartoe? Klik alle velden aan.",
+     "na": "Rechtdoor naar d6, of schuin de loper of het paard slaan."
+    },
+    {
+     "id": "L1-M05-U3",
+     "type": "keuze",
+     "titel": "Geblokkeerd",
+     "fen": "8/8/8/4p3/4P3/8/8/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "e4"
+      ]
+     },
+     "uitleg": "Een pion kan nooit springen en ook niet rechtdoor slaan. Staat er iets vlak voor hem, dan zit hij vast.",
+     "opdracht": "Kan de witte pion nog spelen?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. Recht voor hem staat de zwarte pion, en schuin staat er niets om te slaan."
+    },
+    {
+     "id": "L1-M05-U4",
+     "type": "zet",
+     "doel": "veld",
+     "doelveld": "f8",
+     "oplossing": [
+      "f7f8q"
+     ],
+     "titel": "Promotie!",
+     "fen": "8/5P2/8/8/8/8/8/8 w - - 0 1",
+     "uitleg": "Komt een pion aan de overkant, dan promoveert hij: hij wordt een dame, toren, loper of paard. Meestal kies je een dame.",
+     "opdracht": "Zet de pion naar de overkant.",
+     "na": "Hoera, een nieuwe dame!"
+    },
+    {
+     "id": "L1-M05-U5",
+     "type": "keuze",
+     "titel": "Nooit achteruit",
+     "fen": "8/8/8/3p4/8/8/8/8 b - - 0 1",
+     "uitleg": "Een pion gaat nooit achteruit. Witte pionnen lopen naar boven, zwarte pionnen naar beneden.",
+     "opdracht": "Zwart is aan zet. Welke kant gaat de zwarte pion op?",
+     "keuzes": [
+      "Naar boven (d6)",
+      "Naar beneden (d4)"
+     ],
+     "juist": 1,
+     "waarom": "Zwarte pionnen lopen naar beneden, richting de eerste rij."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M05-S1",
+     "type": "zet",
+     "doel": "exact",
+     "oplossing": [
+      "e4d5"
+     ],
+     "titel": "Samen: schuin slaan",
+     "fen": "8/8/8/3p4/4P3/8/8/8 w - - 0 1",
+     "pijlen": [
+      [
+       "e4",
+       "d5",
+       "blauw"
+      ]
+     ],
+     "uitleg": "Deze twee pionnen staan schuin tegenover elkaar. Ze vallen elkaar aan! Wie aan zet is, mag slaan.",
+     "opdracht": "Volg de pijl: sla de zwarte pion.",
+     "na": "Zo slaat een pion: schuin vooruit."
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P11-D2",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/8/8/8/8/P7/8 w - - 0 1",
+     "velden": "auto:a2",
+     "markeer": {
+      "oranje": [
+       "a2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op a2 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p11 (181541), diagram 2",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D1",
+     "type": "velden",
+     "titel": "Waar kan de zwarte pion naartoe?",
+     "fen": "8/5p2/8/8/8/8/8/8 b - - 0 1",
+     "velden": "auto:f7",
+     "markeer": {
+      "oranje": [
+       "f7"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de zwarte pion op f7 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p11 (181541), diagram 1",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D3",
+     "type": "velden",
+     "titel": "Waar kan de zwarte pion naartoe?",
+     "fen": "8/8/8/3p4/8/8/8/8 b - - 0 1",
+     "velden": "auto:d5",
+     "markeer": {
+      "oranje": [
+       "d5"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de zwarte pion op d5 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p11 (181541), diagram 3",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M05-G-p1-1",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/8/8/8/8/7P/8 w - - 0 1",
+     "velden": "auto:h2",
+     "markeer": {
+      "oranje": [
+       "h2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-P11-D12",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/3q4/2p5/1P6/2R5/8/8 w - - 0 1",
+     "velden": "auto:b4",
+     "markeer": {
+      "oranje": [
+       "b4"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op b4 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 12",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D6",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/2p1b3/3P4/4q3/8/8/8 w - - 0 1",
+     "velden": "auto:d5",
+     "markeer": {
+      "oranje": [
+       "d5"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op d5 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 6",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D11",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/8/8/bn6/P7/8/8 w - - 0 1",
+     "velden": "auto:a3",
+     "markeer": {
+      "oranje": [
+       "a3"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op a3 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 11",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D5",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/8/8/3N1q2/3b1P2/4P3/8 w - - 0 1",
+     "velden": "auto:e2",
+     "markeer": {
+      "oranje": [
+       "e2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op e2 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 5",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D7",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/2P5/8/3B4/3RR3/3Q4/8/8 w - - 0 1",
+     "velden": "auto:c7",
+     "markeer": {
+      "oranje": [
+       "c7"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op c7 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 7",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M05-G-p2-1",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/8/8/4nP2/8/5P2/8 w - - 0 1",
+     "velden": "auto:f2",
+     "markeer": {
+      "oranje": [
+       "f2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M05-G-p2-2",
+     "type": "velden",
+     "titel": "Waar kan de zwarte pion naartoe?",
+     "fen": "8/8/5p2/4B3/6R1/8/8/8 b - - 0 1",
+     "velden": "auto:f6",
+     "markeer": {
+      "oranje": [
+       "f6"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de zwarte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-P11-D4",
+     "type": "velden",
+     "titel": "Waar kan de zwarte pion naartoe?",
+     "fen": "8/8/3pp3/2r1Q3/8/8/8/8 b - - 0 1",
+     "velden": "auto:d6",
+     "markeer": {
+      "oranje": [
+       "d6"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de zwarte pion op d6 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 4",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D10",
+     "type": "keuze",
+     "titel": "Kan de pion spelen?",
+     "fen": "8/8/8/8/8/5R2/4p3/4n3 b - - 0 1",
+     "markeer": {
+      "oranje": [
+       "e2"
+      ]
+     },
+     "opdracht": "Zwart is aan zet. Hoeveel zetten heeft de zwarte pion op e2?",
+     "keuzes": [
+      "Geen",
+      "Eén",
+      "Twee"
+     ],
+     "juist": 0,
+     "waarom": "Geen enkele: het eigen paard staat in de weg en schuin voor de pion staat niets om te slaan.",
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 10",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D8",
+     "type": "velden",
+     "titel": "Waar kan de zwarte pion naartoe?",
+     "fen": "8/8/3nn3/8/8/8/4p3/3N1B2 b - - 0 1",
+     "velden": "auto:e2",
+     "markeer": {
+      "oranje": [
+       "e2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de zwarte pion op e2 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p11 (181541), diagram 8",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-M05-G-mb-1",
+     "type": "velden",
+     "titel": "Waar kan de loper naartoe?",
+     "fen": "8/1B6/7n/8/8/2B5/8/8 w - - 0 1",
+     "velden": "auto:c3",
+     "uitleg": "Let op: eigen stukken houden je tegen, stukken van zwart mag je slaan.",
+     "opdracht": "Klik alle velden aan waar de loper naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot je de rand of een ander stuk raakt."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M05-G-mb-2",
+     "type": "velden",
+     "titel": "Waar kan de dame naartoe?",
+     "fen": "8/8/1Q6/8/7B/8/8/8 w - - 0 1",
+     "velden": "auto:b6",
+     "uitleg": "Let op: eigen stukken houden je tegen, stukken van zwart mag je slaan.",
+     "opdracht": "Klik alle velden aan waar de dame naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Volg elke richting tot je de rand of een ander stuk raakt."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-P9-D7-H",
+     "type": "zet",
+     "doel": "veiligaanval",
+     "titel": "Val veilig aan",
+     "fen": "1b6/5r2/8/8/2N5/8/4B3/8 w - - 0 1",
+     "oplossing": [
+      "e2h5"
+     ],
+     "opdracht": "Val een stuk van zwart aan, op een veld waar zwart jou niet kan slaan.",
+     "hints": [
+      "Kijk eerst welke velden zwart aanvalt. Daar mag je niet staan.",
+      "Probeer elk van je stukken: waar kan het naartoe?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p9 (072557), diagram 7",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M05-G-mp-1",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/7P/8/8/8/8/8/8 w - - 0 1",
+     "velden": "auto:h7",
+     "markeer": {
+      "oranje": [
+       "h7"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M05-G-mp-2",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/4pn2/5b2/4P3/8/8/8 w - - 0 1",
+     "velden": "auto:e4",
+     "markeer": {
+      "oranje": [
+       "e4"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M05-G-mk-1",
+     "type": "keuze",
+     "titel": "Kan het?",
+     "fen": "8/8/q7/8/8/8/3N1P2/8 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "d2"
+      ],
+      "rood": [
+       "a6"
+      ]
+     },
+     "opdracht": "Kan het witte paard de zwarte dame slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee, dat kan niet. Kijk hoe dit stuk beweegt, en of er iets in de weg staat.",
+     "hints": [
+      "Volg de looprichtingen van je stuk."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M05-B1",
+     "type": "zet",
+     "doel": "veld",
+     "doelveld": [
+      "b8",
+      "c8"
+     ],
+     "oplossing": [
+      "b7c8q"
+     ],
+     "titel": "Slaan en promoveren",
+     "fen": "2r5/1P6/8/8/8/8/8/8 w - - 0 1",
+     "opdracht": "Promoveer je pion. Doe het zo dat zwart zijn toren kwijt is.",
+     "hints": [
+      "Een pion mag ook schuin slaan als hij promoveert."
+     ],
+     "niveau": 3
+    },
+    {
+     "id": "L1-M05-G-bon-1",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/5Pnn/8/6P1/8/8/8 w - - 0 1",
+     "velden": "auto:g4",
+     "markeer": {
+      "oranje": [
+       "g4"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-M05-G-bon-2",
+     "type": "velden",
+     "titel": "Waar kan de witte pion naartoe?",
+     "fen": "8/8/8/7p/5np1/6P1/8/8 w - - 0 1",
+     "velden": "auto:g3",
+     "markeer": {
+      "oranje": [
+       "g3"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [
+   {
+    "id": "L1-M05-X-p-1",
+    "type": "velden",
+    "titel": "Waar kan de witte pion naartoe?",
+    "fen": "8/8/8/8/6r1/6b1/7P/8 w - - 0 1",
+    "velden": "auto:h2",
+    "markeer": {
+     "oranje": [
+      "h2"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-2",
+    "type": "velden",
+    "titel": "Waar kan de zwarte pion naartoe?",
+    "fen": "8/8/8/7p/8/6PR/8/8 b - - 0 1",
+    "velden": "auto:h5",
+    "markeer": {
+     "oranje": [
+      "h5"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de zwarte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-3",
+    "type": "velden",
+    "titel": "Waar kan de witte pion naartoe?",
+    "fen": "8/1P6/8/8/8/8/8/8 w - - 0 1",
+    "velden": "auto:b7",
+    "markeer": {
+     "oranje": [
+      "b7"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-4",
+    "type": "velden",
+    "titel": "Waar kan de zwarte pion naartoe?",
+    "fen": "8/8/3p4/8/2PR4/8/8/8 b - - 0 1",
+    "velden": "auto:d6",
+    "markeer": {
+     "oranje": [
+      "d6"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de zwarte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-5",
+    "type": "velden",
+    "titel": "Waar kan de witte pion naartoe?",
+    "fen": "8/8/8/2P5/2n5/3P4/8/8 w - - 0 1",
+    "velden": "auto:d3",
+    "markeer": {
+     "oranje": [
+      "d3"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-6",
+    "type": "velden",
+    "titel": "Waar kan de witte pion naartoe?",
+    "fen": "8/8/8/8/3P4/3b4/4P3/8 w - - 0 1",
+    "velden": "auto:e2",
+    "markeer": {
+     "oranje": [
+      "e2"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-7",
+    "type": "velden",
+    "titel": "Waar kan de zwarte pion naartoe?",
+    "fen": "8/8/3p4/4p3/2n5/8/8/8 b - - 0 1",
+    "velden": "auto:d6",
+    "markeer": {
+     "oranje": [
+      "d6"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de zwarte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-8",
+    "type": "velden",
+    "titel": "Waar kan de witte pion naartoe?",
+    "fen": "8/8/5r2/6p1/5P2/8/8/8 w - - 0 1",
+    "velden": "auto:f4",
+    "markeer": {
+     "oranje": [
+      "f4"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-9",
+    "type": "velden",
+    "titel": "Waar kan de witte pion naartoe?",
+    "fen": "8/3rP3/4P3/8/8/8/8/8 w - - 0 1",
+    "velden": "auto:e6",
+    "markeer": {
+     "oranje": [
+      "e6"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de witte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   },
+   {
+    "id": "L1-M05-X-p-10",
+    "type": "velden",
+    "titel": "Waar kan de zwarte pion naartoe?",
+    "fen": "8/8/4p3/3B1n2/8/8/8/8 b - - 0 1",
+    "velden": "auto:e6",
+    "markeer": {
+     "oranje": [
+      "e6"
+     ]
+    },
+    "opdracht": "Klik alle velden aan waar de zwarte pion naartoe kan. Druk dan op Controleer.",
+    "hints": [
+     "Rechtdoor gaan, schuin slaan. Vanaf de beginrij mag de pion ook twee stappen."
+    ],
+    "niveau": 2,
+    "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+   }
+  ],
+  "generatoren": [
+   {
+    "soort": "pion",
+    "stukken": "",
+    "gewicht": 4
+   },
+   {
+    "soort": "bereik",
+    "stukken": "RBQN",
+    "gewicht": 1
+   },
+   {
+    "soort": "valaan",
+    "stukken": "RBQN",
+    "gewicht": 1
+   }
+  ]
+ }
+}
