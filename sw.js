@@ -1,6 +1,6 @@
 // ChesSenne: eenvoudige service worker. Na het eerste bezoek werkt alles offline.
 // Verhoog VERSIE bij elke nieuwe oplevering, dan haalt de app de nieuwe bestanden op.
-const VERSIE = 'chessenne-v10';
+const VERSIE = 'chessenne-v11';
 const KERN = [
   './', 'index.html', 'missie.html', 'instellingen.html', 'css/app.css',
   'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/generatoren.js', 'js/analyse.js', 'js/missie.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
@@ -20,15 +20,15 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSIE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
-// Inhoud (JSON) eerst van het net, zodat nieuwe oefeningen meteen zichtbaar zijn. De rest eerst uit de cache.
+// Met internet altijd eerst de nieuwste versie (pagina's, stijl, code en oefeningen).
+// Zonder internet de bewaarde versie. Afbeeldingen en lettertypes komen uit de cache: die veranderen zelden.
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/content/')) {
-    e.respondWith(fetch(e.request).then((r) => { const k = r.clone(); caches.open(VERSIE).then((c) => c.put(e.request, k)); return r; }).catch(() => caches.match(e.request)));
+  const bewaar = (r) => { if (r && r.ok) { const k = r.clone(); caches.open(VERSIE).then((c) => c.put(e.request, k)); } return r; };
+  if (url.pathname.includes('/assets/')) {
+    e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then(bewaar)));
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((r) => {
-    const k = r.clone(); caches.open(VERSIE).then((c) => c.put(e.request, k)); return r;
-  })));
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(bewaar).catch(() => caches.match(e.request, { ignoreSearch: true })));
 });
