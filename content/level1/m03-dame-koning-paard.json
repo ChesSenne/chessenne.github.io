@@ -571,5 +571,14 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Dame, koning en paard",
+  "punten": [
+   "De dame gaat recht en schuin: ze kan het meest. Ze is het meest waard.",
+   "De koning zet maar één stapje, in alle richtingen.",
+   "Het paard springt: één recht en één schuin, als een L. Het mag over stukken springen.",
+   "Waarde: dame 9, toren 5, loper 3, paard 3, pion 1. De koning is onbetaalbaar."
+  ]
  }
 }

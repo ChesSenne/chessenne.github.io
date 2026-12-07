@@ -368,3 +368,10 @@ dialog.promotie::backdrop { background: rgba(10, 20, 45, .55); }
 .missies .trainingvoor { display: flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 700; color: var(--inkt-2); text-decoration: none; padding: 0 4px 8px 42px; }
 .missies .trainingvoor img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 .missies .trainingvoor:hover { text-decoration: underline; }
+dialog.spiek { border: 0; border-radius: 22px; padding: 24px 26px; max-width: min(560px, 94vw); background: #FFF8E8; color: var(--tekst); box-shadow: 0 18px 50px rgba(10, 20, 45, .35); }
+dialog.spiek::backdrop { background: rgba(10, 20, 45, .5); }
+dialog.spiek h2 { margin: 0 0 10px; font-size: 1.35rem; }
+dialog.spiek ul { margin: 0 0 18px; padding-left: 1.2em; line-height: 1.5; font-size: 1.1rem; }
+dialog.spiek li { margin-bottom: 6px; }
+.overslaan.herhaal { background: var(--info-licht); border-color: #C5D3F0; }
+.overslaan.herhaal .vraag { color: var(--info); }

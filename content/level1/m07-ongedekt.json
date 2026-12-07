@@ -821,5 +821,14 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Sla een ongedekt stuk",
+  "punten": [
+   "Zoek eerst ALLE stukken die je kan slaan.",
+   "Kijk bij elk stuk: staat het gedekt?",
+   "Sla het stuk dat ongedekt staat. Dat is gratis winst.",
+   "Een gedekt stuk slaan mag alleen als het meer waard is dan jouw stuk."
+  ]
  }
 }

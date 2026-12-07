@@ -9,6 +9,7 @@ import { geluid, confetti } from './feest.js';
 import { initAlgemeen, toast, BADGES, wisselVolledigScherm } from './algemeen.js';
 import { volgendeExtra, valtAan, staatVeilig } from './generatoren.js';
 import { besteZetten } from './analyse.js';
+import { weerlegging, vluchtveldenTegenstander, schaakgevers, inGevaar, slaKansen, koningVeld, VRAGEN } from './hulp.js';
 
 const $ = (s) => document.querySelector(s);
 const wacht = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -55,6 +56,7 @@ async function start() {
   bouwBlokken();
   bouwPunten();
   koppelKnoppen();
+  bouwSpiekbriefje();
   const m = V.missie(missie.id);
   const eersteOpen = items.findIndex((it) => !m.gedaan[it.id]);
   toonXp();
@@ -216,6 +218,7 @@ function toonXp() {
 // ---------- een opdracht openen ----------
 function open(i) {
   huidig = i;
+  document.querySelectorAll('.herhaal').forEach((e) => e.remove());
   if (raceTimer) { clearInterval(raceTimer); raceTimer = null; }
   const it = items[i];
   const leren = LEREN.includes(it.blok);
@@ -427,7 +430,93 @@ function fout(veld, tekst) {
   $('#feedback').className = 'feedback fout';
   if (st.fouten === 2 && st.it.hints && st.it.hints.length) zeg($('#ballon'), 'hint');
   else zeg($('#ballon'), 'fout');
+  if (st.fouten === 1) orienteer();
+  else if (st.fouten === 2) stelHulpvraag();
   zetKnoppen();
+}
+
+// ---------- hulp volgens de methode ----------
+function doelVan(it) {
+  return it.type === 'mat' ? 'mat' : it.type === 'slaalles' ? 'slaalles' : it.type === 'uitspelen' ? 'uitspelen' : (it.doel || 'exact');
+}
+
+// Na de eerste fout: eerst orienteren, zoals op de werkbladen (omcirkelen, vluchtvelden, rode pijl voor het schaak).
+function orienteer() {
+  const it = st.it;
+  if (!spel || !['zet', 'mat'].includes(it.type)) return;
+  const fen = spel.fen(), doel = doelVan(it);
+  let tekst = '';
+  if (spel.schaak()) {
+    const k = koningVeld(fen);
+    const g = schaakgevers(fen);
+    if (k && g.length) { bord.pijlen(g.map((v) => [v, k, 'rood'])); tekst = 'De rode pijl toont wie schaak geeft. Hef het schaak op: slaan, ertussen zetten of weggaan.'; }
+  } else if (doel === 'mat') {
+    const v = vluchtveldenTegenstander(fen);
+    if (v.length) { bord.markeer(v, 'groen'); tekst = 'Groen: daar kan de koning nu nog heen. Na jouw zet moet hij schaak staan en mag geen groen veld meer vrij zijn.'; }
+    else tekst = 'De koning kan nu nergens heen. Zoek een veilig schaak.';
+  } else if (doel === 'beste' && it.moetSlaan) {
+    const k = slaKansen(fen);
+    if (k.length) { bord.markeer(k.map((x) => x.veld), 'keuze'); tekst = 'Omcirkeld: deze stukken kan je slaan. Welke staat niet gedekt?'; }
+  } else if (doel === 'beste') {
+    const g = inGevaar(fen, spel.beurt());
+    if (g.length) { bord.markeer(g, 'keuze'); tekst = 'Omcirkeld: dit stuk van jou staat in gevaar. Weggaan, dekken, slaan of ertussen?'; }
+  } else if (doel === 'veiligaanval' || doel === 'schaak') {
+    tekst = 'Denk eraan: na jouw zet mag de tegenstander je stuk niet kunnen slaan.';
+  }
+  if (tekst) { $('#hintvak').textContent = tekst; $('#hintvak').hidden = false; }
+}
+
+// Na de tweede fout: een gerichte vraag (stapsgewijze aanpak uit de handleiding).
+function stelHulpvraag() {
+  const it = st.it;
+  if (!spel || !['zet', 'mat'].includes(it.type) || (it.hints && it.hints.length)) return;
+  const doel = doelVan(it);
+  let lijst = null;
+  if (spel.schaak()) lijst = VRAGEN.schaakop;
+  else if (doel === 'mat') lijst = VRAGEN.mat;
+  else if (doel === 'beste') lijst = it.moetSlaan ? VRAGEN.slaan : VRAGEN.verdedigen;
+  else if (doel === 'veiligaanval') lijst = VRAGEN.aanval;
+  else if (doel === 'schaak') lijst = VRAGEN.schaak;
+  if (lijst) { $('#hintvak').textContent = lijst.join(' '); $('#hintvak').hidden = false; }
+}
+
+// "Zet niet zomaar terug": speel de foute zet, laat het antwoord van de tegenstander zien en zet dan terug.
+async function toonWeerlegging(fenVoor, zet, tekst, matDoel = false) {
+  const proef = new Spel(fenVoor);
+  const gedaan = proef.doe({ from: zet.from, to: zet.to, promotion: zet.promotion });
+  if (!gedaan) return false;
+  const w = weerlegging(proef.fen(), matDoel);
+  if (!w) return false;
+  const mijn = st;
+  st.fouten++;
+  geluid('fout');
+  bord.modus = 'geen';
+  bord.wisPijlen(); bord.wisMarkeringen();
+  const anim = !bord.sleepZet; bord.sleepZet = false;
+  await speelZet(gedaan, anim);
+  bord.zetStelling(proef.bord());
+  const fb = $('#feedback');
+  fb.textContent = tekst ? `${tekst} Kijk wat er dan gebeurt...` : 'Kijk wat er dan gebeurt...';
+  fb.className = 'feedback info';
+  await wacht(700);
+  if (st !== mijn) return true;
+  proef.doe(w.zet);
+  await speelZet(w.zet);
+  bord.zetStelling(proef.bord());
+  bord.pijlen([[w.zet.from, w.zet.to, 'rood']]);
+  fb.textContent = w.tekst;
+  fb.className = 'feedback fout';
+  zeg($('#ballon'), 'fout');
+  await wacht(2600);
+  if (st !== mijn) return true;
+  spel = new Spel(fenVoor);
+  bord.modus = 'zet';
+  tekenStelling();
+  fb.textContent = 'Ik zette het terug. Probeer het nog eens.';
+  fb.className = 'feedback info';
+  if (st.fouten === 1) orienteer(); else if (st.fouten === 2) stelHulpvraag();
+  zetKnoppen();
+  return true;
 }
 
 function zinFout() {
@@ -465,7 +554,61 @@ function gelukt() {
   toonXp();
   zetKnoppen();
   bouwPunten();
-  if (!extraModus) { controleerMissieKlaar(); biedOverslaanAan(); }
+  if (!extraModus && !dagModus) {
+    if (!st.it.herhaling) uitslag[st.it.id] = { goed: st.fouten === 0 && !st.hint && !st.oplossing, soort: soortVan(st.it) };
+    controleerMissieKlaar(); biedOverslaanAan(); regel7080();
+  }
+}
+
+// ---------- de 70 tot 80%-regel uit de handleiding ----------
+// Minder dan 70% in een keer goed: niet laten doormodderen, eerst herhalen en kijken naar de AARD van de fouten.
+const uitslag = {};
+let herhaaldBlok = new Set();
+function soortVan(it) {
+  const d = doelVan(it);
+  if (d === 'beste') return it.moetSlaan ? 'slaan' : 'verdedigen';
+  return d === 'exact' ? it.type : d;
+}
+const RAAD = {
+  mat: 'Bij mat: kijk eerst naar alle velden waar de koning nog heen kan. Je zet moet ze allemaal afpakken.',
+  slaan: 'Bij slaan: kijk altijd of het stuk gedekt staat. Sla liefst een ongedekt stuk.',
+  verdedigen: 'Bij verdedigen: weggaan, dekken, slaan of ertussen zetten. En kijk daarna wat de tegenstander kan.',
+  veiligaanval: 'Bij aanvallen: je eigen stuk moet veilig staan. Wat kan de tegenstander slaan?',
+  schaak: 'Bij schaak geven: kan je stuk daarna geslagen worden?',
+  velden: 'Bij velden zoeken: volg rustig elke lijn, rij en diagonaal tot aan de rand of een stuk.',
+  benoem: 'Bij een veld benoemen: eerst de letter onderaan, dan het cijfer opzij.',
+  keuze: 'Lees de vraag rustig en kijk naar het hele bord.',
+  ruil: 'Bij ruilen: tel wat je wint en wat je verliest. Dame 9, toren 5, loper en paard 3, pion 1.',
+  zet: 'Kijk na elke zet: wat kan de tegenstander nu spelen?',
+};
+function regel7080() {
+  const it = st.it;
+  if (!['oefenen', 'mix'].includes(it.blok) || herhaaldBlok.has(it.blok)) return;
+  const volgende = items[huidig + 1];
+  if (volgende && volgende.blok === it.blok) return; // pas aan het einde van de reeks
+  const blok = items.filter((x) => x.blok === it.blok && !x.herhaling);
+  const res = blok.map((x) => uitslag[x.id]).filter(Boolean);
+  if (res.length < Math.min(5, blok.length)) return;
+  const deel = res.filter((r) => r.goed).length / res.length;
+  if (deel >= 0.7) return;
+  herhaaldBlok.add(it.blok);
+  const telling = {};
+  for (const r of res) if (!r.goed) telling[r.soort] = (telling[r.soort] || 0) + 1;
+  const top = Object.entries(telling).sort((a, b) => b[1] - a[1])[0];
+  const lastig = blok.filter((x) => uitslag[x.id] && !uitslag[x.id].goed).slice(0, 4);
+  const vak = document.createElement('div'); vak.className = 'overslaan herhaal';
+  const t = document.createElement('p'); t.className = 'vraag';
+  t.textContent = `Dat was pittig: ${Math.round(deel * 100)}% lukte in een keer. Zullen we de ${lastig.length} lastigste nog eens doen? ${top ? RAAD[top[0]] || RAAD.zet : ''}`;
+  const rij = document.createElement('div'); rij.className = 'rij';
+  const ja = document.createElement('button'); ja.className = 'knop accent'; ja.textContent = 'Ja, nog eens oefenen';
+  const nee = document.createElement('button'); nee.className = 'knop'; nee.textContent = 'Nee, verder';
+  ja.addEventListener('click', () => {
+    items.splice(huidig + 1, 0, ...lastig.map((x) => ({ ...x, herhaling: true })));
+    vak.remove(); bouwPunten(); open(huidig + 1);
+  });
+  nee.addEventListener('click', () => vak.remove());
+  rij.append(ja, nee); vak.append(t, rij);
+  $('.kaart').appendChild(vak);
 }
 
 // Gaat het goed? Na minstens 10 sterke oefeningen mag je de reeks afmaken of doorgaan naar de volgende missie.
@@ -550,7 +693,13 @@ async function opZet(van, naar) {
   if (doel === 'exact') {
     const verwacht = (it.oplossing || [])[st.ply];
     const alternatief = (it.ookGoed || []).includes(van + naar);
-    if (!verwacht || (verwacht.slice(0, 4) !== van + naar && !alternatief)) return fout(naar);
+    if (!verwacht || (verwacht.slice(0, 4) !== van + naar && !alternatief)) {
+      const fenVoor = spel.fen();
+      const b = besteZetten(spel);
+      const mijn = b.scores.find((x) => x.van === van && x.naar === naar);
+      if (mijn && b.max - mijn.score >= 2 && await toonWeerlegging(fenVoor, zet, 'Die zet kost iets.')) return;
+      return fout(naar);
+    }
     if (verwacht.length === 5 && zet.promotion && verwacht[4] !== zet.promotion) return fout(naar, 'Goed veld! Maar kies hier een ander stuk om in te promoveren.');
     spel.doe(zet); await speelZet(zet, anim); bord.zetStelling(spel.bord()); st.ply++;
     return volgendeInReeks();
@@ -572,6 +721,7 @@ async function opZet(van, naar) {
     if (aanval && veilig) { await speelZet(zet, anim); bord.zetStelling(spel.bord()); return gelukt(); }
     spel.terug();
     if (!aanval) return fout(naar, 'Vanaf dat veld val je nog geen stuk van de tegenstander aan.');
+    if (await toonWeerlegging(spel.fen(), zet, 'Je valt aan, maar staat je stuk veilig?')) return;
     return fout(naar, 'Je valt aan, maar daar kan de tegenstander je stuk slaan. Zoek een veilig veld.');
   }
 
@@ -587,6 +737,7 @@ async function opZet(van, naar) {
     let tekst = it.fouttekst || 'Bijna! Na die zet kan de tegenstander iets van je winnen. Kijk goed wat er aangevallen staat.';
     if (mijn && zet.captured && verlies > 0) tekst = 'Dat stuk is gedekt. Na het slaan verlies je je eigen stuk. Zoek een ongedekt stuk.';
     else if (mijn && verlies >= 3) tekst = it.fouttekst || 'Pas op: dan verlies je een stuk. Kijk wat de tegenstander allemaal aanvalt.';
+    if (verlies >= 1 && await toonWeerlegging(spel.fen(), zet, zet.captured ? 'Dat stuk is gedekt.' : '')) return;
     return fout(naar, tekst);
   }
 
@@ -596,6 +747,7 @@ async function opZet(van, naar) {
     if (ok) { await speelZet(zet, anim); bord.zetStelling(spel.bord()); return gelukt(); }
     const wasSchaak = spel.schaak();
     spel.terug();
+    if (wasSchaak && await toonWeerlegging(spel.fen(), zet, 'Dat is schaak.')) return;
     return fout(naar, wasSchaak ? 'Dat is schaak, maar daar kan je stuk geslagen worden. Zoek een veilig schaak.' : 'Dat is nog geen schaak. Valt je stuk de koning aan?');
   }
 
@@ -621,6 +773,7 @@ async function opZet(van, naar) {
       return;
     }
     spel.terug();
+    if (spel.echt && await toonWeerlegging(spel.fen(), zet, 'Dat is nog geen mat.', true)) return;
     return fout(naar, spel.echt ? 'Dat is nog geen mat. Kan de koning nog weg?' : undefined);
   }
 
@@ -956,6 +1109,20 @@ function eindeRace() {
 }
 
 // Testhaak: alleen actief met ?test=1 in het adres (voor automatische tests).
-if (new URLSearchParams(location.search).get('test') === '1') window.__cs = { it: () => st.it, st: () => st, juist: () => juisteVelden() };
+if (new URLSearchParams(location.search).get('test') === '1') window.__cs = { it: () => st.it, st: () => st, juist: () => juisteVelden(), items: () => items, open: (i) => open(i), zet: (v, n) => opZet(v, n), spel: () => spel, regel: () => regel7080(), uitslag };
 
 start();
+
+// ---------- spiekbriefje: de geheugensteun van de les ----------
+function bouwSpiekbriefje() {
+  const g = missie.geheugensteun;
+  const knop = $('#spiek');
+  if (!g || !knop) return;
+  knop.hidden = false;
+  const d = $('#spiekDialoog');
+  $('#spiekTitel').textContent = g.titel || 'Spiekbriefje';
+  const ul = $('#spiekLijst'); ul.replaceChildren();
+  for (const regel of g.punten || []) { const li = document.createElement('li'); li.textContent = regel; ul.appendChild(li); }
+  knop.addEventListener('click', () => { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+  $('#spiekDicht').addEventListener('click', () => d.close());
+}

@@ -1331,5 +1331,16 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Verdedigen",
+  "punten": [
+   "Staat je stuk aangevallen? Je hebt vier manieren:",
+   "1. Weggaan naar een veilig veld.",
+   "2. Dekken met een ander stuk.",
+   "3. De aanvaller slaan.",
+   "4. Een stuk ertussen zetten.",
+   "Kijk daarna: staat alles nu echt veilig? Schaken speel je met z’n tweeen!"
+  ]
  }
 }

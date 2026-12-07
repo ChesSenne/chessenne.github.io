@@ -7,6 +7,7 @@ import { RANGEN, TROFEE, TROFEENAAM, mijnRang, rangNaam, magSpelen, niveau as ni
 import { initAlgemeen } from './algemeen.js';
 import { geluid, confetti } from './feest.js';
 import { kiesPromotie, isPromotie } from './promotie.js';
+import { inGevaar } from './hulp.js';
 
 const $ = (s) => document.querySelector(s);
 initAlgemeen();
@@ -222,6 +223,11 @@ async function botZet() {
   if (z.captured) zeg(kies(ZINNEN.hijSloeg), 'troost');
   else if (c.inCheck()) zeg('Schaak! Je koning wordt aangevallen. Weggaan, slaan of ertussen zetten?', 'denkt');
   else if (kans && botNr <= 2 && nu.beste.some((b) => b.slaat && WAARDE[c.get(b.naar)?.type || 'p'] >= 3)) zeg(kies(ZINNEN.kans), 'wijst');
+  else if (botNr <= 3) {
+    // Hardop denken, zoals de trainer in de simultaan: benoem het gevaar en de vier manieren om te verdedigen.
+    const gevaar = inGevaar(c.fen(), IK).map((v) => ({ v, s: c.get(v) })).filter((x) => x.s).sort((a, b) => WAARDE[b.s.type] - WAARDE[a.s.type])[0];
+    if (gevaar) zeg(`Ik denk even hardop: ${lw(gevaar.s.type)} op ${gevaar.v} staat aangevallen. Wat kan je doen? Weggaan, dekken, slaan of ertussen zetten?`, 'denkt');
+  }
   bord.modus = 'zet'; bord.kleurAanZet = IK; tellers();
 }
 

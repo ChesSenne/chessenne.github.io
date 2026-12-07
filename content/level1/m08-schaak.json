@@ -1187,5 +1187,15 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Schaak",
+  "punten": [
+   "Schaak: de koning wordt aangevallen.",
+   "Een schaak MOET je opheffen. Dat kan op drie manieren:",
+   "1. Weggaan met de koning. 2. Het stuk dat schaak geeft slaan. 3. Een stuk ertussen zetten.",
+   "Twee koningen staan nooit naast elkaar.",
+   "Geef je zelf schaak? Kijk of je stuk daarna veilig staat."
+  ]
  }
 }

@@ -773,5 +773,15 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: De pion",
+  "punten": [
+   "De pion gaat recht vooruit en slaat schuin.",
+   "Bij zijn eerste zet mag hij één of twee velden vooruit.",
+   "Een pion gaat nooit achteruit.",
+   "Staat er iets recht voor hem, dan zit hij vast.",
+   "Haalt hij de overkant, dan promoveert hij: hij wordt een dame, toren, loper of paard."
+  ]
  }
 }

@@ -571,5 +571,14 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Toren en loper",
+  "punten": [
+   "De toren gaat recht: vooruit, achteruit en opzij, zo ver als hij wil.",
+   "De loper gaat schuin en blijft altijd op dezelfde kleur.",
+   "Geen enkel stuk springt over een ander, behalve het paard.",
+   "Slaan: je zet je stuk op het veld van een stuk van de tegenstander. Dat stuk gaat van het bord."
+  ]
  }
 }

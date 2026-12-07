@@ -48,6 +48,7 @@
           <button class="knop" id="hint"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#hint"/></svg><span>Hint</span></button>
           <button class="knop" id="toon"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#oog"/></svg><span>Toon het mij</span></button>
           <button class="knop" id="terugzet" hidden><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#terug"/></svg><span>Zet terug</span></button>
+          <button class="knop" id="spiek" hidden><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#hint"/></svg><span>Spiekbriefje</span></button>
           <button class="knop" id="opnieuw"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#opnieuw"/></svg><span>Opnieuw</span></button>
         </div>
         <div class="navigatie">
@@ -58,6 +59,11 @@
       </div>
     </aside>
   </main>
+  <dialog class="spiek" id="spiekDialoog">
+    <h2 id="spiekTitel">Spiekbriefje</h2>
+    <ul id="spiekLijst"></ul>
+    <button class="knop accent" id="spiekDicht">Ik weet het weer</button>
+  </dialog>
   <script type="module" src="js/missie.js"></script>
 </body>
 </html>

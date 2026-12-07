@@ -1033,5 +1033,15 @@
     "gewicht": 2
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Het bord",
+  "punten": [
+   "Het veld links onder is altijd donker.",
+   "Lijn: van boven naar onder (a tot h). Rij: van links naar rechts (1 tot 8). Diagonaal: schuin.",
+   "Een veld heet eerst de letter, dan het cijfer: e4, b7.",
+   "Wit begint onderaan op rij 1 en 2, zwart bovenaan op rij 7 en 8.",
+   "De dame staat op haar eigen kleur: witte dame op d1, zwarte dame op d8."
+  ]
  }
 }

@@ -1,9 +1,9 @@
 // ChesSenne: eenvoudige service worker. Na het eerste bezoek werkt alles offline.
 // Verhoog VERSIE bij elke nieuwe oplevering, dan haalt de app de nieuwe bestanden op.
-const VERSIE = 'chessenne-v13';
+const VERSIE = 'chessenne-v14';
 const KERN = [
   './', 'index.html', 'kamp.html', 'potje.html', 'css/hal.css', 'js/speelhal.js', 'js/potje.js', 'js/ladder.js', 'js/motor.js', 'js/motor-worker.js', 'missie.html', 'instellingen.html', 'css/app.css',
-  'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/generatoren.js', 'js/analyse.js', 'js/missie.js', 'js/promotie.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
+  'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/generatoren.js', 'js/analyse.js', 'js/missie.js', 'js/promotie.js', 'js/hulp.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
   'vendor/chess.js', 'content/index.json', 'content/storm.json', 'content/level1/m01-bord.json', 'content/level1/m02-toren-loper.json', 'content/level1/m03-dame-koning-paard.json', 'content/level1/m04-aanvallen.json', 'content/level1/m05-pion.json', 'content/level1/m06-verdedigen.json', 'content/level1/m07-ongedekt.json', 'content/level1/m08-schaak.json',
   'assets/logo/storm-logo.webp', 'assets/logo/favicon-32.png', 'assets/iconen.svg',
   'assets/fonts/figtree-latin-400-normal.woff2', 'assets/fonts/figtree-latin-500-normal.woff2', 'assets/fonts/figtree-latin-600-normal.woff2', 'assets/fonts/figtree-latin-700-normal.woff2', 'assets/fonts/figtree-latin-800-normal.woff2', 'assets/logo/storm.png', 'assets/logo/icoon-96.png', 'assets/logo/icoon-192.png',

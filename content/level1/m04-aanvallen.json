@@ -1148,5 +1148,15 @@
     "gewicht": 1
    }
   ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Aanval en slaan",
+  "punten": [
+   "Aanvallen: je stuk kijkt naar een stuk van de tegenstander.",
+   "Slaan is niet verplicht.",
+   "Val VEILIG aan: je eigen stuk mag niet geslagen kunnen worden.",
+   "Gedekt: als je het slaat, slaat de tegenstander terug. Ongedekt: je kan het gratis pakken.",
+   "Denk eraan: de tegenstander kan ook aanvallen en terugslaan!"
+  ]
  }
 }
