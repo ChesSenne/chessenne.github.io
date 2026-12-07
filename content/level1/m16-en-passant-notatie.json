@@ -1,0 +1,471 @@
+{
+ "id": "L1-M16",
+ "level": 1,
+ "titel": "En passant en notatie",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M16-U1",
+     "type": "zet",
+     "titel": "En passant",
+     "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1",
+     "oplossing": [
+      "e5d6"
+     ],
+     "opdracht": "Zwart speelde net d7-d5. Sla de pion en passant.",
+     "na": "De pion op d5 is weg, jouw pion staat op d6.",
+     "hints": [
+      "De pion slaat schuin, naar het veld waar de andere pion overheen sprong."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 14",
+     "twijfel": false,
+     "uitleg": "Een pion die twee stappen zet en naast jouw pion belandt, mag je slaan alsof hij maar één stap zette. Dat heet en passant: in het voorbijgaan."
+    },
+    {
+     "id": "L1-M16-U2",
+     "type": "keuze",
+     "titel": "Nu of nooit",
+     "fen": "4k3/8/8/3pP3/8/8/8/4K3 w - - 0 1",
+     "uitleg": "En passant mag alleen meteen, op de zet direct na de dubbele stap. Wacht je, dan vervalt het recht.",
+     "opdracht": "Zwart speelde d7-d5 al een paar zetten geleden. Mag wit nu nog en passant slaan?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. En passant moet meteen, anders mag het niet meer."
+    },
+    {
+     "id": "L1-M16-U3",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "4k3/8/8/8/8/8/8/4K1N1 w - - 0 1",
+     "pijlen": [
+      [
+       "g1",
+       "f3",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "Pf3",
+      "Lf3",
+      "f3",
+      "Kf3"
+     ],
+     "juist": 0,
+     "waarom": "Eerst de letter van het stuk (P voor paard), dan het veld waar het naartoe gaat.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-U4",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "4k3/8/8/8/5b2/8/8/K4R2 w - - 0 1",
+     "pijlen": [
+      [
+       "f1",
+       "f4",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "Tf4",
+      "Txf4",
+      "T-f4",
+      "xf4"
+     ],
+     "juist": 1,
+     "waarom": "Slaat het stuk iets? Dan zet je er een x tussen: Txf4.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M16-S1",
+     "type": "zet",
+     "titel": "Samen: zwart slaat en passant",
+     "fen": "4k3/8/8/8/3pP3/8/8/4K3 b - e3 0 1",
+     "oplossing": [
+      "d4e3"
+     ],
+     "opdracht": "Wit speelde net e2-e4. Zwart is aan zet. Sla en passant.",
+     "na": "Ook zwart mag en passant slaan.",
+     "hints": [
+      "De pion slaat schuin, naar het veld waar de andere pion overheen sprong."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 14",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-M16-O1",
+     "type": "zet",
+     "titel": "En passant",
+     "fen": "4k3/8/8/5Pp1/8/8/8/4K3 w - g6 0 1",
+     "oplossing": [
+      "f5g6"
+     ],
+     "opdracht": "Zwart speelde net g7-g5. Sla en passant.",
+     "na": "Mooi!",
+     "hints": [
+      "De pion slaat schuin, naar het veld waar de andere pion overheen sprong."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 14",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O2",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "4k3/8/8/8/8/8/8/2B1K3 w - - 0 1",
+     "pijlen": [
+      [
+       "c1",
+       "g5",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "Lg5",
+      "Pg5",
+      "g5",
+      "Lc1"
+     ],
+     "juist": 0,
+     "waarom": "L voor loper, g5 is het veld van aankomst.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O3",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1",
+     "pijlen": [
+      [
+       "e4",
+       "d5",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "xd5",
+      "exd5",
+      "ed5",
+      "Pd5"
+     ],
+     "juist": 1,
+     "waarom": "Een pion heeft geen letter. Slaat hij, dan schrijf je de lijn waar hij vandaan komt: exd5.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O4",
+     "type": "zet",
+     "titel": "En passant",
+     "fen": "4k3/8/8/8/1pP5/8/8/4K3 b - c3 0 1",
+     "oplossing": [
+      "b4c3"
+     ],
+     "opdracht": "Wit speelde net c2-c4. Zwart is aan zet. Sla en passant.",
+     "na": "Goed gezien!",
+     "hints": [
+      "De pion slaat schuin, naar het veld waar de andere pion overheen sprong."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 14",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O5",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "4k3/8/8/8/8/8/8/4K2R w K - 0 1",
+     "pijlen": [
+      [
+       "e1",
+       "g1",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "Kg1",
+      "O-O",
+      "O-O-O",
+      "Tf1"
+     ],
+     "juist": 1,
+     "waarom": "De korte rokade schrijf je als O-O, de lange als O-O-O.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O6",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "8/4P3/8/8/8/8/8/k1K5 w - - 0 1",
+     "pijlen": [
+      [
+       "e7",
+       "e8",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "e8D",
+      "De8",
+      "e8",
+      "Pe8"
+     ],
+     "juist": 0,
+     "waarom": "Promotie: het veld, en dan de letter van het nieuwe stuk: e8D.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O7",
+     "type": "zet",
+     "titel": "Lees en speel",
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "oplossing": [
+      "g8f6"
+     ],
+     "opdracht": "Speel de zet Pf6.",
+     "hints": [
+      "Eerst de letter van het stuk, dan het veld waar het naartoe gaat."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O8",
+     "type": "zet",
+     "titel": "Lees en speel",
+     "fen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+     "oplossing": [
+      "f1c4"
+     ],
+     "opdracht": "Speel de zet Lc4.",
+     "hints": [
+      "Eerst de letter van het stuk, dan het veld waar het naartoe gaat."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O9",
+     "type": "zet",
+     "titel": "En passant in een partij",
+     "fen": "rnbqkbnr/ppp1p1pp/8/3pPp2/8/8/PPPP1PPP/RNBQKBNR w KQkq f6 0 3",
+     "oplossing": [
+      "e5f6"
+     ],
+     "opdracht": "Zwart speelde net f7-f5. Sla en passant.",
+     "na": "Ook midden in een partij werkt het zo.",
+     "hints": [
+      "De pion slaat schuin, naar het veld waar de andere pion overheen sprong."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne, volgens les 14",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-M11-O1-M16",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "r3k2r/ppp2ppp/8/8/8/8/PPP2PPP/R3K2R w KQkq - 0 1",
+     "opdracht": "Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja! Niets staat tussen koning en toren, en niets valt de velden aan.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P47-D1-M16",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "3R1rk1/r5p1/pp5p/2p1q3/2P5/1P6/P5PP/3Q1R1K w - - 0 1",
+     "oplossing": [
+      "d8f8"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p47 (181725), diagram 1",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-P49-D7-M16",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "7k/p4R2/4K3/P7/8/8/8/8 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 7",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P29-D8-M16",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "1r6/8/8/3b4/3n4/8/8/K6k b - - 0 1",
+     "oplossing": [
+      "d4c2"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 8",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O9-M16",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/3K4/6Q1/2k5 w - - 0 1",
+     "oplossing": [
+      "g2c2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M16-B1",
+     "type": "keuze",
+     "titel": "Hoe schrijf je het?",
+     "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+     "pijlen": [
+      [
+       "a1",
+       "a8",
+       "groen"
+      ]
+     ],
+     "opdracht": "Hoe noteer je de zet van de groene pijl?",
+     "keuzes": [
+      "Ta8+",
+      "Ta8#",
+      "Ta8",
+      "Txa8"
+     ],
+     "juist": 1,
+     "waarom": "Schaak schrijf je met +, mat met #.",
+     "niveau": 3,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-B2",
+     "type": "zet",
+     "titel": "Lees en speel",
+     "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+     "oplossing": [
+      "f1b5"
+     ],
+     "opdracht": "Speel de zet Lb5.",
+     "hints": [
+      "Eerst de letter van het stuk, dan het veld waar het naartoe gaat."
+     ],
+     "niveau": 3,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "benoem",
+    "gewicht": 1
+   },
+   {
+    "soort": "matin1",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: En passant en notatie",
+  "punten": [
+   "En passant: een pion zet twee stappen en landt naast jouw pion. Jij slaat hem alsof hij één stap zette.",
+   "En passant moet meteen, anders vervalt het.",
+   "Notatie: letter van het stuk + veld. K koning, D dame, T toren, L loper, P paard. Een pion heeft geen letter.",
+   "x = slaat, + = schaak, # = mat, O-O = korte rokade, O-O-O = lange rokade, e8D = promotie."
+  ]
+ }
+}

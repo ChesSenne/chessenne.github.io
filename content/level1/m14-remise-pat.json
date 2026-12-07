@@ -1,0 +1,411 @@
+{
+ "id": "L1-M14",
+ "level": 1,
+ "titel": "Remise en pat",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M14-U1",
+     "type": "keuze",
+     "titel": "Te weinig stukken",
+     "fen": "8/8/3k4/8/8/2B5/3K4/8 w - - 0 1",
+     "uitleg": "Remise is gelijkspel: beide spelers krijgen een half punt. Met alleen een loper of alleen een paard kan je niet mat zetten.",
+     "opdracht": "Wit heeft een loper meer. Kan wit nog winnen?",
+     "keuzes": [
+      "Ja",
+      "Nee, het is remise"
+     ],
+     "juist": 1,
+     "waarom": "Met koning en loper tegen koning kan niemand mat geven. Remise."
+    },
+    {
+     "id": "L1-M14-U2",
+     "type": "keuze",
+     "titel": "Wat is pat?",
+     "fen": "kN4R1/8/1K6/8/8/8/8/8 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 1,
+     "waarom": "Pat: de partij aan zet staat NIET schaak, maar kan geen enkele zet doen. Remise!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p49 (181731), diagram 1",
+     "twijfel": false,
+     "uitleg": "Pat: je bent aan zet, je staat NIET schaak, maar je kan geen enkele zet doen. Dan is het remise."
+    },
+    {
+     "id": "L1-M14-U3",
+     "type": "keuze",
+     "titel": "Mat of pat?",
+     "fen": "7k/5K2/6Q1/8/8/8/8/8 b - - 0 1",
+     "uitleg": "Bij pat is de partij voorbij. Wit had gewonnen kunnen hebben, maar moet nu tevreden zijn met een half punt.",
+     "opdracht": "Wit speelde net Dg6. Zwart is aan zet. Wat is het?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 1,
+     "waarom": "Pat! De koning staat niet schaak en kan nergens heen. Jammer voor wit."
+    },
+    {
+     "id": "L1-M14-U4",
+     "type": "mat",
+     "titel": "Pas op voor pat",
+     "fen": "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1",
+     "oplossing": [
+      "g5g7"
+     ],
+     "uitleg": "Wie gewonnen staat, moet opletten. Kijk na je zet: kan de andere koning nog iets doen?",
+     "opdracht": "Zet mat. Pas op: Dg6 is pat!",
+     "hints": [
+      "Geef schaak. De koning helpt."
+     ],
+     "na": "Mat, en geen pat. Goed opgelet!"
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M14-S1",
+     "type": "keuze",
+     "titel": "Samen: mat, pat of spelen?",
+     "fen": "Q5k1/5p2/8/7b/8/1P3R2/PB4Q1/KB6 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 0,
+     "waarom": "Mat: de koning staat schaak en kan niets meer doen.",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 9",
+     "twijfel": false,
+     "uitleg": "Stap 1: staat de koning schaak? Stap 2: waar kan hij heen? Stap 3: kan een ander stuk nog zetten?"
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P49-D3",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "6kQ/p3Qp1p/6p1/7n/8/8/PB3PPP/3R2K1 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 0,
+     "waarom": "Mat: de koning staat schaak en kan niets meer doen.",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p49 (181731), diagram 3",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D4",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "6k1/ppR2pp1/5n1p/1B6/8/8/P4PPP/3r2K1 w - - 0 1",
+     "opdracht": "Wit is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p49 (181731), diagram 4",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D5",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "8/R1p2ppk/3b3p/8/3B4/P6P/5PP1/1r4K1 w - - 0 1",
+     "opdracht": "Wit is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 0,
+     "waarom": "Mat: de koning staat schaak en kan niets meer doen.",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p49 (181731), diagram 5",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D7",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "7k/p4R2/4K3/P7/8/8/8/8 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 7",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D8",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "2k1R3/1pp3p1/p1r5/7p/8/1P5P/P4PP1/6K1 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 8",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D10",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "4r1k1/pb4p1/1p5p/8/2N5/1P5n/PB3P1P/5RK1 w - - 0 1",
+     "opdracht": "Wit is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 0,
+     "waarom": "Mat: de koning staat schaak en kan niets meer doen.",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 10",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D11",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "8/k7/1bQ5/1p6/pP6/P6p/5R1P/2r2NK1 w - - 0 1",
+     "opdracht": "Wit is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 11",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P49-D12",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "2k5/1pp3R1/p7/5pP1/4nP2/P1N5/1PP5/2K4r w - - 0 1",
+     "opdracht": "Wit is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 12",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-M15-O1",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/2K5/6Q1/k7 w - - 0 1",
+     "oplossing": [
+      "g2b2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P46-D6-M14",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "r3rk2/p3Rpp1/1p5p/8/2P5/1P4P1/P5P1/4R1K1 b - - 0 1",
+     "oplossing": [
+      "e8e7"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p46 (181723), diagram 6",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-M11-O12-M14",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "rq2k2r/ppp2ppp/8/8/8/8/8/4K3 b kq - 0 1",
+     "opdracht": "Mag zwart lang rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De dame staat nog op b8, tussen de koning en de toren.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P41-D5-M14",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "5rk1/1p1q1ppp/p4n2/8/8/1B3Q2/1PP3PP/3R2K1 w - - 0 1",
+     "oplossing": [
+      "d1d7"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 5",
+     "twijfel": false,
+     "winst": 4
+    },
+    {
+     "id": "L1-P33-D4-M14",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "6k1/6p1/5q2/8/8/6Q1/r7/4K1R1 b - - 0 1",
+     "oplossing": [
+      "f6a1"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M14-B1",
+     "type": "uitspelen",
+     "titel": "Win zonder pat",
+     "fen": "8/8/8/8/8/2k5/8/1Q2K3 w - - 0 1",
+     "maxZetten": 15,
+     "opdracht": "Zet mat met dame en koning. Zet de koning nooit pat!",
+     "hints": [
+      "Maak de gevangenis kleiner, maar laat de koning altijd een veld over."
+     ]
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "matin1",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Remise en pat",
+  "punten": [
+   "Remise is gelijkspel: allebei een half punt.",
+   "Alleen een loper of alleen een paard meer? Daarmee kan je niet mat zetten: remise.",
+   "Pat: je bent aan zet, staat niet schaak en kan geen zet doen. Remise!",
+   "Sta je gewonnen? Kijk na elke zet of de tegenstander nog iets kan doen."
+  ]
+ }
+}

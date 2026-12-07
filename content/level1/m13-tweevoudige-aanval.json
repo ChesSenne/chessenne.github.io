@@ -1,0 +1,484 @@
+{
+ "id": "L1-M13",
+ "level": 1,
+ "titel": "De tweevoudige aanval",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M13-U1",
+     "type": "keuze",
+     "titel": "Tel de aanvallers",
+     "fen": "6k1/1p5p/2n3p1/4n3/8/2B2N2/1P4PP/6K1 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "e5"
+      ]
+     },
+     "uitleg": "Twee stukken die samen aanvallen zijn sterker dan één. Tel altijd: hoeveel keer val ik aan?",
+     "opdracht": "Hoe vaak valt wit het zwarte paard op e5 aan?",
+     "keuzes": [
+      "1 keer",
+      "2 keer",
+      "3 keer"
+     ],
+     "juist": 1,
+     "waarom": "Twee keer: de loper op c3 en het paard op f3."
+    },
+    {
+     "id": "L1-M13-U2",
+     "type": "keuze",
+     "titel": "Tel de verdedigers",
+     "fen": "6k1/1p5p/2n3p1/4n3/8/2B2N2/1P4PP/6K1 w - - 0 1",
+     "markeer": {
+      "oranje": [
+       "e5"
+      ]
+     },
+     "uitleg": "Tel daarna: hoeveel keer is het stuk gedekt?",
+     "opdracht": "Hoe vaak is het paard op e5 gedekt?",
+     "keuzes": [
+      "Niet",
+      "1 keer",
+      "2 keer"
+     ],
+     "juist": 1,
+     "waarom": "Eén keer: door het paard op c6."
+    },
+    {
+     "id": "L1-M13-U3",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Twee tegen één",
+     "fen": "6k1/1p5p/2n3p1/4n3/8/2B2N2/1P4PP/6K1 w - - 0 1",
+     "oplossing": [
+      "c3e5"
+     ],
+     "opdracht": "Sla het paard op e5.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p46 (181723), diagram 3",
+     "twijfel": false,
+     "winst": 3,
+     "uitleg": "Twee aanvallers tegen één verdediger: dan win je het stuk. Jij slaat, zwart slaat terug, jij slaat nog eens.",
+     "na": "Na het terugslaan sla je nog een keer. Jij houdt een paard over!"
+    },
+    {
+     "id": "L1-M13-U4",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Goedkoopste eerst",
+     "fen": "4k3/8/4p3/3n4/8/2N5/8/3QK3 w - - 0 1",
+     "oplossing": [
+      "c3d5"
+     ],
+     "uitleg": "Sla altijd eerst met je goedkoopste stuk. Sla je eerst met de dame, dan slaat zwart haar!",
+     "opdracht": "Het paard op d5 staat twee keer aangevallen. Sla het op de juiste manier.",
+     "fouttekst": "Met de dame eerst? Dan slaat de pion je dame. Begin met het paard.",
+     "na": "Paard eerst, dan pas de dame. Zo win je een pion."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M13-S1",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Samen: tel en sla",
+     "fen": "4k3/1bp2pp1/pp6/3nP2p/3K1P2/1P4P1/1P2N1BP/8 w - - 0 1",
+     "oplossing": [
+      "g2d5"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p46 (181723), diagram 11",
+     "twijfel": false,
+     "winst": 3,
+     "uitleg": "Het paard op d5 wordt aangevallen door de loper op g2 en de koning. Het is alleen gedekt door de loper op b7.",
+     "na": "Twee tegen één: het paard is van jou."
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P46-D6",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "r3rk2/p3Rpp1/1p5p/8/2P5/1P4P1/P5P1/4R1K1 b - - 0 1",
+     "oplossing": [
+      "e8e7"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p46 (181723), diagram 6",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-P47-D1",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "3R1rk1/r5p1/pp5p/2p1q3/2P5/1P6/P5PP/3Q1R1K w - - 0 1",
+     "oplossing": [
+      "d8f8"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p47 (181725), diagram 1",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-P46-D7",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "1Q6/p2qrpkp/1p4p1/2p1r3/P7/8/1PP3PP/R3R2K w - - 0 1",
+     "oplossing": [
+      "e1e5"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p46 (181723), diagram 7",
+     "twijfel": false,
+     "winst": 4
+    },
+    {
+     "id": "L1-P47-D3",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "3r4/3r1pk1/p1n1p1pp/4P3/4N3/3R4/P4PPP/3R2K1 b - - 0 1",
+     "oplossing": [
+      "d7d3"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p47 (181725), diagram 3",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-P46-D8",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "5b2/p2n1ppk/1p5p/2pPp3/4PP2/1P1N3P/P3KBP1/8 w - - 0 1",
+     "oplossing": [
+      "f4e5"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p46 (181723), diagram 8",
+     "twijfel": false,
+     "winst": 1
+    },
+    {
+     "id": "L1-P47-D6",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "r2r2k1/2pb2p1/p1n4p/1p6/8/4PN1P/PBR2PP1/2R2K2 w - - 0 1",
+     "oplossing": [
+      "c2c6"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p47 (181725), diagram 6",
+     "twijfel": false,
+     "winst": 1
+    },
+    {
+     "id": "L1-P47-D7",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "r1bqkb1r/ppp2ppp/2np1n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "oplossing": [
+      "g5f7"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p47 (181725), diagram 7",
+     "twijfel": false,
+     "winst": 1
+    },
+    {
+     "id": "L1-P47-D9",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "r1bqk2r/pp2ppbp/2n2np1/8/2BP4/1QN2N2/PP3PPP/R1B1K2R w KQkq - 0 1",
+     "oplossing": [
+      "c4f7"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p47 (181725), diagram 9",
+     "twijfel": false,
+     "winst": 1
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P41-D2-M13",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "4k3/2p3p1/3r1n2/4P3/8/1B3N2/2P2K2/8 w - - 0 1",
+     "oplossing": [
+      "e5d6"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 2",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P33-D1-M13",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "7k/4N1pp/8/2n3N1/2P3K1/8/8/8 w - - 0 1",
+     "oplossing": [
+      "g5f7"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M11-O6-M13",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k3/8/8/8/8/8/5P1P/4K2R w K - 0 1",
+     "opdracht": "Let op de zwarte loper. Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P16-D4-M13",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "r7/8/3k4/p2p4/3Pn3/2P3P1/3B2K1/2R5 b - - 0 1",
+     "oplossing": [
+      "e4d2"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 4",
+     "twijfel": false,
+     "goedeZetten": [
+      "e4d2"
+     ]
+    },
+    {
+     "id": "L1-P27-D3-M13",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "k1b5/8/8/8/8/8/8/KR6 w - - 0 1",
+     "stukken": [
+      "Q"
+     ],
+     "toon": [
+      "b8"
+     ],
+     "opdracht": "Zet de witte dame zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-P47-D8",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "r2q1rk1/pppb1ppp/3b4/8/3P4/2NQ4/PPB2PPP/R4RK1 w - - 0 1",
+     "oplossing": [
+      "d3h7"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p47 (181725), diagram 8",
+     "twijfel": false,
+     "winst": 1000
+    },
+    {
+     "id": "L1-P46-D10",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "3rk2r/ppp2ppp/2n5/1B6/4P3/8/PP3PPP/2R2RK1 w k - 0 1",
+     "oplossing": [
+      "b5c6"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p46 (181723), diagram 10",
+     "twijfel": false,
+     "winst": 1
+    },
+    {
+     "id": "L1-P47-D4",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "rnb1qrk1/5pbp/pp1p1np1/2pP2B1/2P1P3/2NB4/PP1N2PP/R2Q1RK1 w - - 0 1",
+     "oplossing": [
+      "g5f6"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p47 (181725), diagram 4",
+     "twijfel": false,
+     "winst": 2
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "ongedekt",
+    "gewicht": 2
+   },
+   {
+    "soort": "matin1",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Tweevoudige aanval",
+  "punten": [
+   "Tel de aanvallers en tel de verdedigers.",
+   "Meer aanvallers dan verdedigers? Dan kan je het stuk winnen.",
+   "Sla eerst met je goedkoopste stuk.",
+   "Speel alle zetten in je hoofd uit en tel wat je overhoudt."
+  ]
+ }
+}

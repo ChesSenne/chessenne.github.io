@@ -65,6 +65,26 @@
      "pad": "level1/m12-ruilen",
      "id": "L1-M12",
      "titel": "Ruilen"
+    },
+    {
+     "pad": "level1/m13-tweevoudige-aanval",
+     "id": "L1-M13",
+     "titel": "De tweevoudige aanval"
+    },
+    {
+     "pad": "level1/m14-remise-pat",
+     "id": "L1-M14",
+     "titel": "Remise en pat"
+    },
+    {
+     "pad": "level1/m15-mat-met-dame",
+     "id": "L1-M15",
+     "titel": "Mat met de dame"
+    },
+    {
+     "pad": "level1/m16-en-passant-notatie",
+     "id": "L1-M16",
+     "titel": "En passant en notatie"
     }
    ]
   },

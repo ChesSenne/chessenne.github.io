@@ -1,0 +1,445 @@
+{
+ "id": "L1-M15",
+ "level": 1,
+ "titel": "Mat met de dame",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M15-U1",
+     "type": "mat",
+     "titel": "Stap 1: het matbeeld",
+     "fen": "3k4/8/3K4/8/8/8/8/7Q w - - 0 1",
+     "oplossing": [
+      "h1h8"
+     ],
+     "uitleg": "Begin bij het einde: hoe ziet het mat eruit? De dame alleen kan het niet. De koning moet helpen.",
+     "opdracht": "Zet mat. De koning staat al goed.",
+     "hints": [
+      "De dame op de 8ste rij. De koning dekt de velden ervoor."
+     ],
+     "na": "Dit is het matbeeld: koning tegenover koning, dame op de rand."
+    },
+    {
+     "id": "L1-M15-U2",
+     "type": "mat",
+     "titel": "Nog een matbeeld",
+     "fen": "7k/8/6K1/8/8/8/8/Q7 w - - 0 1",
+     "oplossing": [
+      "a1a8"
+     ],
+     "ookGoed": [
+      "a1h1"
+     ],
+     "uitleg": "Of de dame staat vlak naast de koning, gedekt door haar eigen koning.",
+     "opdracht": "Zet mat.",
+     "hints": [
+      "Welke velden dekt je koning al?"
+     ]
+    },
+    {
+     "id": "L1-M15-U3",
+     "type": "zet",
+     "titel": "Stap 2: de gevangenis",
+     "fen": "8/8/8/3k4/8/8/8/Q6K w - - 0 1",
+     "oplossing": [
+      "a1c3"
+     ],
+     "ookGoed": [
+      "a1f6"
+     ],
+     "uitleg": "Zet de dame een paardsprong van de koning. Zo sluit je hem op in een kleine gevangenis.",
+     "opdracht": "Zet de dame op een paardsprong afstand van de zwarte koning.",
+     "hints": [
+      "Een paardsprong: één recht en één schuin van de koning."
+     ],
+     "na": "De koning zit gevangen. Volg hem zo, tot hij aan de rand staat."
+    },
+    {
+     "id": "L1-M15-U4",
+     "type": "keuze",
+     "titel": "Stap 3: de koning helpt",
+     "fen": "1k6/8/2Q5/8/8/8/8/6K1 w - - 0 1",
+     "uitleg": "Heeft de zwarte koning nog maar een paar velden? Haal dan je eigen koning erbij. Speel intussen geen dame-zet die pat geeft.",
+     "opdracht": "Wat doe je nu?",
+     "keuzes": [
+      "Nog een damezet",
+      "De koning erbij halen"
+     ],
+     "juist": 1,
+     "waarom": "De gevangenis is klein genoeg. Nu wandelt je koning naar de zwarte koning toe."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M15-S1",
+     "type": "uitspelen",
+     "titel": "Samen: uitspelen",
+     "fen": "1k6/8/2Q5/8/8/8/8/6K1 w - - 0 1",
+     "maxZetten": 12,
+     "opdracht": "Haal je koning erbij en zet mat. De computer verdedigt.",
+     "hints": [
+      "Koning naar c7 of b6: dan staat hij tegenover de zwarte koning.",
+      "Pas op voor pat!"
+     ]
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-M15-O1",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/2K5/6Q1/k7 w - - 0 1",
+     "oplossing": [
+      "g2b2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O2",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/2K5/7Q/k7 w - - 0 1",
+     "oplossing": [
+      "h2b2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O3",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "1k6/8/1K6/8/8/8/6Q1/8 w - - 0 1",
+     "oplossing": [
+      "g2b7"
+     ],
+     "opdracht": "Zet mat in één. Er zijn hier zelfs 2 manieren!",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 2
+    },
+    {
+     "id": "L1-M15-O4",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/2K5/6Q1/1k6 w - - 0 1",
+     "oplossing": [
+      "g2b2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O5",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/2K5/7Q/1k6 w - - 0 1",
+     "oplossing": [
+      "h2b2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O6",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "2k5/8/2K5/8/8/8/6Q1/8 w - - 0 1",
+     "oplossing": [
+      "g2g8"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O7",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "2k5/8/2K5/8/8/8/7Q/8 w - - 0 1",
+     "oplossing": [
+      "h2c7"
+     ],
+     "opdracht": "Zet mat in één. Er zijn hier zelfs 2 manieren!",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 2
+    },
+    {
+     "id": "L1-M15-O20",
+     "type": "uitspelen",
+     "titel": "Uitspelen 1",
+     "fen": "8/8/8/8/8/1k6/8/4K2Q w - - 0 1",
+     "maxZetten": 20,
+     "opdracht": "Zet mat met dame en koning.",
+     "hints": [
+      "Gevangenis, kleiner maken, koning erbij."
+     ],
+     "niveau": 2
+    },
+    {
+     "id": "L1-M15-O21",
+     "type": "uitspelen",
+     "titel": "Uitspelen 2",
+     "fen": "8/8/8/4k3/8/8/8/Q3K3 w - - 0 1",
+     "maxZetten": 25,
+     "opdracht": "De koning staat in het midden. Zet hem mat.",
+     "hints": [
+      "Eerst de dame een paardsprong van de koning.",
+      "Volg hem tot de rand, haal dan je koning erbij."
+     ],
+     "niveau": 3
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P49-D4-M15",
+     "type": "keuze",
+     "titel": "Mat, pat of spelen?",
+     "fen": "6k1/ppR2pp1/5n1p/1B6/8/8/P4PPP/3r2K1 w - - 0 1",
+     "opdracht": "Wit is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p49 (181731), diagram 4",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P46-D7-M15",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een tweevoudig aangevallen stuk",
+     "fen": "1Q6/p2qrpkp/1p4p1/2p1r3/P7/8/1PP3PP/R3R2K w - - 0 1",
+     "oplossing": [
+      "e1e5"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p46 (181723), diagram 7",
+     "twijfel": false,
+     "winst": 4
+    },
+    {
+     "id": "L1-P33-D6-M15",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "5r1k/5p1p/r2N1p2/8/8/6R1/1B5P/7K w - - 0 1",
+     "oplossing": [
+      "b2f6"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P41-D8-M15",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "q5k1/5p1p/2p3p1/8/1p3P2/1P4P1/r4QKP/3R4 b - - 0 1",
+     "oplossing": [
+      "a2f2"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 8",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-P27-D5-M15",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "6k1/7p/7B/8/8/8/8/K7 w - - 0 1",
+     "stukken": [
+      "R"
+     ],
+     "toon": [
+      "f8"
+     ],
+     "opdracht": "Zet de witte toren zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M15-O8",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "2k5/8/1K6/8/8/8/7Q/8 w - - 0 1",
+     "oplossing": [
+      "h2c7"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O9",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/3K4/6Q1/2k5 w - - 0 1",
+     "oplossing": [
+      "g2c2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-O10",
+     "type": "mat",
+     "titel": "Mat met de dame",
+     "fen": "8/8/8/8/8/3K4/7Q/2k5 w - - 0 1",
+     "oplossing": [
+      "h2c2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M15-B1",
+     "type": "uitspelen",
+     "titel": "Snel mat",
+     "fen": "7Q/8/8/8/3k4/8/8/K7 w - - 0 1",
+     "maxZetten": 12,
+     "opdracht": "Lukt het in minder dan 12 zetten?",
+     "hints": [
+      "Haal je koning vroeg mee."
+     ]
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "matin1",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Mat met de dame",
+  "punten": [
+   "1. Weet hoe het mat eruitziet: dame op de rand, je koning helpt.",
+   "2. Zet de dame een paardsprong van de koning: dat is de gevangenis.",
+   "3. Maak de gevangenis kleiner, tot de koning aan de rand staat.",
+   "4. Haal je eigen koning erbij en zet mat.",
+   "Pas op voor pat: de koning moet altijd een zet hebben tot het mat is."
+  ]
+ }
+}

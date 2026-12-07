@@ -1,10 +1,10 @@
 // ChesSenne: eenvoudige service worker. Na het eerste bezoek werkt alles offline.
 // Verhoog VERSIE bij elke nieuwe oplevering, dan haalt de app de nieuwe bestanden op.
-const VERSIE = 'chessenne-v19';
+const VERSIE = 'chessenne-v20';
 const KERN = [
   './', 'index.html', 'kamp.html', 'potje.html', 'spel.html', 'js/minispel.js', 'content/spellen.json', 'css/hal.css', 'js/speelhal.js', 'js/potje.js', 'js/ladder.js', 'js/motor.js', 'js/motor-worker.js', 'missie.html', 'instellingen.html', 'css/app.css',
   'js/algemeen.js', 'js/instellingen.js', 'js/bord.js', 'js/feest.js', 'js/generatoren.js', 'js/analyse.js', 'js/missie.js', 'js/promotie.js', 'js/hulp.js', 'js/regels.js', 'js/start.js', 'js/storm.js', 'js/tegenstander.js', 'js/voortgang.js',
-  'vendor/chess.js', 'content/index.json', 'content/storm.json', 'content/level1/m01-bord.json', 'content/level1/m02-toren-loper.json', 'content/level1/m03-dame-koning-paard.json', 'content/level1/m04-aanvallen.json', 'content/level1/m05-pion.json', 'content/level1/m06-verdedigen.json', 'content/level1/m07-ongedekt.json', 'content/level1/m08-schaak.json', 'content/level1/m09-mat.json', 'content/level1/m10-mat-in-een.json', 'content/level1/m11-rokade.json', 'content/level1/m12-ruilen.json',
+  'vendor/chess.js', 'content/index.json', 'content/storm.json', 'content/level1/m01-bord.json', 'content/level1/m02-toren-loper.json', 'content/level1/m03-dame-koning-paard.json', 'content/level1/m04-aanvallen.json', 'content/level1/m05-pion.json', 'content/level1/m06-verdedigen.json', 'content/level1/m07-ongedekt.json', 'content/level1/m08-schaak.json', 'content/level1/m09-mat.json', 'content/level1/m10-mat-in-een.json', 'content/level1/m11-rokade.json', 'content/level1/m12-ruilen.json', 'content/level1/m13-tweevoudige-aanval.json', 'content/level1/m14-remise-pat.json', 'content/level1/m15-mat-met-dame.json', 'content/level1/m16-en-passant-notatie.json',
   'assets/logo/storm-logo.webp', 'assets/logo/favicon-32.png', 'assets/iconen.svg',
   'assets/fonts/figtree-latin-400-normal.woff2', 'assets/fonts/figtree-latin-500-normal.woff2', 'assets/fonts/figtree-latin-600-normal.woff2', 'assets/fonts/figtree-latin-700-normal.woff2', 'assets/fonts/figtree-latin-800-normal.woff2', 'assets/logo/storm.png', 'assets/logo/icoon-96-v2.png', 'assets/logo/icoon-192-v2.png',
   'assets/fonts/OpenDyslexic-Regular.woff', 'assets/fonts/OpenDyslexic-Bold.woff',

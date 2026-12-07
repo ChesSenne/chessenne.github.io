@@ -377,3 +377,31 @@ dialog.spiek li { margin-bottom: 6px; }
 .overslaan.herhaal { background: var(--info-licht); border-color: #C5D3F0; }
 .overslaan.herhaal .vraag { color: var(--info); }
 .zonder-coord .coord { display: none; }
+
+/* ---------- pc en liggend groot scherm: alles rechts op één scherm, zonder scrollen ---------- */
+@media (min-width: 1001px) and (orientation: landscape) {
+  .paneel { gap: 10px; overflow-y: auto; }
+  .notatie { padding: 2px 0; }
+  .blok-chip { padding: 5px 10px 6px; }
+  .balk { margin: 4px 12px; }
+  .punten { gap: 4px; padding: 6px 12px 4px; }
+  .punt { width: 18px; height: 18px; border-radius: 5px; }
+  .extraKnop { margin: 4px 12px 6px; padding: 6px 12px; }
+  .kaart { padding: 14px 20px; }
+  .kaart h2 { margin-bottom: 4px; }
+  .uitleg { margin-bottom: 8px; }
+  .extra { margin-top: 10px; gap: 8px; }
+  .knop.keuze { min-height: 48px; }
+  .feedback { margin-top: 8px; }
+  .storm img { width: 44px; height: 44px; }
+  .knoppen { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .knoppen .knop, .navigatie .knop { min-height: 50px; }
+  .sneltoets { display: none; }
+}
+@media (min-width: 1001px) and (orientation: landscape) and (max-height: 820px) {
+  .uitleg { font-size: .85rem; }
+  .storm { display: none; }
+  .kaart { padding: 10px 16px; }
+  .knoppen .knop, .navigatie .knop { min-height: 44px; }
+  .knop.keuze { min-height: 42px; }
+}
