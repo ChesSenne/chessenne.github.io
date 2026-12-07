@@ -9,8 +9,27 @@
   "background_color": "#13234A",
   "theme_color": "#13234A",
   "icons": [
-    { "src": "assets/logo/icoon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/logo/icoon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "assets/logo/icoon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
+    {
+      "src": "assets/logo/icoon-96-v2.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo/icoon-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo/icoon-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/logo/icoon-maskable-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
 }
