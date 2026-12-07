@@ -124,3 +124,20 @@ toonRang();
 toonTegenstander();
 toonLadder();
 toonKast();
+
+// Spelletjes uit de lessen (content/spellen.json)
+async function toonSpellen() {
+  const vak = $('#spellenLijst');
+  if (!vak) return;
+  let lijst = [];
+  try { lijst = (await (await fetch('content/spellen.json')).json()).spellen; } catch { return; }
+  const mini = s.mini || {};
+  for (const sp of lijst) {
+    const a = maak('a', 'speltegel'); a.href = `spel.html?id=${encodeURIComponent(sp.id)}`;
+    const img = maak('img'); img.src = sp.beeld; img.alt = '';
+    const st = (mini[sp.id] && mini[sp.id].sterren) || 0;
+    a.append(img, maak('strong', null, sp.titel), maak('span', 'les', sp.les), maak('span', 'ster', '★'.repeat(st) + '☆'.repeat(3 - st)));
+    vak.appendChild(a);
+  }
+}
+toonSpellen();

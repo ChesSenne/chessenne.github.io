@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minispel | ChesSenne</title>
+  <link rel="icon" href="assets/logo/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#13234A">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/hal.css">
+</head>
+<body class="hal potjepagina minipagina">
+  <header class="kop">
+    <a class="terug" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#links"/></svg><span>Speelhal</span></a>
+    <span class="titel" id="titel">Potje</span>
+        <button class="ikoon" id="geluid" aria-label="Geluid"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#geluid-aan"/></svg></button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
+  </header>
+
+  <main class="arena">
+    <div class="arenabord">
+      <div class="spelerbalk tegen">
+        <div class="balktekst"><strong>Computer</strong><span id="stand"></span></div>
+        <span class="denkt" id="denkt" hidden>denkt na<span class="puntjes"><i></i><i></i><i></i></span></span>
+      </div>
+      <div id="bord" class="potjebord"></div>
+    </div>
+    <aside class="coach">
+      <div class="coachkaart">
+        <img id="stormBeeld" src="assets/spel/storm-wijst.webp" alt="Storm">
+        <div class="coachtekst">
+          <p class="klein">Coach Storm</p>
+          <p class="zegt" id="zegt" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="eindekaart" id="einde" hidden>
+        <h2 id="eindeTitel"></h2>
+        <p class="eindesterren" id="eindeSterren"></p>
+        <p id="eindeTekst"></p>
+        <div class="rij"><button class="knop accent" id="nogEens"><span>Nog eens</span></button><a class="knop" href="index.html#spellen"><span>Andere spelletjes</span></a></div>
+      </div>
+      <div class="potjeknoppen">
+        <button class="knop" id="tipKnop"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#hint"/></svg><span>Tip</span></button>
+        <button class="knop" id="opnieuw"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#opnieuw"/></svg><span>Opnieuw</span></button>
+      </div>
+      <div class="spelinfo">
+        <h3>Spelregels</h3>
+        <p id="regels"></p>
+        <p class="klein" id="sterRegel"></p>
+        <p class="klein">Jouw record: <strong id="record"></strong></p>
+        <p class="klein">Uit de les: <a id="spelLes" href="kamp.html"></a></p>
+      </div>
+    </aside>
+  </main>
+  <script type="module" src="js/minispel.js"></script>
+</body>
+</html>

@@ -186,3 +186,24 @@
 }
 
 .trainingslink { display: inline-block; margin: 2px 0 10px; color: var(--goud); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Minispellen */
+.minipagina .spelerbalk.tegen .balktekst span { color: var(--wit-zacht); font-weight: 600; }
+.eindekaart { padding: 18px 20px; border-radius: 20px; background: rgba(242,181,68,.14); border: 1px solid rgba(242,181,68,.5); text-align: center; }
+.eindekaart h2 { margin: 0 0 4px; color: var(--goud); }
+.eindesterren { margin: 0; font-size: 2rem; letter-spacing: 4px; color: var(--goud); }
+.eindekaart .rij { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.spelinfo { padding: 14px 18px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--randdonker); }
+.spelinfo h3 { margin: 0 0 6px; }
+.spelinfo p { margin: 0 0 8px; line-height: 1.45; }
+.spelinfo a { color: var(--goud); }
+.spellen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.speltegel { display: grid; justify-items: center; gap: 6px; padding: 14px 12px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid var(--randdonker); color: #FFFFFF; text-decoration: none; text-align: center; }
+.speltegel:hover, .speltegel:focus-visible { border-color: var(--goud); background: rgba(242,181,68,.1); }
+.speltegel img { width: 100%; max-width: 130px; aspect-ratio: 1; object-fit: contain; }
+.speltegel strong { font-size: 1.05rem; }
+.speltegel .les { font-size: .8rem; color: var(--wit-zacht); }
+.speltegel .ster { color: var(--goud); letter-spacing: 2px; }
+@media (max-width: 1000px) { .spellen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.halsub { margin: -6px 0 14px; color: var(--wit-zacht); }
+.speltegel strong { border: 0; box-shadow: none; text-decoration: none; padding: 0; }

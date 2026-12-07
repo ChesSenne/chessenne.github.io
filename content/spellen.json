@@ -1,0 +1,96 @@
+{
+  "spellen": [
+    {
+      "id": "vraatzucht",
+      "titel": "Vraatzucht",
+      "les": "Les 2: de loop van de stukken",
+      "lesPad": "level1/m03-dame-koning-paard",
+      "beeld": "assets/spel/spel-vraatzucht.webp",
+      "soort": "vraatzucht",
+      "fen": "7n/8/PPP2ppp/P1P2p1p/PPP2ppp/8/8/N7 w - - 0 1",
+      "uitleg": "Jouw witte paard eet de zwarte pionnen rechts. Het zwarte paard eet jouw pionnen links. Alleen de paarden bewegen. Wie eerst alles op heeft, wint!",
+      "tip": "Spring niet zomaar naar de dichtste pion. Zoek een route waarbij je bijna elke zet iets eet.",
+      "sterren": "Win je, dan krijg je sterren voor elke pion die het zwarte paard nog niet op had."
+    },
+    {
+      "id": "damevangtpaard",
+      "titel": "Dame vangt paard",
+      "les": "Les 3: aanval en slaan",
+      "lesPad": "level1/m04-aanvallen",
+      "beeld": "assets/stukken/wQ.svg",
+      "soort": "vang",
+      "fen": "8/8/2n5/8/8/8/8/3Q4 w - - 0 1",
+      "maxZetten": 25,
+      "uitleg": "Vang het zwarte paard met je dame! Het paard vlucht naar veilige velden. In het midden springt het overal heen, aan de rand is het kwetsbaar.",
+      "tip": "Val niet van te dichtbij aan. Pak velden af en duw het paard naar de rand.",
+      "sterren": "Gevangen in 10 zetten of minder: 3 sterren. In 16: 2 sterren. In 25: 1 ster."
+    },
+    {
+      "id": "promotiespel",
+      "titel": "Ridder op jacht",
+      "les": "Les 4: de pion",
+      "lesPad": "level1/m05-pion",
+      "beeld": "assets/spel/spel-ridderjacht.webp",
+      "soort": "promotie",
+      "fen": "1n6/8/8/8/8/8/PPPPPPPP/8 w - - 0 1",
+      "uitleg": "Breng zoveel mogelijk pionnen naar de overkant. Elke pion die promoveert, is een punt en verdwijnt van het bord. Het zwarte paard jaagt op je pionnen.",
+      "tip": "Speel niet steeds met dezelfde pion. Hou je pionnen bij elkaar, dan dekken ze elkaar.",
+      "sterren": "3 punten: 1 ster. 5 punten: 2 sterren. 7 punten: 3 sterren."
+    },
+    {
+      "id": "pionnenoorlog",
+      "titel": "Pionnenoorlog",
+      "les": "Les 4: de pion",
+      "lesPad": "level1/m05-pion",
+      "beeld": "assets/spel/spel-pionnenoorlog.webp",
+      "soort": "pionnen",
+      "fen": "8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1",
+      "uitleg": "Acht pionnen tegen acht pionnen. Wie het eerst een pion aan de overkant heeft, wint. Kan de tegenstander geen zet meer doen, dan win je ook.",
+      "tip": "Een pion die niemand meer kan tegenhouden, is goud waard. Sla als het veilig is.",
+      "sterren": "Win je, dan krijg je 3 sterren als je nog minstens 5 pionnen hebt, 2 met 3 of 4, en 1 met minder."
+    },
+    {
+      "id": "koningsheuvel",
+      "titel": "Koningsheuvel",
+      "les": "Les 6: schaak",
+      "lesPad": "level1/m08-schaak",
+      "beeld": "assets/spel/spel-koningsheuvel.webp",
+      "soort": "heuvel",
+      "fen": "6k1/8/8/8/8/8/8/6K1 w - - 0 1",
+      "munten": [
+        "d3",
+        "e3",
+        "f3",
+        "g3",
+        "d4",
+        "e4",
+        "f4",
+        "g4",
+        "d5",
+        "e5",
+        "f5",
+        "g5",
+        "d6",
+        "e6",
+        "f6",
+        "g6"
+      ],
+      "uitleg": "Twee koningen en zestien munten. Elke munt waar je koning op stapt, is voor jou. Twee koningen mogen nooit naast elkaar staan. Wie de meeste munten heeft, wint.",
+      "tip": "Hou de andere koning op afstand. Waar jouw koning staat, kan hij niet komen.",
+      "sterren": "9 munten: 1 ster. 10: 2 sterren. 11 of meer: 3 sterren."
+    },
+    {
+      "id": "jagenbewaken",
+      "titel": "Jagen en bewaken",
+      "les": "Les 8: mat",
+      "lesPad": "level1/m08-schaak",
+      "beeld": "assets/stukken/wR.svg",
+      "soort": "mat",
+      "fen": "8/8/8/4k3/8/8/8/R2Q2K1 w - - 0 1",
+      "maxZetten": 25,
+      "uitleg": "Zet de zwarte koning mat met je dame en toren. De ene is de bewaker: hij snijdt een rij of lijn af. De andere is de jager: hij geeft schaak.",
+      "tip": "Eerst bewaken, dan jagen. Pas op voor pat: de koning moet altijd een zet hebben tot het mat is.",
+      "sterren": "Mat in 8 zetten of minder: 3 sterren. In 12: 2 sterren. Daarna: 1 ster."
+    }
+  ]
+}

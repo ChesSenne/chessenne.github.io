@@ -4,7 +4,7 @@ const SLEUTEL = 'chessenne.v1';
 const STANDAARD_INSTELLINGEN = { geluid: true, lettertype: 'standaard', grootte: 100, naam: '' };
 
 function leegSpel() {
-  return { score: 400, trofee: {}, potjes: 0, gewonnen: 0, remise: 0, reeks: 0, besteReeks: 0, snelsteMat: 0, geschiedenis: [] };
+  return { score: 400, trofee: {}, potjes: 0, gewonnen: 0, remise: 0, reeks: 0, besteReeks: 0, snelsteMat: 0, geschiedenis: [], mini: {} };
 }
 
 function leeg() {
@@ -236,6 +236,9 @@ function schoonSpel(sp) {
   if (Array.isArray(sp.geschiedenis)) s.geschiedenis = sp.geschiedenis.slice(0, 30).filter((g) => g && typeof g === 'object').map((g) => ({
     datum: typeof g.datum === 'string' && DAG.test(g.datum) ? g.datum : '', bot: getal(g.bot, 6), ster: getal(g.ster, 3),
     uitslag: ['winst', 'verlies', 'remise'].includes(g.uitslag) ? g.uitslag : 'verlies', zetten: getal(g.zetten, 1000) }));
+  if (sp.mini && typeof sp.mini === 'object') for (const [k, v] of Object.entries(sp.mini)) {
+    if (/^[a-z0-9-]{1,40}$/.test(k) && v && typeof v === 'object') s.mini[k] = { sterren: getal(v.sterren, 3), keer: getal(v.keer, 1e6) };
+  }
   return s;
 }
 
@@ -268,6 +271,7 @@ export function samenvoegen(ander) {
   const s = spel(), s2 = ander.spel || leegSpel();
   s.score = Math.max(s.score, s2.score);
   for (const [k, v] of Object.entries(s2.trofee)) s.trofee[k] = Math.max(s.trofee[k] || 0, v);
+  for (const [k, v] of Object.entries(s2.mini || {})) { const o = s.mini[k] || { sterren: 0, keer: 0 }; s.mini[k] = { sterren: Math.max(o.sterren, v.sterren), keer: Math.max(o.keer, v.keer) }; }
   for (const k of ['potjes', 'gewonnen', 'remise', 'besteReeks']) s[k] = Math.max(s[k], s2[k]);
   if (s2.snelsteMat && (!s.snelsteMat || s2.snelsteMat < s.snelsteMat)) s.snelsteMat = s2.snelsteMat;
   if (!s.geschiedenis.length) s.geschiedenis = s2.geschiedenis;
@@ -321,4 +325,15 @@ export function wisAlles() {
   data = leeg();
   data.instellingen = inst;
   bewaar();
+}
+
+// Een minispel uit de Speelhal vastleggen. Geeft true als dit een nieuw record is.
+export function registreerMini(id, sterren) {
+  const s = spel();
+  if (!s.mini || typeof s.mini !== 'object') s.mini = {};
+  const o = s.mini[id] || { sterren: 0, keer: 0 };
+  const record = sterren > o.sterren;
+  s.mini[id] = { sterren: Math.max(o.sterren, sterren), keer: o.keer + 1 };
+  bewaar();
+  return record;
 }
