@@ -16,6 +16,7 @@ const q = new URLSearchParams(location.search);
 const IK = 'w', HIJ = 'b';
 let def, spel, bord, klaar = false, zetten = 0, punten = 0, winnaar = null;
 let heuvel = null; // eigen toestand voor Koningsheuvel
+let bingo = null, jacht = null; // Veldenbingo en Koningsjacht
 
 const POSE = { wijst: 'assets/spel/storm-wijst.webp', denkt: 'assets/spel/storm-denkt.webp', juicht: 'assets/spel/storm-juicht.webp', troost: 'assets/spel/storm-troost.webp' };
 function zeg(t, pose = 'wijst') {
@@ -54,12 +55,15 @@ async function start() {
   $('#nogEens').addEventListener('click', nieuw);
   $('#tipKnop').addEventListener('click', () => zeg(def.tip, 'wijst'));
   nieuw();
-  if (q.get('test') === '1') window.__mini = { get spel() { return spel; }, get heuvel() { return heuvel; }, opZet, get klaar() { return klaar; }, get punten() { return punten; }, einde };
+  if (q.get('test') === '1') window.__mini = { get spel() { return spel; }, get heuvel() { return heuvel; }, get bingo() { return bingo; }, get jacht() { return jacht; }, bingoKlik: (v) => bingoKlik(v), jachtKlik: (v) => jachtKlik(v), opZet, get klaar() { return klaar; }, get punten() { return punten; }, einde };
 }
 
 function nieuw() {
-  klaar = false; zetten = 0; punten = 0; winnaar = null; heuvel = null;
+  klaar = false; zetten = 0; punten = 0; winnaar = null; heuvel = null; bingo = null; jacht = null;
   $('#einde').hidden = true;
+  $('#voorraad').hidden = true;
+  if (def.soort === 'bingo') return nieuwBingo();
+  if (def.soort === 'koningsjacht') return nieuwJacht();
   if (def.soort === 'heuvel') {
     const k = def.fen.split(' ')[0];
     heuvel = { w: 'g1', b: 'g8', munten: new Set(def.munten), score: { w: 0, b: 0 } };
@@ -82,6 +86,8 @@ function teken() {
 }
 
 function tellers() {
+  if (bingo) { $('#stand').textContent = `Storm roept: ${bingo.roep}   Nog ${bingo.stukken.size} stukken   Fouten: ${bingo.fouten}`; return; }
+  if (jacht) { $('#stand').textContent = `Stukken gebruikt: ${jacht.gebruikt}`; return; }
   let t = `Zetten: ${zetten}`;
   if (def.soort === 'promotie') t = `Punten: ${punten}   Pionnen over: ${tel('w', 'p')}`;
   if (def.soort === 'vraatzucht') t = `Jij moet nog ${tel('b', 'p')} pionnen eten. Het zwarte paard nog ${tel('w', 'p')}.`;
@@ -283,11 +289,149 @@ async function stap(kleur, naar) {
   if (kleur === 'b') { bord.pijlen([[van, naar, 'blauw']]); setTimeout(() => bord.wisPijlen(), 800); }
 }
 
+// ---------- Veldenbingo (les 1) ----------
+const ALLE = [...'abcdefgh'].flatMap((l) => [1, 2, 3, 4, 5, 6, 7, 8].map((n) => l + n));
+function tekenVrij(stukken) {
+  const c = new Chess(); c.clear();
+  for (const [v, st] of stukken) c.put(st, v);
+  bord.zetStelling(c.board());
+}
+function nieuwBingo() {
+  const velden = [...ALLE].sort(() => Math.random() - 0.5).slice(0, def.aantal || 8);
+  const soorten = ['q', 'r', 'b', 'n', 'p'];
+  bingo = { stukken: new Map(), fouten: 0, roep: '' };
+  for (const v of velden) {
+    const t = soorten[Math.floor(Math.random() * soorten.length)];
+    bingo.stukken.set(v, { type: t === 'p' && /[18]/.test(v[1]) ? 'n' : t, color: Math.random() < 0.5 ? 'w' : 'b' });
+  }
+  bord.modus = 'klik';
+  bord.opKlik = bingoKlik;
+  roepVeld();
+  tekenVrij(bingo.stukken);
+  tellers();
+}
+function roepVeld() {
+  // Zoals de veilige vorm uit de handleiding: velden met een stuk afgewisseld met lege velden.
+  const met = [...bingo.stukken.keys()];
+  const zonder = ALLE.filter((v) => !bingo.stukken.has(v) && v !== bingo.roep);
+  bingo.roep = (Math.random() < 0.65 || !zonder.length) ? met[Math.floor(Math.random() * met.length)] : zonder[Math.floor(Math.random() * zonder.length)];
+  zeg(`Zoek het veld ${bingo.roep}.`, 'wijst');
+}
+function bingoKlik(v) {
+  if (klaar || !bingo) return;
+  if (v !== bingo.roep) {
+    bingo.fouten++;
+    bord.flits(v, 'rood'); geluid('fout');
+    zeg(`Bijna! Dat is ${v}. Zoek ${bingo.roep}: eerst de letter ${bingo.roep[0]}, dan het cijfer ${bingo.roep[1]}.`, 'denkt');
+    tellers(); return;
+  }
+  bord.flits(v, 'groen');
+  if (bingo.stukken.delete(v)) { geluid('goed'); tekenVrij(bingo.stukken); }
+  else geluid('zet');
+  if (einde()) return;
+  const was = v;
+  roepVeld();
+  if (!bingo.stukken.has(was)) zeg(`Juist, ${was}! Nu: zoek ${bingo.roep}.`, 'juicht');
+  tellers();
+}
+
+// ---------- Koningsjacht (les 6 en 8) ----------
+const NAAM = { q: 'Dame', r: 'Toren', b: 'Loper', n: 'Paard', p: 'Pion' };
+function nieuwJacht() {
+  const c = new Chess(); c.clear();
+  c.put({ type: 'k', color: 'b' }, ['d4', 'e4', 'd5', 'e5'][Math.floor(Math.random() * 4)]);
+  jacht = { c, voorraad: { ...def.voorraad }, gekozen: null, gebruikt: 0, mat: false, vast: false };
+  bord.modus = 'klik';
+  bord.opKlik = jachtKlik;
+  bouwVoorraad();
+  bord.zetStelling(c.board());
+  tellers();
+}
+function beurt(kleur) {
+  const d = jacht.c.fen().split(' '); d[1] = kleur; d[2] = '-'; d[3] = '-';
+  jacht.c.load(d.join(' '), { skipValidation: true });
+}
+function koningVeld() { return jacht.c.board().flat().find((v) => v && v.type === 'k').square; }
+function bouwVoorraad() {
+  const vak = $('#voorraad'); vak.hidden = false; vak.replaceChildren();
+  for (const [t, n] of Object.entries(jacht.voorraad)) {
+    const k = document.createElement('button');
+    k.type = 'button'; k.className = 'voorraadknop'; k.disabled = n <= 0 || klaar;
+    k.setAttribute('aria-pressed', String(jacht.gekozen === t));
+    const img = document.createElement('img'); img.src = `assets/stukken/w${t.toUpperCase()}.svg`; img.alt = '';
+    const sp = document.createElement('span'); sp.textContent = `${NAAM[t]} x${n}`;
+    k.append(img, sp);
+    k.addEventListener('click', () => { jacht.gekozen = t; bouwVoorraad(); zeg(`Waar zet je ${t === 'n' ? 'het paard' : 'de ' + NAAM[t].toLowerCase()} zodat het schaak geeft?`, 'wijst'); });
+    vak.appendChild(k);
+  }
+}
+function kanNogSchaak() {
+  const k = koningVeld();
+  for (const [t, n] of Object.entries(jacht.voorraad)) {
+    if (n <= 0) continue;
+    for (const v of ALLE) {
+      if (jacht.c.get(v) || (t === 'p' && /[18]/.test(v[1]))) continue;
+      jacht.c.put({ type: t, color: 'w' }, v);
+      const ok = jacht.c.isAttacked(k, 'w');
+      jacht.c.remove(v);
+      if (ok) return true;
+    }
+  }
+  return false;
+}
+async function jachtKlik(v) {
+  if (klaar || !jacht) return;
+  const t = jacht.gekozen;
+  if (!t || jacht.voorraad[t] <= 0) { zeg('Kies eerst een stuk hieronder.', 'denkt'); return; }
+  if (jacht.c.get(v)) { bord.flits(v, 'rood'); zeg('Daar staat al iets. Kies een leeg veld.', 'denkt'); return; }
+  if (t === 'p' && /[18]/.test(v[1])) { bord.flits(v, 'rood'); zeg('Een pion kan niet op de eerste of laatste rij staan.', 'denkt'); return; }
+  jacht.c.put({ type: t, color: 'w' }, v);
+  if (!jacht.c.isAttacked(koningVeld(), 'w')) {
+    jacht.c.remove(v); bord.flits(v, 'rood'); geluid('fout');
+    zeg('Dat is nog geen schaak. Valt dit stuk de koning aan?', 'denkt'); return;
+  }
+  jacht.voorraad[t]--; jacht.gebruikt++; geluid('zet');
+  bord.zetStelling(jacht.c.board());
+  bord.modus = 'geen';
+  beurt('b');
+  const opties = jacht.c.moves({ verbose: true });
+  if (!opties.length) { jacht.mat = true; bouwVoorraad(); tellers(); einde(); return; }
+  zeg('Schaak! De koning moet weg of slaan.', 'juicht');
+  await wacht(650);
+  // De koning slaat een ongedekt stuk, of zoekt het veld met de meeste vrijheid.
+  let beste = null, besteScore = -Infinity;
+  for (const z of opties) {
+    const t = new Chess(jacht.c.fen(), { skipValidation: true });
+    t.move({ from: z.from, to: z.to });
+    const d = t.fen().split(' '); d[1] = 'b';
+    t.load(d.join(' '), { skipValidation: true });
+    const vrij = t.moves().length;
+    const midden = 3.5 - Math.max(Math.abs(z.to.charCodeAt(0) - 100.5), Math.abs(+z.to[1] - 4.5));
+    const sc = (z.captured ? 20 : 0) + vrij * 2 + midden + Math.random();
+    if (sc > besteScore) { besteScore = sc; beste = z; }
+  }
+  const van = koningVeld();
+  jacht.c.move({ from: beste.from, to: beste.to });
+  await bord.animeer(van, beste.to, 280);
+  bord.zetStelling(jacht.c.board());
+  if (beste.captured) { geluid('fout'); zeg(`Oei, de koning sloeg je ${NAAM[beste.captured].toLowerCase()}. Dat stuk stond niet gedekt.`, 'troost'); }
+  beurt('w');
+  bord.modus = 'klik';
+  if (!kanNogSchaak()) jacht.vast = true;
+  bouwVoorraad(); tellers();
+  einde();
+}
+
 // ---------- einde en sterren ----------
 function einde(vast = false) {
   let uit = null; // { gewonnen, sterren, tekst }
   const s = def.soort;
-  if (heuvel) {
+  if (bingo) {
+    if (!bingo.stukken.size) { const f = bingo.fouten; uit = { gewonnen: true, sterren: f === 0 ? 3 : f <= 2 ? 2 : 1, tekst: `Bingo! Alle stukken weg met ${f} ${f === 1 ? 'fout' : 'fouten'}.` }; }
+  } else if (jacht) {
+    if (jacht.mat) { const g = jacht.gebruikt; uit = { gewonnen: true, sterren: g <= 4 ? 3 : g <= 6 ? 2 : 1, tekst: `Mat met ${g} stukken!` }; }
+    else if (jacht.vast) uit = { gewonnen: false, sterren: 0, tekst: 'Je kan geen schaak meer geven. De koning ontsnapt.' };
+  } else if (heuvel) {
     if (!heuvel.munten.size) {
       const w = heuvel.score.w;
       uit = { gewonnen: w > heuvel.score.b, sterren: w >= 11 ? 3 : w >= 10 ? 2 : w >= 9 ? 1 : 0, tekst: `Jij ${w} munten, de computer ${heuvel.score.b}.` };

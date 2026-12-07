@@ -135,6 +135,7 @@ async function toonSpellen() {
   for (const sp of lijst) {
     const a = maak('a', 'speltegel'); a.href = `spel.html?id=${encodeURIComponent(sp.id)}`;
     const img = maak('img'); img.src = sp.beeld; img.alt = '';
+    if (sp.reserve) img.addEventListener('error', () => { img.src = sp.reserve; }, { once: true });
     const st = (mini[sp.id] && mini[sp.id].sterren) || 0;
     a.append(img, maak('strong', null, sp.titel), maak('span', 'les', sp.les), maak('span', 'ster', '★'.repeat(st) + '☆'.repeat(3 - st)));
     vak.appendChild(a);

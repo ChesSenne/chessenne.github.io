@@ -139,6 +139,7 @@ p { text-wrap: pretty; }
 .pijl-oranje { stroke: var(--pijl-oranje); } .pijl-rood { stroke: var(--pijl-rood); }
 .flits { animation: flits .7s ease-out forwards; }
 .flits-rood { fill: var(--fout); }
+.flits-groen { fill: var(--goed); }
 @keyframes flits { from { opacity: .75; } to { opacity: 0; } }
 
 /* ---------- paneel: notatieblad ---------- */

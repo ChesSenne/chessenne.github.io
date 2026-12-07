@@ -201,12 +201,47 @@ function vraag(tekst) {
   });
 }
 
+// ---------- het lesthema van de tegenstander ----------
+// Zoals de trainer in de simultaan: elke tegenstander laat bewust het thema van zijn les terugkomen.
+// Pip en Slimme Sil laten soms een stuk onbewaakt staan, Hop valt graag aan, Bastion geeft graag schaak.
+const THEMA = { 0: { soort: 'hangen', kans: 0.35 }, 1: { soort: 'aanvallen', kans: 0.4 }, 2: { soort: 'hangen', kans: 0.2 }, 3: { soort: 'schaak', kans: 0.45 } };
+let themaUitleg = '';
+function themaZet() {
+  const t = THEMA[botNr];
+  themaUitleg = '';
+  if (!t || Math.random() > t.kans * (1 - (ster - 1) * 0.25)) return null;
+  const kandidaten = [];
+  // Snel en eenvoudig: hangt een stuk van de tegenstander na zijn zet? (ongedekt aangevallen, of aangevallen door iets goedkopers)
+  const hangt = (veld, eigenaar) => {
+    const stuk = c.get(veld); if (!stuk) return false;
+    const ander = eigenaar === 'w' ? 'b' : 'w';
+    const aan = c.attackers(veld, ander); if (!aan.length) return false;
+    if (!c.attackers(veld, eigenaar).length) return true;
+    return Math.min(...aan.map((v) => WAARDE[c.get(v).type] || 0)) < WAARDE[stuk.type];
+  };
+  const stukkenVan = (kleur) => c.board().flat().filter((v) => v && v.color === kleur && v.type !== 'k').map((v) => v.square);
+  for (const z of c.moves({ verbose: true })) {
+    c.move(z);
+    const hangend = stukkenVan(HIJ).filter((v) => hangt(v, HIJ));
+    let ok = false;
+    if (t.soort === 'hangen') ok = hangend.length === 1 && c.get(hangend[0]).type !== 'q' && !c.inCheck();
+    else if (t.soort === 'aanvallen') ok = !hangend.length && stukkenVan(IK).some((v) => hangt(v, IK));
+    else if (t.soort === 'schaak') ok = c.inCheck() && !hangend.length;
+    c.undo();
+    if (ok) kandidaten.push(z);
+  }
+  if (!kandidaten.length) return null;
+  const z = kandidaten[Math.floor(Math.random() * kandidaten.length)];
+  themaUitleg = t.soort;
+  return { zet: z.from + z.to + (z.promotion || '') };
+}
+
 // ---------- zet van de tegenstander ----------
 async function botZet() {
   bord.modus = 'geen'; tellers();
   $('#denkt').hidden = false;
   const start = Date.now();
-  const antw = await vraagZet(c.fen(), NIVEAU);
+  const antw = themaZet() || await vraagZet(c.fen(), NIVEAU);
   const rust = Math.max(0, 650 - (Date.now() - start));
   await new Promise((r) => setTimeout(r, rust));
   $('#denkt').hidden = true;

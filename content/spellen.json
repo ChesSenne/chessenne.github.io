@@ -1,6 +1,19 @@
 {
   "spellen": [
     {
+      "id": "veldenbingo",
+      "titel": "Veldenbingo",
+      "les": "Les 1: het bord",
+      "lesPad": "level1/m01-bord",
+      "beeld": "assets/spel/spel-veldenbingo.webp",
+      "reserve": "assets/stukken/wP.svg",
+      "soort": "bingo",
+      "aantal": 8,
+      "uitleg": "Er staan 8 stukken op het bord. Storm roept een veld. Klik dat veld aan. Staat er een stuk op, dan mag het weg. Alle stukken weg? Bingo!",
+      "tip": "Eerst de letter onderaan zoeken, dan het cijfer opzij. Volg de lijn met je vinger.",
+      "sterren": "Geen fout: 3 sterren. 1 of 2 fouten: 2 sterren. Meer fouten: 1 ster."
+    },
+    {
       "id": "vraatzucht",
       "titel": "Vraatzucht",
       "les": "Les 2: de loop van de stukken",
@@ -17,13 +30,14 @@
       "titel": "Dame vangt paard",
       "les": "Les 3: aanval en slaan",
       "lesPad": "level1/m04-aanvallen",
-      "beeld": "assets/stukken/wQ.svg",
+      "beeld": "assets/spel/spel-damevangtpaard.webp",
       "soort": "vang",
       "fen": "8/8/2n5/8/8/8/8/3Q4 w - - 0 1",
       "maxZetten": 25,
       "uitleg": "Vang het zwarte paard met je dame! Het paard vlucht naar veilige velden. In het midden springt het overal heen, aan de rand is het kwetsbaar.",
       "tip": "Val niet van te dichtbij aan. Pak velden af en duw het paard naar de rand.",
-      "sterren": "Gevangen in 10 zetten of minder: 3 sterren. In 16: 2 sterren. In 25: 1 ster."
+      "sterren": "Gevangen in 10 zetten of minder: 3 sterren. In 16: 2 sterren. In 25: 1 ster.",
+      "reserve": "assets/stukken/wQ.svg"
     },
     {
       "id": "promotiespel",
@@ -80,17 +94,37 @@
       "sterren": "9 munten: 1 ster. 10: 2 sterren. 11 of meer: 3 sterren."
     },
     {
+      "id": "koningsjacht",
+      "titel": "Koningsjacht",
+      "les": "Les 6: schaak",
+      "lesPad": "level1/m08-schaak",
+      "beeld": "assets/spel/spel-koningsjacht.webp",
+      "reserve": "assets/stukken/bK.svg",
+      "soort": "koningsjacht",
+      "voorraad": {
+        "q": 1,
+        "r": 2,
+        "b": 2,
+        "n": 2,
+        "p": 4
+      },
+      "uitleg": "De zwarte koning staat alleen. Kies een stuk en zet het zo op het bord dat het schaak geeft. De koning vlucht of slaat. Neergezette stukken blijven staan en pakken velden af. Kan de koning niet meer weg? Mat!",
+      "tip": "Zet je stuk niet naast de koning als het niet gedekt is: dan slaat hij het. Drijf hem eerst naar de rand.",
+      "sterren": "Mat met 4 stukken of minder: 3 sterren. Met 6: 2 sterren. Daarna: 1 ster."
+    },
+    {
       "id": "jagenbewaken",
       "titel": "Jagen en bewaken",
       "les": "Les 8: mat",
       "lesPad": "level1/m08-schaak",
-      "beeld": "assets/stukken/wR.svg",
+      "beeld": "assets/spel/spel-jagenbewaken.webp",
       "soort": "mat",
       "fen": "8/8/8/4k3/8/8/8/R2Q2K1 w - - 0 1",
       "maxZetten": 25,
       "uitleg": "Zet de zwarte koning mat met je dame en toren. De ene is de bewaker: hij snijdt een rij of lijn af. De andere is de jager: hij geeft schaak.",
       "tip": "Eerst bewaken, dan jagen. Pas op voor pat: de koning moet altijd een zet hebben tot het mat is.",
-      "sterren": "Mat in 8 zetten of minder: 3 sterren. In 12: 2 sterren. Daarna: 1 ster."
+      "sterren": "Mat in 8 zetten of minder: 3 sterren. In 12: 2 sterren. Daarna: 1 ster.",
+      "reserve": "assets/stukken/wR.svg"
     }
   ]
 }

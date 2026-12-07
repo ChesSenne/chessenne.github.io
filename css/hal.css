@@ -207,3 +207,8 @@
 @media (max-width: 1000px) { .spellen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .halsub { margin: -6px 0 14px; color: var(--wit-zacht); }
 .speltegel strong { border: 0; box-shadow: none; text-decoration: none; padding: 0; }
+.voorraad { display: flex; flex-wrap: wrap; gap: 8px; }
+.voorraadknop { display: flex; align-items: center; gap: 6px; min-height: 56px; padding: 6px 12px; border-radius: 14px; border: 2px solid var(--randdonker); background: rgba(255,255,255,.92); color: #13234A; font: inherit; font-weight: 700; cursor: pointer; }
+.voorraadknop img { width: 40px; height: 40px; }
+.voorraadknop[aria-pressed="true"] { border-color: var(--goud); box-shadow: 0 0 0 3px rgba(242,181,68,.45); }
+.voorraadknop:disabled { opacity: .4; cursor: default; }
