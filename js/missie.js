@@ -57,6 +57,7 @@ async function start() {
   bouwPunten();
   koppelKnoppen();
   bouwSpiekbriefje();
+  toonOverslaanMeter();
   const m = V.missie(missie.id);
   const eersteOpen = items.findIndex((it) => !m.gedaan[it.id]);
   toonXp();
@@ -556,7 +557,7 @@ function gelukt() {
   bouwPunten();
   if (!extraModus && !dagModus) {
     if (!st.it.herhaling) uitslag[st.it.id] = { goed: st.fouten === 0 && !st.hint && !st.oplossing, soort: soortVan(st.it) };
-    controleerMissieKlaar(); biedOverslaanAan(); regel7080();
+    controleerMissieKlaar(); biedOverslaanAan(); regel7080(); toonOverslaanMeter();
   }
 }
 
@@ -614,9 +615,28 @@ function regel7080() {
 // Gaat het goed? Na minstens 10 sterke oefeningen mag je de reeks afmaken of doorgaan naar de volgende missie.
 const OVERSLAAN_MIN = 10, OVERSLAAN_GEMIDDELDE = 2.5;
 let overslaanGetoond = false;
+// Zichtbaar maken hoe ver je bent: na genoeg sterke oefeningen mag je de rest overslaan.
+function toonOverslaanMeter() {
+  const vak = $('#overslaanMeter'); if (!vak || extraModus || dagModus) return;
+  const m = V.missie(missie.id);
+  const oef = items.filter((it) => ['oefenen', 'mix'].includes(it.blok) && !it.herhaling);
+  if (m.klaar || m.meester || missie.toets || oef.length <= OVERSLAAN_MIN) { vak.hidden = true; return; }
+  const gedaan = oef.filter((it) => m.gedaan[it.id]);
+  const sterren = gedaan.reduce((t, it) => t + (m.sterren[it.id] || 0), 0);
+  const gem = gedaan.length ? sterren / gedaan.length : 0;
+  const nog = Math.max(0, OVERSLAAN_MIN - gedaan.length);
+  vak.hidden = false;
+  $('#omVul').style.width = `${Math.round((Math.min(gedaan.length, OVERSLAAN_MIN) / OVERSLAAN_MIN) * 100)}%`;
+  vak.classList.toggle('bijna', nog <= 3 && gem >= OVERSLAAN_GEMIDDELDE);
+  if (nog > 0 && gem >= OVERSLAAN_GEMIDDELDE) $('#omTekst').textContent = `Nog ${nog} goed en je mag de rest overslaan`;
+  else if (nog > 0) $('#omTekst').textContent = `Nog ${nog} oefeningen. Speel ze met 3 sterren, dan mag je de rest overslaan`;
+  else if (gem >= OVERSLAAN_GEMIDDELDE) $('#omTekst').textContent = 'Je mag de rest overslaan!';
+  else $('#omTekst').textContent = 'Speel een paar oefeningen met 3 sterren, dan mag je de rest overslaan';
+}
+
 function biedOverslaanAan() {
   const m = V.missie(missie.id);
-  if (m.klaar || m.meester || m.overslaanNee || overslaanGetoond) return;
+  if (m.klaar || m.meester || m.overslaanNee || overslaanGetoond || missie.toets) return;
   const oef = items.filter((it) => ['oefenen', 'mix'].includes(it.blok));
   const gedaan = oef.filter((it) => m.gedaan[it.id]);
   if (gedaan.length < OVERSLAAN_MIN || gedaan.length >= oef.length) return;
@@ -649,12 +669,20 @@ function controleerBadges(sterren) {
   for (const b of nieuw) toast(`Nieuwe badge: ${BADGES[b]}`);
 }
 
+let toetsGemeld = false;
 function controleerMissieKlaar() {
   const m = V.missie(missie.id);
   if (m.klaar) return;
   const verplicht = items.filter((it) => it.blok !== 'bonus');
   if (verplicht.every((it) => m.gedaan[it.id])) {
+    // Kampioenstoets: pas veroverd met genoeg sterren
+    if (missie.toets && V.sterrenVan(missie.id) < (missie.minSterren || 0)) {
+      if (!toetsGemeld) toast(`Je hebt ${V.sterrenVan(missie.id)} sterren. Voor de oorkonde heb je er ${missie.minSterren} nodig. Speel oefeningen opnieuw voor meer sterren!`);
+      toetsGemeld = true;
+      return;
+    }
     V.markeerKlaar(missie.id);
+    if (missie.toets) setTimeout(() => { toast('Kampioen! Je oorkonde staat in het Trainingskamp.'); setTimeout(() => { location.href = 'kamp.html#oorkondes'; }, 2600); }, 1200);
     setTimeout(() => {
       confetti(); geluid('klaar');
       zeg($('#ballon'), 'klaar');

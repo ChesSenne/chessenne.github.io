@@ -1,0 +1,426 @@
+{
+ "id": "L1-M17",
+ "level": 1,
+ "titel": "Kampioenstoets",
+ "minSterren": 32,
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M17-U1",
+     "type": "keuze",
+     "titel": "De Kampioenstoets",
+     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+     "uitleg": "Dit is de eindbaas van Het Pionnenkamp: een oefening uit elke les, door elkaar. Haal je 70% van de sterren, dan verover je het Pionnenkamp en krijg je je oorkonde.",
+     "opdracht": "Klaar om kampioen te worden?",
+     "keuzes": [
+      "Ja, ik ben er klaar voor!"
+     ],
+     "juist": 0,
+     "waarom": "Zet hem op! Neem je tijd bij elke oefening."
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P12-D3-KT",
+     "type": "plaats",
+     "doel": "veiligaanval",
+     "titel": "Toets: aanvallen",
+     "fen": "8/8/8/8/2R5/8/8/8 w - - 0 1",
+     "stukken": [
+      "b"
+     ],
+     "toon": [
+      "a2",
+      "a6",
+      "b3",
+      "b5",
+      "d3",
+      "d5",
+      "e2",
+      "e6",
+      "f1",
+      "f7",
+      "g8"
+     ],
+     "opdracht": "Zet de zwarte loper op een veld waar hij een stuk van wit aanvalt. Wit mag hem daar niet kunnen slaan.",
+     "hints": [
+      "Kies eerst welk stuk je wil aanvallen.",
+      "Controleer: kan wit dat veld bereiken? Dan is het niet veilig."
+     ],
+     "waarom": "Op de groene velden val je veilig aan. Er zijn 11 goede velden.",
+     "niveau": 1,
+     "bron": "werkboek p12 (072615), diagram 3",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P11-D5-KT",
+     "type": "velden",
+     "titel": "Toets: de pion",
+     "fen": "8/8/8/8/3N1q2/3b1P2/4P3/8 w - - 0 1",
+     "velden": "auto:e2",
+     "markeer": {
+      "oranje": [
+       "e2"
+      ]
+     },
+     "opdracht": "Klik alle velden aan waar de witte pion op e2 naartoe kan. Druk dan op Controleer.",
+     "hints": [
+      "Rechtdoor gaan, schuin slaan.",
+      "Staat de pion nog op zijn beginrij? Dan mag hij ook twee stappen."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p11 (181541), diagram 5",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P17-D4-KT",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Toets: verdedigen",
+     "fen": "7r/1k5p/1p4p1/2b5/2PB3P/6P1/2P3K1/1R6 b - - 0 1",
+     "oplossing": [
+      "c5d4"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 4",
+     "twijfel": false,
+     "goedeZetten": [
+      "c5d4"
+     ]
+    },
+    {
+     "id": "L1-P16-D7-KT",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Toets: sla ongedekt",
+     "fen": "7k/4q1p1/2p4r/rp6/8/7P/2PQ2P1/3R1RK1 w - - 0 1",
+     "oplossing": [
+      "d2a5"
+     ],
+     "opdracht": "Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 7",
+     "twijfel": false,
+     "goedeZetten": [
+      "d2a5"
+     ]
+    },
+    {
+     "id": "L1-P23-D12-KT",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Toets: schaak",
+     "fen": "3r1bk1/1p4p1/4Q2p/1q6/p7/6P1/PP3PP1/1B4K1 b - - 0 1",
+     "oplossing": [
+      "g8h8"
+     ],
+     "opdracht": "Zwart is aan zet. Je koning staat schaak. Hef het schaak op, zonder iets weg te geven.",
+     "fouttekst": "Zo is het schaak wel weg, maar dan verlies je iets. Zoek een betere manier.",
+     "hints": [
+      "Drie manieren: weggaan, de aanvaller slaan of een stuk ertussen zetten.",
+      "Welke manier kost je niets?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p23 (181618), diagram 12",
+     "twijfel": false,
+     "aantalZetten": 1,
+     "goedeZetten": [
+      "g8h8"
+     ]
+    },
+    {
+     "id": "L1-P27-D7-KT",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Toets: mat bedenken",
+     "fen": "8/8/8/5p2/8/5KP1/4PP2/k7 b - - 0 1",
+     "stukken": [
+      "q"
+     ],
+     "toon": [
+      "e4"
+     ],
+     "opdracht": "Zet de zwarte dame zo op het bord dat wit mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P33-D1-KT",
+     "type": "mat",
+     "titel": "Toets: mat in één",
+     "fen": "7k/4N1pp/8/2n3N1/2P3K1/8/8/8 w - - 0 1",
+     "oplossing": [
+      "g5f7"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P33-D5-KT",
+     "type": "mat",
+     "titel": "Toets: mat in één",
+     "fen": "R7/5k2/5p2/4bN2/6P1/7K/2r4P/8 b - - 0 1",
+     "oplossing": [
+      "c2h2"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M11-O12-KT",
+     "type": "keuze",
+     "titel": "Toets: rokade",
+     "fen": "rq2k2r/ppp2ppp/8/8/8/8/8/4K3 b kq - 0 1",
+     "opdracht": "Mag zwart lang rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De dame staat nog op b8, tussen de koning en de toren.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P41-D7-KT",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Toets: ruilen",
+     "fen": "r2r2k1/2p2pp1/7p/6b1/8/2N4P/1P3PP1/2R2RK1 b - - 0 1",
+     "oplossing": [
+      "g5c1"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 7",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P46-D8-KT",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Toets: tweevoudige aanval",
+     "fen": "5b2/p2n1ppk/1p5p/2pPp3/4PP2/1P1N3P/P3KBP1/8 w - - 0 1",
+     "oplossing": [
+      "f4e5"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p46 (181723), diagram 8",
+     "twijfel": false,
+     "winst": 1
+    },
+    {
+     "id": "L1-P49-D8-KT",
+     "type": "keuze",
+     "titel": "Toets: mat of pat",
+     "fen": "2k1R3/1pp3p1/p1r5/7p/8/1P5P/P4PP1/6K1 b - - 0 1",
+     "opdracht": "Zwart is aan zet. Is het mat, pat, of kan er nog gespeeld worden?",
+     "keuzes": [
+      "Mat",
+      "Pat",
+      "Er kan nog gespeeld worden"
+     ],
+     "juist": 2,
+     "waarom": "Er is nog een zet mogelijk. Zoek hem maar!",
+     "hints": [
+      "Staat de koning schaak?",
+      "Waar kan de koning heen? Kan een ander stuk nog zetten?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p49 (181731), diagram 8",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M15-O5-KT",
+     "type": "mat",
+     "titel": "Toets: mat met de dame",
+     "fen": "8/8/8/8/8/2K5/7Q/1k6 w - - 0 1",
+     "oplossing": [
+      "h2b2"
+     ],
+     "opdracht": "Zet mat in één. Er is maar één manier.",
+     "hints": [
+      "De dame geeft schaak, de koning helpt.",
+      "Pas op voor pat: na je zet moet de koning schaak staan."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, gecontroleerd met de schaakregels",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M16-O4-KT",
+     "type": "zet",
+     "titel": "Toets: en passant en notatie",
+     "fen": "4k3/8/8/8/1pP5/8/8/4K3 b - c3 0 1",
+     "oplossing": [
+      "b4c3"
+     ],
+     "opdracht": "Wit speelde net c2-c4. Zwart is aan zet. Sla en passant.",
+     "na": "Goed gezien!",
+     "hints": [
+      "De pion slaat schuin, naar het veld waar de andere pion overheen sprong."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 14",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M16-O7-KT",
+     "type": "zet",
+     "titel": "Toets: en passant en notatie",
+     "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+     "oplossing": [
+      "g8f6"
+     ],
+     "opdracht": "Speel de zet Pf6.",
+     "hints": [
+      "Eerst de letter van het stuk, dan het veld waar het naartoe gaat."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 15",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-P46-D7-KTB0",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Toets: kampioen",
+     "fen": "1Q6/p2qrpkp/1p4p1/2p1r3/P7/8/1PP3PP/R3R2K w - - 0 1",
+     "oplossing": [
+      "e1e5"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p46 (181723), diagram 7",
+     "twijfel": false,
+     "winst": 4
+    },
+    {
+     "id": "L1-P47-D6-KTB1",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Toets: kampioen",
+     "fen": "r2r2k1/2pb2p1/p1n4p/1p6/8/4PN1P/PBR2PP1/2R2K2 w - - 0 1",
+     "oplossing": [
+      "c2c6"
+     ],
+     "opdracht": "Een stuk staat twee keer aangevallen en maar één keer gedekt. Sla het en win punten.",
+     "fouttekst": "Tel de aanvallers en de verdedigers. Begin met je goedkoopste stuk.",
+     "hints": [
+      "Zoek een stuk dat jij twee keer aanvalt en dat maar één keer gedekt is.",
+      "Sla eerst met je goedkoopste stuk. Zo verlies je bij het terugslaan het minst."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p47 (181725), diagram 6",
+     "twijfel": false,
+     "winst": 1
+    },
+    {
+     "id": "L1-P33-D3-KTB",
+     "type": "mat",
+     "titel": "Toets: kampioen",
+     "fen": "7k/2q3pn/8/4N3/8/5KP1/B6R/8 w - - 0 1",
+     "oplossing": [
+      "e5g6"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "matin1",
+    "gewicht": 1
+   },
+   {
+    "soort": "ongedekt",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Kampioenstoets",
+  "punten": [
+   "Lees de opdracht rustig.",
+   "Kijk na elke zet: wat kan de tegenstander nu doen?",
+   "Mat: waar kan de koning nog heen?",
+   "Slaan: staat het stuk gedekt? Tel de punten.",
+   "Je hebt alle spiekbriefjes van de lessen al gezien. Jij kan dit!"
+  ]
+ },
+ "toets": true,
+ "badge": "pionnenkamp"
+}

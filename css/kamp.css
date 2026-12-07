@@ -1,0 +1,141 @@
+/* ChesSenne: het Trainingskamp als avonturenkaart, in dezelfde arena-stijl als de Speelhal. */
+
+.kamp { gap: 28px; }
+
+/* held: Storm, groet en de grote knop */
+.kampheld { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--vlakdonker); border: 1px solid var(--randdonker); border-radius: 24px; padding: 20px 26px; backdrop-filter: blur(6px); }
+.kampstorm { width: 170px; height: 170px; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
+.kamptekst h1 { margin: 2px 0 8px; font-size: 2rem; line-height: 1.1; font-weight: 800; }
+.kampballon { margin: 0 0 16px; color: var(--wit-zacht); font-size: 1rem; max-width: 52ch; }
+.kamptekst .heldKnoppen { display: flex; gap: 12px; flex-wrap: wrap; }
+.hal .dagknop { min-height: 64px; border-radius: 16px; background: rgba(255,255,255,.06); border-color: var(--randdonker); color: #fff; }
+.hal .dagknop .ic { color: var(--goud); }
+.kampcijfers { display: grid; grid-template-columns: repeat(2, minmax(96px, auto)); gap: 10px; }
+.kampcijfers div { display: grid; justify-items: center; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--randdonker); }
+.kampcijfers strong { font-size: 1.6rem; color: var(--goud-zacht); font-variant-numeric: tabular-nums; }
+.kampcijfers small { color: var(--wit-zacht); font-size: .75rem; font-weight: 600; }
+
+/* wereld */
+.werelden { display: grid; gap: 22px; }
+.wereldvak { background: var(--vlakdonker); border: 1px solid var(--randdonker); border-radius: 24px; padding: 20px 24px 26px; backdrop-filter: blur(6px); }
+.wereldvak.dicht { opacity: .55; }
+.wereldkop { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 18px; flex-wrap: wrap; }
+.wereldkop h2 { margin: 2px 0 4px; font-size: 1.6rem; font-weight: 800; color: var(--goud-zacht); }
+.wereldkop .sub { margin: 0; color: var(--wit-zacht); font-size: .9rem; }
+.wereldvoortgang { display: flex; align-items: center; gap: 12px; min-width: 240px; }
+.wereldvoortgang strong { color: var(--goud); font-size: 1.2rem; }
+.wbalk { flex: 1; height: 10px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.wbalk > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--goud)); border-radius: 999px; transition: width .6s; }
+
+/* het pad: stations die zigzaggen, verbonden door een lijn */
+.pad { list-style: none; margin: 0; padding: 8px 0 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); row-gap: 26px; }
+.station { position: relative; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.station:nth-child(even):not(.binnenkort) { transform: translateY(26px); }
+.station::before { content: ""; position: absolute; top: 36px; left: calc(50% + 36px); width: calc(100% - 72px); height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgba(242,181,68,.55) 0 10px, transparent 10px 18px); z-index: 0; }
+.station:nth-child(odd)::before { transform: rotate(14deg); transform-origin: left center; }
+.station:nth-child(even)::before { transform: rotate(-14deg); transform-origin: left center; }
+.station:last-child::before { display: none; }
+.halte { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; border: 3px solid rgba(255,255,255,.25); background: radial-gradient(circle at 35% 30%, #2A4384, #13234A 70%); color: #fff; font-size: 1.5rem; font-weight: 800; cursor: pointer; box-shadow: 0 10px 18px -8px rgba(0,0,0,.7), inset 0 -4px 0 rgba(0,0,0,.25); transition: transform .15s; }
+.halte:hover, .halte:focus-visible { transform: scale(1.08); outline: none; border-color: var(--goud); }
+.halte .ic { width: 30px; height: 30px; }
+.halte img { width: 54px; height: 54px; object-fit: contain; }
+.station.klaar .halte { background: radial-gradient(circle at 35% 30%, #FFD982, #E39A26 75%); border-color: #FFE7B0; color: #5A3500; }
+.station.nu .halte { background: radial-gradient(circle at 35% 30%, #FFA75A, #E8821E 70%); border-color: #FFD3A6; box-shadow: 0 0 0 6px rgba(232,130,30,.25), 0 12px 24px -8px rgba(232,130,30,.8); animation: gloei 2.4s ease-in-out infinite; }
+.station.slot .halte { background: rgba(255,255,255,.06); color: rgba(255,255,255,.45); border-style: dashed; }
+.station.eindbaas .halte { width: 88px; height: 88px; }
+.stnaam { font-size: .82rem; font-weight: 700; color: #fff; max-width: 15ch; line-height: 1.2; }
+.station.slot .stnaam { color: var(--wit-zacht); }
+.stster { color: var(--goud); font-size: .9rem; letter-spacing: 1px; min-height: 1em; }
+@keyframes gloei { 50% { box-shadow: 0 0 0 12px rgba(232,130,30,.12), 0 12px 24px -8px rgba(232,130,30,.8); } }
+
+/* kaartje van een les */
+dialog.missiekaart, dialog.oorkonde { border: 1px solid var(--randdonker); border-radius: 24px; padding: 26px 28px; width: min(460px, 94vw); background: #13234A; color: #fff; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+dialog.missiekaart::backdrop, dialog.oorkonde::backdrop { background: rgba(8, 15, 32, .7); }
+.missiekaart h2 { margin: 2px 0 6px; font-size: 1.6rem; color: var(--goud-zacht); }
+.missiekaart .sluit { position: absolute; top: 12px; right: 14px; width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,.08); color: #fff; font-size: 1.6rem; cursor: pointer; }
+.mksterren { margin: 0 0 8px; color: var(--goud); font-weight: 700; }
+.mkbalk { height: 10px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 14px; }
+.mkbalk > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--goud)); border-radius: 999px; }
+#mkTekst { color: var(--wit-zacht); margin: 0 0 18px; }
+.mkknoppen { display: grid; gap: 10px; }
+.mkknoppen .knop { width: 100%; justify-content: center; }
+.hal .mkextra, .hal .mktraining { background: rgba(255,255,255,.06); border-color: var(--randdonker); color: #fff; min-height: 56px; }
+.mkextra .ic { color: var(--goud); }
+.mktraining img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+
+/* oorkondes */
+.oorkondes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.oorkondekaart { display: grid; justify-items: center; gap: 6px; padding: 16px; border-radius: 20px; border: 1px solid var(--randdonker); background: rgba(255,255,255,.05); color: var(--wit-zacht); font: inherit; text-align: center; cursor: default; }
+.oorkondekaart img { width: 90px; height: 90px; object-fit: contain; filter: grayscale(1) opacity(.45); }
+.oorkondekaart strong { color: #fff; font-size: 1.05rem; }
+.oorkondekaart span { font-size: .8rem; }
+.oorkondekaart.behaald { cursor: pointer; border-color: rgba(242,181,68,.6); background: rgba(242,181,68,.12); }
+.oorkondekaart.behaald img { filter: drop-shadow(0 8px 14px rgba(0,0,0,.5)); }
+.oorkondekaart.behaald:hover { background: rgba(242,181,68,.2); }
+dialog.oorkonde { width: min(560px, 94vw); text-align: center; }
+.oorkondeblad { position: relative; padding: 26px 22px 20px; margin-bottom: 16px; border-radius: 18px; border: 3px double var(--goud); background: radial-gradient(circle at 50% 0%, rgba(242,181,68,.25), transparent 60%), #0F1D40; }
+.oorkondeblad > img:first-child { width: 110px; height: 110px; object-fit: contain; }
+.oorkondeblad h2 { margin: 4px 0 10px; font-size: 1.7rem; color: var(--goud-zacht); }
+.oknaam { margin: 0; font-size: 2rem; font-weight: 800; }
+#okTekst { color: var(--wit-zacht); margin: 6px 0 10px; }
+.oksterren { color: var(--goud); font-weight: 800; margin: 0; }
+.okstorm { position: absolute; right: -10px; bottom: -14px; width: 96px; height: 96px; object-fit: contain; }
+
+.kamp .bewaar { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.hal .bewaar .knop { background: rgba(255,255,255,.06); border-color: var(--randdonker); color: #fff; }
+
+@media (max-width: 1000px) {
+  .kampheld { grid-template-columns: auto minmax(0, 1fr); }
+  .kampcijfers { grid-column: 1 / -1; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .oorkondes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .kampheld { grid-template-columns: minmax(0, 1fr); text-align: center; padding: 18px; }
+  .kampstorm { width: 120px; height: 120px; justify-self: center; }
+  .kamptekst .heldKnoppen { justify-content: center; }
+  .kamptekst .knop { width: 100%; }
+  .kampcijfers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pad { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .station::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .station.nu .halte { animation: none; } }
+
+/* ---------- missiescherm in de arena ---------- */
+.missiepagina .notatie, .missiepagina .kaart { background: var(--vlakdonker); border-color: var(--randdonker); color: #fff; backdrop-filter: blur(6px); }
+.missiepagina .kaart h2 { color: var(--goud-zacht); }
+.missiepagina .uitleg { color: var(--wit-zacht); }
+.missiepagina .opdracht { color: #fff; }
+.missiepagina .blok-chip { color: var(--wit-zacht); border-right-color: var(--randdonker); }
+.missiepagina .blok-chip b { color: rgba(255,255,255,.35); }
+.missiepagina .blok-chip.actief { color: #fff; }
+.missiepagina .blok-chip.actief b { color: var(--accent); }
+.missiepagina .blok-chip.klaar b { color: #5BD08A; }
+.missiepagina .balk, .missiepagina .overslaanmeter .ombalk { background: rgba(255,255,255,.12); }
+.missiepagina .punten { border-top-color: var(--randdonker); }
+.missiepagina .punt { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.25); }
+.missiepagina .punt.gedaan { background: rgba(120,150,220,.45); border-color: rgba(160,185,240,.7); }
+.missiepagina .punt.s1 { background: #8A5A2A; border-color: #C98A45; }
+.missiepagina .punt.s2 { background: #C9802F; border-color: #F0B060; }
+.missiepagina .punt.s3 { background: var(--goud); border-color: #FFE1A0; }
+.missiepagina .punt.nu { box-shadow: 0 0 0 2px #13234A, 0 0 0 4px #fff; }
+.missiepagina .overslaanmeter { color: var(--wit-zacht); }
+.missiepagina .overslaanmeter.bijna { color: #7BE0A4; }
+.missiepagina .extraKnop { background: rgba(242,181,68,.14); color: var(--goud-zacht); }
+.missiepagina .ballon { color: #fff; }
+.missiepagina .sneltoets, .missiepagina .teller { color: var(--wit-zacht); }
+.missiepagina .waardes span { background: rgba(255,255,255,.1); color: #fff; }
+.missiepagina #volgende { background: rgba(255,255,255,.06); border-color: var(--randdonker); color: var(--wit-zacht); }
+.missiepagina #volgende.klaarvoor { background: var(--accent); border-color: var(--accent); color: #fff; }
+.missiepagina #hint.licht-op { background: rgba(242,181,68,.2); border-color: var(--goud); color: var(--goud-zacht); }
+.missiepagina .knop.keuze.juist { background: #2E9D5B; border-color: #2E9D5B; }
+.missiepagina .knop.keuze.mis { border-color: #FF7A7A; color: #FFB0B0; }
+.missiepagina .overslaan { background: rgba(46,157,91,.18); border-color: rgba(91,208,138,.5); color: #fff; }
+.missiepagina .overslaan .vraag { color: #fff; }
+.missiepagina .overslaan.herhaal { background: rgba(120,150,220,.18); border-color: rgba(160,185,240,.5); }
+.missiepagina .storm img { filter: drop-shadow(0 6px 10px rgba(0,0,0,.5)); }
+.hal .knop.speelknop { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 10px 24px -8px rgba(232,130,30,.7); }
+.hal .knop.speelknop:hover { background: #F0913A; }
+.pad .binnenkort { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; justify-items: start; text-align: left; transform: none; }
+.pad .binnenkort .stnaam { max-width: none; font-size: .95rem; }
+.missiepagina .extra > .knop.accent, .missiepagina .extra .knop.controleer { background: var(--accent); border-color: var(--accent); color: #fff; }
+.missiepagina .knop.hoofd { background: var(--accent); border-color: var(--accent); color: #fff; }

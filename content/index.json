@@ -85,6 +85,12 @@
      "pad": "level1/m16-en-passant-notatie",
      "id": "L1-M16",
      "titel": "En passant en notatie"
+    },
+    {
+     "pad": "level1/m17-kampioenstoets",
+     "id": "L1-M17",
+     "titel": "Kampioenstoets",
+     "eindbaas": true
     }
    ]
   },

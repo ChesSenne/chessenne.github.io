@@ -405,3 +405,7 @@ dialog.spiek li { margin-bottom: 6px; }
   .knoppen .knop, .navigatie .knop { min-height: 44px; }
   .knop.keuze { min-height: 42px; }
 }
+.overslaanmeter { display: flex; align-items: center; gap: 10px; margin: 2px 12px 6px; font-size: .78rem; font-weight: 700; color: var(--zacht); }
+.overslaanmeter .ombalk { flex: 0 0 90px; height: 8px; border-radius: 999px; background: var(--lijn-zacht); overflow: hidden; }
+.overslaanmeter .ombalk > div { height: 100%; width: 0; background: var(--goed); border-radius: 999px; transition: width .5s; }
+.overslaanmeter.bijna { color: var(--goed); }

@@ -11,8 +11,10 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#13234A">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/hal.css">
+  <link rel="stylesheet" href="css/kamp.css">
 </head>
-<body>
+<body class="hal missiepagina">
   <header class="kop">
     <a class="terug" href="kamp.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#kaart"/></svg><span>Kamp</span></a>
     <h1 class="titel"><small id="wereldNaam">Het Pionnenkamp</small><span id="missieTitel">ChesSenne</span></h1>
@@ -29,6 +31,7 @@
         <div class="blokken" id="blokken"></div>
         <div class="balk" aria-hidden="true"><div id="missieBalk"></div></div>
         <div class="punten" id="punten"></div>
+        <div class="overslaanmeter" id="overslaanMeter" hidden><div class="ombalk"><div id="omVul"></div></div><span id="omTekst"></span></div>
         <a class="extraKnop" id="extraKnop" href="#" hidden><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#spelen"/></svg><span>Extra oefenen: onbeperkt nieuwe oefeningen</span></a>
       </div>
       <section class="kaart" aria-live="polite">
@@ -40,7 +43,7 @@
       </section>
       <div class="hintvak" id="hintvak" hidden></div>
       <div class="storm">
-        <img src="assets/logo/storm.png" alt="Storm">
+        <img src="assets/spel/storm-wijst.webp" alt="Storm">
         <div class="ballon" id="ballon"></div>
       </div>
       <div class="acties">
