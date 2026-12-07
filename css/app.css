@@ -376,3 +376,4 @@ dialog.spiek ul { margin: 0 0 18px; padding-left: 1.2em; line-height: 1.5; font-
 dialog.spiek li { margin-bottom: 6px; }
 .overslaan.herhaal { background: var(--info-licht); border-color: #C5D3F0; }
 .overslaan.herhaal .vraag { color: var(--info); }
+.zonder-coord .coord { display: none; }

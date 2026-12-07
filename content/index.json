@@ -45,6 +45,26 @@
      "pad": "level1/m08-schaak",
      "id": "L1-M08",
      "titel": "Schaak"
+    },
+    {
+     "pad": "level1/m09-mat",
+     "id": "L1-M09",
+     "titel": "Mat"
+    },
+    {
+     "pad": "level1/m10-mat-in-een",
+     "id": "L1-M10",
+     "titel": "Mat in één"
+    },
+    {
+     "pad": "level1/m11-rokade",
+     "id": "L1-M11",
+     "titel": "De rokade"
+    },
+    {
+     "pad": "level1/m12-ruilen",
+     "id": "L1-M12",
+     "titel": "Ruilen"
     }
    ]
   },

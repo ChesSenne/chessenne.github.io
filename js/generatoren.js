@@ -224,6 +224,69 @@ const GENERATOREN = {
     return GENERATOREN.valaan({ niveau });
   },
 
+
+  // Mat in één: zwarte koning aan de rand, wit heeft een paar stukken. Precies 1 tot 3 matzetten.
+  matin1({ niveau = 1 }) {
+    const t0 = Date.now();
+    for (let poging = 0; poging < 4000 && Date.now() - t0 < 700; poging++) {
+      const bezet = new Set(), lijst = [];
+      const rand = alleVelden().filter((v) => 'ah'.includes(v[0]) || '18'.includes(v[1]));
+      const zk = kies(rand); bezet.add(zk); lijst.push([zk, 'k']);
+      const zet = (l) => { const v = vrijVeld(bezet, l.toLowerCase() === 'p'); if (!v) return; bezet.add(v); lijst.push([v, l]); };
+      zet('K');
+      const wit = niveau === 1 ? [kies(['Q', 'R'])] : niveau === 2 ? [kies(['Q', 'R']), kies(['R', 'B', 'N'])] : [kies(['Q', 'R']), kies(['R', 'B', 'N']), kies(['B', 'N', 'P'])];
+      wit.forEach(zet);
+      if (niveau >= 2) for (let i = 0; i < niveau - 1; i++) zet(kies(['p', 'p', 'n', 'b']));
+      const fen = maakFen(lijst, 'w');
+      let c; try { c = new Chess(fen); } catch { continue; }
+      if (c.inCheck()) continue;
+      { const d0 = fen.split(' '); d0[1] = 'b'; try { if (new Chess(d0.join(' ')).inCheck()) continue; } catch { continue; } }
+      const mat = [];
+      for (const z of c.moves({ verbose: true })) { if (z.piece === 'k') continue; c.move(z); if (c.isCheckmate()) mat.push(z.from + z.to + (z.promotion || '')); c.undo(); }
+      if (!mat.length || mat.length > 3) continue;
+      // de zwarte koning moet nog kunnen bewegen: anders is het te makkelijk of pat-achtig
+      const d = fen.split(' '); d[1] = 'b';
+      try { const c2 = new Chess(d.join(' ')); if (!c2.moves().length) continue; } catch { continue; }
+      return { id: nieuwId('matin1'), type: 'mat', titel: 'Mat in één', fen, oplossing: [mat[0]], opdracht: 'Wit speelt en zet mat in één zet.', hints: ['Naar welke velden kan de zwarte koning nog? Je zet moet ze allemaal afpakken.', 'Kan zwart je stuk slaan? Dan moet het gedekt staan.'] };
+    }
+    return GENERATOREN.schaak({ niveau });
+  },
+
+  // Mat bedenken: zet het stuk uit het bakje zo neer dat het mat is.
+  matbedenk({ niveau = 1 }) {
+    for (let poging = 0; poging < 30; poging++) {
+      const it = GENERATOREN.matin1({ niveau });
+      if (it.type !== 'mat') continue;
+      const van = it.oplossing[0].slice(0, 2), naar = it.oplossing[0].slice(2, 4);
+      const c = new Chess(it.fen);
+      const stuk = c.get(van);
+      if (!stuk || stuk.type === 'k' || stuk.type === 'p') continue;
+      c.remove(van);
+      const fen = c.fen().split(' '); fen[1] = 'w';
+      const letter = stuk.type.toUpperCase();
+      return { id: nieuwId('matbedenk'), type: 'plaats', doel: 'mat', titel: 'Mat bedenken', fen: fen.join(' '), stukken: [letter], toon: [naar], opdracht: `Zet ${lw(letter, 'witte')} zo op het bord dat zwart mat staat.`, hints: ['Waar kan de koning nog heen? Je stuk moet schaak geven en die velden afpakken.'] };
+    }
+    return GENERATOREN.matin1({ niveau });
+  },
+
+  // Voordelige ruil: zoek de slagzet die het meeste oplevert.
+  ruil({ niveau = 1 }) {
+    const t0 = Date.now();
+    for (let poging = 0; poging < 3000 && Date.now() - t0 < 700; poging++) {
+      const st = echteStelling(Math.min(3, niveau + 1), 'ruil');
+      if (!st) continue;
+      const { fen, spel } = st;
+      if (spel.schaak()) continue;
+      // snel voorfilter: is er een slagzet op een ongedekt of duurder stuk?
+      const kans = spel.alleZetten().some((z) => z.captured && (W[z.captured] > W[z.piece] || !spel.c.attackers(z.to, 'b').length));
+      if (!kans) continue;
+      const { beste, max } = besteZetten(spel);
+      if (max < 2 || !beste.length || !beste.every((b) => b.slaat)) continue;
+      return { id: nieuwId('ruil'), type: 'zet', doel: 'beste', moetSlaan: true, titel: 'Voordelige ruil', fen, oplossing: [beste[0].uci], opdracht: 'Zoek de slagzet die je het meeste punten oplevert.', fouttekst: 'Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.', hints: ['Zoek eerst ALLE slagzetten.', 'Wat slaat zwart terug? Tel wat je wint en wat je verliest.'] };
+    }
+    return GENERATOREN.ongedekt({ niveau });
+  },
+
   kansla({ stukken = 'RBQN', niveau = 1 }) {
     for (let poging = 0; poging < 60; poging++) {
       const l = kies(stukken.split(''));

@@ -1,0 +1,515 @@
+{
+ "id": "L1-M12",
+ "level": 1,
+ "titel": "Ruilen",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M12-U1",
+     "type": "ruil",
+     "titel": "Wat is een stuk waard?",
+     "fen": "8/8/8/8/3R4/8/8/8 w - - 0 1",
+     "uitleg": "Een stuk dat veel velden bereikt, is veel waard. Een toren bereikt 14 velden.",
+     "opdracht": "Hoeveel punten is een toren waard?",
+     "keuzes": [
+      "1",
+      "3",
+      "5",
+      "9"
+     ],
+     "juist": 2,
+     "waarom": "Een toren is 5 punten. Dame 9, loper en paard 3, pion 1."
+    },
+    {
+     "id": "L1-M12-U2",
+     "type": "ruil",
+     "titel": "Wie wint de ruil?",
+     "fen": "8/8/2p5/3r4/8/4N3/8/8 w - - 0 1",
+     "uitleg": "Ruilen is slaan en terugslaan. Het paard slaat de toren, de pion slaat het paard terug.",
+     "opdracht": "Het paard slaat de toren op d5, de pion slaat terug. Wie wint?",
+     "keuzes": [
+      "Wit wint 2 punten",
+      "Gelijk",
+      "Zwart wint 2 punten"
+     ],
+     "juist": 0,
+     "waarom": "Wit krijgt 5 en geeft 3. Dat is 2 punten winst. Een toren winnen voor een licht stuk heet de kwaliteit winnen."
+    },
+    {
+     "id": "L1-M12-U3",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Win de kwaliteit",
+     "fen": "8/8/2p5/3r4/8/4N3/8/8 w - - 0 1",
+     "oplossing": [
+      "e3d5"
+     ],
+     "uitleg": "Nu zelf.",
+     "opdracht": "Sla zo dat je punten wint.",
+     "fouttekst": "Tel goed: wat win je en wat verlies je?",
+     "na": "5 punten gewonnen, 3 punten terug: +2."
+    },
+    {
+     "id": "L1-M12-U4",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Kies de beste slag",
+     "fen": "6k1/8/2q2r2/3P4/8/8/8/6K1 w - - 0 1",
+     "oplossing": [
+      "d5c6"
+     ],
+     "uitleg": "Kan je meerdere stukken slaan? Neem dan het duurste.",
+     "opdracht": "De pion kan twee stukken slaan. Welk neem je?",
+     "fouttekst": "Een toren is goed, maar een dame is 9 punten!",
+     "na": "De dame is het meest waard: 9 punten."
+    },
+    {
+     "id": "L1-M12-U5",
+     "type": "ruil",
+     "titel": "Gelijke ruil",
+     "fen": "8/8/2p5/3n4/8/8/6B1/8 w - - 0 1",
+     "uitleg": "Loper slaat paard, pion slaat terug.",
+     "opdracht": "Win je hier punten?",
+     "keuzes": [
+      "Ja",
+      "Nee, het is gelijk"
+     ],
+     "juist": 1,
+     "waarom": "Loper en paard zijn allebei 3 punten. Dat is een gelijke ruil: mag, maar je wint niets."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M12-S1",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Samen: tel de punten",
+     "fen": "6k1/6p1/5n2/4P3/1p6/1P3N2/6P1/6K1 w - - 0 1",
+     "oplossing": [
+      "e5f6"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 1",
+     "twijfel": false,
+     "winst": 3,
+     "uitleg": "De pion op e5 kan het paard slaan. Zwart kan niet terugslaan.",
+     "na": "3 punten voor een pion die niets kost!"
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P41-D2",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "4k3/2p3p1/3r1n2/4P3/8/1B3N2/2P2K2/8 w - - 0 1",
+     "oplossing": [
+      "e5d6"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 2",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P41-D3",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "5rk1/7p/1p4p1/2n5/8/3R1B1P/2P3P1/7K b - - 0 1",
+     "oplossing": [
+      "c5d3"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 3",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P41-D4",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "r4rk1/p5pp/1p3n2/8/8/1P4P1/2P3BP/3RR1K1 w - - 0 1",
+     "oplossing": [
+      "g2a8"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 4",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P41-D5",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "5rk1/1p1q1ppp/p4n2/8/8/1B3Q2/1PP3PP/3R2K1 w - - 0 1",
+     "oplossing": [
+      "d1d7"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 5",
+     "twijfel": false,
+     "winst": 4
+    },
+    {
+     "id": "L1-P41-D6",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "6k1/5pp1/2n1p2p/1p1r4/8/2N5/1PP2PPP/4R1K1 w - - 0 1",
+     "oplossing": [
+      "c3d5"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 6",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P41-D7",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "r2r2k1/2p2pp1/7p/6b1/8/2N4P/1P3PP1/2R2RK1 b - - 0 1",
+     "oplossing": [
+      "g5c1"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 7",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P41-D8",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "q5k1/5p1p/2p3p1/8/1p3P2/1P4P1/r4QKP/3R4 b - - 0 1",
+     "oplossing": [
+      "a2f2"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 8",
+     "twijfel": false,
+     "winst": 5
+    },
+    {
+     "id": "L1-P41-D9",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "4k2r/4bppp/5n2/4p3/3p4/2N1PP2/1P2B1PP/4K2R b K - 0 1",
+     "oplossing": [
+      "d4c3"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 9",
+     "twijfel": false,
+     "winst": 2
+    },
+    {
+     "id": "L1-P41-D10",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "6k1/5p1p/2p1qnp1/1r6/3N4/7P/1P1Q1PP1/R5K1 w - - 0 1",
+     "oplossing": [
+      "d4e6"
+     ],
+     "opdracht": "Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 10",
+     "twijfel": false,
+     "winst": 6
+    },
+    {
+     "id": "L1-P41-D11",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "3q1rk1/2p2p1p/3b2p1/8/2P2Q2/R4NP1/1P3P2/6K1 b - - 0 1",
+     "oplossing": [
+      "d6f4"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 11",
+     "twijfel": false,
+     "winst": 6
+    },
+    {
+     "id": "L1-P41-D12",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Voordelige ruil",
+     "fen": "2r3k1/5pp1/5b1p/8/3p4/2N3P1/1P3P1P/5RK1 b - - 0 1",
+     "oplossing": [
+      "d4c3"
+     ],
+     "opdracht": "Zwart is aan zet. Zoek de slagzet die je de meeste punten oplevert.",
+     "fouttekst": "Daar win je minder, of je verliest zelfs iets. Tel: dame 9, toren 5, loper en paard 3, pion 1.",
+     "hints": [
+      "Zoek eerst ALLE slagzetten.",
+      "Wat slaat de tegenstander terug? Tel wat je wint en wat je verliest."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p41 Voordelige ruil A (181705), diagram 12",
+     "twijfel": false,
+     "winst": 3
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P29-D5",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "8/8/1r6/8/8/5k2/8/5K2 b - - 0 1",
+     "oplossing": [
+      "b6b1"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 5",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P33-D3",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "7k/2q3pn/8/4N3/8/5KP1/B6R/8 w - - 0 1",
+     "oplossing": [
+      "e5g6"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M11-O4",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k3/8/8/8/8/8/5PPP/R3K2R w Q - 0 1",
+     "opdracht": "De toren op h1 heeft al eens gezet en is teruggekeerd. Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. Met die toren mag je niet meer rokeren. Met de andere toren wel.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P16-D10-M12",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "3r1bk1/5Npp/1pp5/8/1P6/2P5/5PPP/4R1K1 b - - 0 1",
+     "oplossing": [
+      "g8f7"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p16 (072627), diagram 10",
+     "twijfel": false,
+     "goedeZetten": [
+      "g8f7"
+     ]
+    },
+    {
+     "id": "L1-P17-D6-M12",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "8/1k5p/2p1prp1/4b3/6P1/2B4P/1P4K1/7R b - - 0 1",
+     "oplossing": [
+      "e5c3"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 6",
+     "twijfel": false,
+     "goedeZetten": [
+      "e5c3"
+     ]
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-P37-D5",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "3rk2r/pbn2ppp/1p6/2p5/2B4B/2P5/PP3PPP/3R1RK1 w k - 0 1",
+     "oplossing": [
+      "d1d8"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p37 Mat in één H (181654)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P37-D6",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "6k1/4bpp1/1p5p/1P2pN2/2P2nP1/1N2KP2/r6P/3R4 b - - 0 1",
+     "oplossing": [
+      "a2e2"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 3,
+     "bron": "werkboek p37 Mat in één H (181654)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [],
+  "generatoren": [
+   {
+    "soort": "ongedekt",
+    "gewicht": 2
+   },
+   {
+    "soort": "ruil",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Ruilen",
+  "punten": [
+   "Dame 9, toren 5, loper 3, paard 3, pion 1. De koning is onbetaalbaar.",
+   "Ruilen is slaan en terugslaan.",
+   "Tel: wat win je, wat verlies je? Meer winnen dan verliezen is een voordelige ruil.",
+   "Een toren winnen voor een loper of paard heet de kwaliteit winnen.",
+   "Zoek eerst ALLE slagzetten. Neem dan de beste."
+  ]
+ }
+}

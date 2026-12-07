@@ -1,0 +1,437 @@
+{
+ "id": "L1-M11",
+ "level": 1,
+ "titel": "De rokade",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M11-U1",
+     "type": "zet",
+     "titel": "De korte rokade",
+     "fen": "4k3/8/8/8/8/8/5PPP/4K2R w K - 0 1",
+     "oplossing": [
+      "e1g1"
+     ],
+     "opdracht": "Rokeer kort: zet de koning twee velden naar rechts.",
+     "na": "Koning op g1, toren op f1. De koning zit veilig achter zijn pionnen en de toren doet mee.",
+     "hints": [
+      "Pak de koning en zet hem twee velden opzij, naar de toren toe. De toren springt er dan over."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-U2",
+     "type": "zet",
+     "titel": "De lange rokade",
+     "fen": "4k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+     "oplossing": [
+      "e1c1"
+     ],
+     "opdracht": "Rokeer lang: zet de koning twee velden naar links.",
+     "na": "Koning op c1, toren op d1. Dat is de lange rokade.",
+     "hints": [
+      "Pak de koning en zet hem twee velden opzij, naar de toren toe. De toren springt er dan over."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-U3",
+     "type": "keuze",
+     "titel": "Regel 1: niets ertussen",
+     "fen": "4k3/8/8/8/8/8/5PPP/4KB1R w K - 0 1",
+     "opdracht": "Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De loper staat nog tussen de koning en de toren.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false,
+     "uitleg": "Je mag niet rokeren als er een stuk tussen koning en toren staat."
+    },
+    {
+     "id": "L1-M11-U4",
+     "type": "keuze",
+     "titel": "Regel 2: niet uit schaak",
+     "fen": "4k3/8/8/1b6/8/8/5PPP/4K2R w K - 0 1",
+     "opdracht": "Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De loper op b5 geeft schaak. Wie schaak staat, mag niet rokeren.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false,
+     "uitleg": "Je mag niet rokeren als je schaak staat. Ook niet als je koning schaak komt te staan, of over een aangevallen veld moet."
+    },
+    {
+     "id": "L1-M11-U5",
+     "type": "keuze",
+     "titel": "Regel 3: nog niet gezet",
+     "fen": "4k3/8/8/8/8/8/5PPP/4K2R w - - 0 1",
+     "opdracht": "De witte koning heeft al eens gezet en is teruggekeerd naar e1. Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. Heeft de koning al gezet, dan mag je nooit meer rokeren.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false,
+     "uitleg": "Heeft de koning of de toren al eens gezet? Dan mag het niet meer met dat stuk. Ook niet als hij teruggekeerd is."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M11-S1",
+     "type": "zet",
+     "titel": "Samen: zwart rokeert",
+     "fen": "r3k2r/pppq1ppp/8/8/8/8/8/4K3 b kq - 0 1",
+     "oplossing": [
+      "e8g8"
+     ],
+     "opdracht": "Zwart is aan zet. Rokeer kort met zwart.",
+     "na": "Zwart rokeert net zo: koning naar g8, toren naar f8.",
+     "hints": [
+      "Pak de koning en zet hem twee velden opzij, naar de toren toe. De toren springt er dan over."
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne, volgens les 9",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-M11-O1",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "r3k2r/ppp2ppp/8/8/8/8/PPP2PPP/R3K2R w KQkq - 0 1",
+     "opdracht": "Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja! Niets staat tussen koning en toren, en niets valt de velden aan.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O4",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k3/8/8/8/8/8/5PPP/R3K2R w Q - 0 1",
+     "opdracht": "De toren op h1 heeft al eens gezet en is teruggekeerd. Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. Met die toren mag je niet meer rokeren. Met de andere toren wel.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O6",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k3/8/8/8/8/8/5P1P/4K2R w K - 0 1",
+     "opdracht": "Let op de zwarte loper. Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O7",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k3/8/8/2b5/8/8/6PP/4K2R w K - 0 1",
+     "opdracht": "Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De loper op c5 valt g1 aan. Na de rokade zou je koning schaak staan.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O11",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "3rk3/8/8/8/8/8/PP6/R3K3 w Q - 0 1",
+     "opdracht": "Mag wit lang rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De toren op d8 valt d1 aan. De koning mag niet over een aangevallen veld.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O12",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "rq2k2r/ppp2ppp/8/8/8/8/8/4K3 b kq - 0 1",
+     "opdracht": "Mag zwart lang rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De dame staat nog op b8, tussen de koning en de toren.",
+     "niveau": 2,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O8",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k3/8/8/8/2b5/8/6PP/4K2R w K - 0 1",
+     "opdracht": "Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 1,
+     "waarom": "Nee. De loper op c4 valt f1 aan. De koning mag niet over een aangevallen veld gaan.",
+     "niveau": 3,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O9",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "4k2r/8/8/8/8/8/6P1/4K2R w K - 0 1",
+     "opdracht": "De zwarte toren valt jouw toren op h1 aan. Mag wit kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja! Je toren mag aangevallen zijn. Alleen de koning moet veilig blijven.",
+     "niveau": 3,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O10",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "1r2k3/8/8/8/8/8/PPP5/R3K3 w Q - 0 1",
+     "opdracht": "De zwarte toren kijkt naar b1. Mag wit lang rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja! Bij de lange rokade komt de koning niet op b1. Alleen de toren gaat erover.",
+     "niveau": 3,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-O20",
+     "type": "zet",
+     "titel": "Breng je koning in veiligheid",
+     "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 0 1",
+     "oplossing": [
+      "e1g1"
+     ],
+     "opdracht": "Breng je koning in veiligheid met een rokade.",
+     "na": "Goed! Je koning staat veilig en je toren doet mee.",
+     "hints": [
+      "Pak de koning en zet hem twee velden opzij, naar de toren toe. De toren springt er dan over."
+     ],
+     "niveau": 2,
+     "bron": "ChesSenne, volgens les 9",
+     "twijfel": false
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P29-D7",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "8/8/8/5b2/5b2/8/5k2/7K b - - 0 1",
+     "oplossing": [
+      "f5e4"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 7",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P33-D1",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "7k/4N1pp/8/2n3N1/2P3K1/8/8/8 w - - 0 1",
+     "oplossing": [
+      "g5f7"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p33 Mat in één D (181645)",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-M08-G-s1-1-M11",
+     "type": "zet",
+     "doel": "schaak",
+     "veilig": false,
+     "titel": "Geef schaak",
+     "fen": "6r1/5k2/8/4R3/8/4K3/R3n3/8 w - - 0 1",
+     "oplossing": [
+      "e5f5"
+     ],
+     "opdracht": "Geef schaak aan de zwarte koning.",
+     "hints": [
+      "Welke van je stukken kan de zwarte koning aanvallen?"
+     ],
+     "niveau": 1,
+     "bron": "ChesSenne (gecontroleerd met de schaakregels)"
+    },
+    {
+     "id": "L1-P14-D2-M11",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Dek je stuk",
+     "fen": "6k1/4b1p1/3p3p/5n2/8/2PB2PP/2P2P2/6K1 b - - 0 1",
+     "oplossing": [
+      "g7g6"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Verdedig het, bijvoorbeeld door het te dekken. Zorg dat je niets verliest.",
+     "hints": [
+      "Welk stuk staat aangevallen?",
+      "Laat het staan en zet er een ander stuk bij dat het dekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p14 (181550), diagram 2",
+     "twijfel": false,
+     "goedeZetten": [
+      "g7g6"
+     ]
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M11-O13",
+     "type": "keuze",
+     "titel": "Mag het?",
+     "fen": "r3k2r/pppq1ppp/8/8/8/8/8/4K3 b kq - 0 1",
+     "opdracht": "Mag zwart kort rokeren?",
+     "keuzes": [
+      "Ja",
+      "Nee"
+     ],
+     "juist": 0,
+     "waarom": "Ja! Zwart mag kort rokeren.",
+     "niveau": 1,
+     "bron": "ChesSenne, volgens de regels van les 9",
+     "twijfel": false
+    },
+    {
+     "id": "L1-M11-B2",
+     "type": "keuze",
+     "titel": "Welke rokade?",
+     "fen": "r3k2r/8/8/8/8/8/8/R3K1BR w KQkq - 0 1",
+     "opdracht": "Welke rokade mag wit hier spelen?",
+     "keuzes": [
+      "Kort",
+      "Lang",
+      "Allebei",
+      "Geen"
+     ],
+     "juist": 1,
+     "waarom": "Lang. Kort kan niet: de loper staat op g1, tussen koning en toren.",
+     "niveau": 3
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [
+   {
+    "id": "L1-M11-X1",
+    "type": "keuze",
+    "titel": "Mag het?",
+    "fen": "r3k2r/pppq1ppp/8/8/8/8/8/4K3 b kq - 0 1",
+    "opdracht": "Mag zwart kort rokeren?",
+    "keuzes": [
+     "Ja",
+     "Nee"
+    ],
+    "juist": 0,
+    "waarom": "Ja! Zwart mag kort rokeren.",
+    "niveau": 1,
+    "bron": "ChesSenne, volgens de regels van les 9",
+    "twijfel": false
+   }
+  ],
+  "generatoren": [
+   {
+    "soort": "matin1",
+    "gewicht": 1
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: De rokade",
+  "punten": [
+   "Pak de koning, zet hem twee velden naar de toren. Zet de toren er dan overheen, naast de koning.",
+   "Kort: naar de kant van de koning. Lang: naar de kant van de dame.",
+   "Je mag NIET rokeren als: de koning al gezet heeft, die toren al gezet heeft, er iets tussen staat.",
+   "En ook NIET als: je schaak staat, je schaak komt te staan, de koning over een aangevallen veld gaat.",
+   "Een aangevallen toren mag wel. Rokeren mag, maar het moet niet!"
+  ]
+ }
+}

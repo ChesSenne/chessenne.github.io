@@ -1,0 +1,624 @@
+{
+ "id": "L1-M09",
+ "level": 1,
+ "titel": "Mat",
+ "blokken": [
+  {
+   "soort": "uitleg",
+   "items": [
+    {
+     "id": "L1-M09-U1",
+     "type": "keuze",
+     "titel": "Schaak of mat?",
+     "fen": "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+     "uitleg": "Staat de koning schaak en kan hij niets meer doen? Dan is het schaakmat. De partij is uit.",
+     "opdracht": "De dame geeft schaak. Is het schaak of mat?",
+     "keuzes": [
+      "Gewoon schaak",
+      "Mat"
+     ],
+     "juist": 1,
+     "waarom": "Mat! De koning kan niet weg, er kan niets tussen, en de dame slaan kan niet: de witte koning dekt haar."
+    },
+    {
+     "id": "L1-M09-U2",
+     "type": "velden",
+     "titel": "Groene fiches",
+     "fen": "7k/8/6K1/8/8/8/8/1Q6 w - - 0 1",
+     "velden": [
+      "g8"
+     ],
+     "uitleg": "Een slimme schaker kijkt eerst: waar kan de koning nog heen? Dat zijn de vluchtvelden.",
+     "opdracht": "Klik alle velden aan waar de zwarte koning nog heen kan. Druk dan op Controleer.",
+     "na": "Alleen g8 nog. Pak je dat veld af terwijl je schaak geeft, dan is het mat."
+    },
+    {
+     "id": "L1-M09-U3",
+     "type": "mat",
+     "titel": "Jager en helper",
+     "fen": "7k/8/5K2/8/8/8/8/6Q1 w - - 0 1",
+     "oplossing": [
+      "g1g7"
+     ],
+     "uitleg": "De dame is de jager: zij geeft schaak. De koning is de helper: hij dekt de dame.",
+     "opdracht": "Zet mat met de dame. De koning helpt.",
+     "hints": [
+      "Zet de dame vlak naast de zwarte koning, op een veld dat je koning dekt."
+     ],
+     "na": "Ondersteunend mat: de jager staat gedekt door de helper."
+    },
+    {
+     "id": "L1-M09-U4",
+     "type": "mat",
+     "titel": "Eigen stukken in de weg",
+     "fen": "6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1",
+     "oplossing": [
+      "a1a8"
+     ],
+     "uitleg": "Soms staan de eigen stukken van de koning in de weg. Dat heet schadelijk materiaal.",
+     "opdracht": "Zet mat met de toren.",
+     "hints": [
+      "Kan de zwarte koning nog naar voren?"
+     ],
+     "na": "Mat op de onderste rij! De eigen pionnen houden de koning gevangen."
+    },
+    {
+     "id": "L1-M09-U5",
+     "type": "mat",
+     "titel": "Bewaker en jager",
+     "fen": "6k1/R7/8/8/8/8/8/1R5K w - - 0 1",
+     "oplossing": [
+      "b1b8"
+     ],
+     "uitleg": "Twee torens werken samen. De ene is de bewaker: hij snijdt een rij af. De andere is de jager: hij geeft schaak.",
+     "opdracht": "De toren op a7 bewaakt. Zet mat met de andere toren.",
+     "hints": [
+      "De koning kan niet naar de 7de rij. Waar geef je schaak?"
+     ],
+     "na": "Aanvullend mat: de torens vullen elkaar aan."
+    }
+   ]
+  },
+  {
+   "soort": "samen",
+   "items": [
+    {
+     "id": "L1-M09-S1",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Samen: mat bedenken",
+     "fen": "8/7k/8/8/8/8/1B6/K7 w - - 0 1",
+     "stukken": [
+      "Q"
+     ],
+     "toon": [
+      "g7"
+     ],
+     "opdracht": "Zet de witte dame zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false,
+     "uitleg": "Zet een stuk zo neer dat het mat is. Kijk eerst naar de vluchtvelden. Dan zoek je een veld waar je stuk schaak geeft en gedekt staat.",
+     "na": "Dg7 is mat: de loper op b2 dekt de dame."
+    },
+    {
+     "id": "L1-M09-S2",
+     "type": "mat",
+     "titel": "Samen: mat in één",
+     "fen": "2Q5/1R6/8/8/k7/8/8/K7 w - - 0 1",
+     "oplossing": [
+      "c8a8"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 1",
+     "twijfel": false,
+     "aantalOplossingen": 1,
+     "uitleg": "De toren bewaakt de 7de rij. Wie is de jager?",
+     "na": "De dame jaagt, de toren bewaakt. Mat!"
+    }
+   ]
+  },
+  {
+   "soort": "oefenen",
+   "items": [
+    {
+     "id": "L1-P27-D1",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "8/8/8/8/8/3n4/8/kK6 b - - 0 1",
+     "stukken": [
+      "q"
+     ],
+     "toon": [
+      "a2",
+      "a4",
+      "b2",
+      "c1",
+      "c3",
+      "d1"
+     ],
+     "opdracht": "Zet de zwarte dame zo op het bord dat wit mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D3",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "k1b5/8/8/8/8/8/8/KR6 w - - 0 1",
+     "stukken": [
+      "Q"
+     ],
+     "toon": [
+      "b8"
+     ],
+     "opdracht": "Zet de witte dame zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D4",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "7k/4n3/7p/8/8/8/6R1/K7 w - - 0 1",
+     "stukken": [
+      "Q"
+     ],
+     "toon": [
+      "g7"
+     ],
+     "opdracht": "Zet de witte dame zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D5",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "6k1/7p/7B/8/8/8/8/K7 w - - 0 1",
+     "stukken": [
+      "R"
+     ],
+     "toon": [
+      "f8"
+     ],
+     "opdracht": "Zet de witte toren zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D6",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "3rkn2/8/5P2/8/8/8/8/K7 w - - 0 1",
+     "stukken": [
+      "R"
+     ],
+     "toon": [
+      "e7"
+     ],
+     "opdracht": "Zet de witte toren zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D7",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "8/8/8/5p2/8/5KP1/4PP2/k7 b - - 0 1",
+     "stukken": [
+      "q"
+     ],
+     "toon": [
+      "e4"
+     ],
+     "opdracht": "Zet de zwarte dame zo op het bord dat wit mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D8",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "6nk/5p1p/5Pp1/8/8/8/8/K7 w - - 0 1",
+     "stukken": [
+      "B"
+     ],
+     "toon": [
+      "g7"
+     ],
+     "opdracht": "Zet de witte loper zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P27-D9",
+     "type": "plaats",
+     "doel": "mat",
+     "titel": "Mat bedenken",
+     "fen": "kn6/p6R/8/8/8/8/8/K7 w - - 0 1",
+     "stukken": [
+      "P"
+     ],
+     "toon": [
+      "b7"
+     ],
+     "opdracht": "Zet de witte pion zo op het bord dat zwart mat staat.",
+     "hints": [
+      "Eerst kijken: waar kan de koning nog heen?",
+      "Je stuk moet schaak geven en die velden afpakken. Staat het gedekt?"
+     ],
+     "niveau": 2,
+     "bron": "werkboek p27 Mat bedenken A (181627)",
+     "twijfel": false
+    },
+    {
+     "id": "L1-P29-D5",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "8/8/1r6/8/8/5k2/8/5K2 b - - 0 1",
+     "oplossing": [
+      "b6b1"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 5",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P29-D6",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "7k/5P2/Q7/8/8/8/8/K7 w - - 0 1",
+     "oplossing": [
+      "a6h6"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 6",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    },
+    {
+     "id": "L1-P29-D7",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "8/8/8/5b2/5b2/8/5k2/7K b - - 0 1",
+     "oplossing": [
+      "f5e4"
+     ],
+     "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 7",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  },
+  {
+   "soort": "mix",
+   "items": [
+    {
+     "id": "L1-P23-D1-M09",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Hef het schaak op",
+     "fen": "2k5/1pp4p/p1n5/6r1/8/2B5/PP3P1P/5RK1 w - - 0 1",
+     "oplossing": [
+      "g1h1"
+     ],
+     "opdracht": "Je koning staat schaak. Hef het schaak op, zonder iets weg te geven.",
+     "fouttekst": "Zo is het schaak wel weg, maar dan verlies je iets. Zoek een betere manier.",
+     "hints": [
+      "Drie manieren: weggaan, de aanvaller slaan of een stuk ertussen zetten.",
+      "Welke manier kost je niets?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p23 (181618), diagram 1",
+     "twijfel": false,
+     "aantalZetten": 1,
+     "goedeZetten": [
+      "g1h1"
+     ]
+    },
+    {
+     "id": "L1-P23-D3-M09",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Hef het schaak op",
+     "fen": "5rk1/pp4pp/8/8/4bP2/1N4P1/PP5P/3R3K w - - 0 1",
+     "oplossing": [
+      "h1g1"
+     ],
+     "opdracht": "Je koning staat schaak. Hef het schaak op, zonder iets weg te geven.",
+     "fouttekst": "Zo is het schaak wel weg, maar dan verlies je iets. Zoek een betere manier.",
+     "hints": [
+      "Drie manieren: weggaan, de aanvaller slaan of een stuk ertussen zetten.",
+      "Welke manier kost je niets?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p23 (181618), diagram 3",
+     "twijfel": false,
+     "aantalZetten": 1,
+     "goedeZetten": [
+      "h1g1"
+     ]
+    },
+    {
+     "id": "L1-P16-D2-M09",
+     "type": "zet",
+     "doel": "beste",
+     "moetSlaan": true,
+     "titel": "Sla een ongedekt stuk",
+     "fen": "6k1/2p1b1pp/1pn5/4p1B1/8/P1N1P3/1P3PP1/4K3 b - - 0 1",
+     "oplossing": [
+      "e7g5"
+     ],
+     "opdracht": "Zwart is aan zet. Sla een stuk dat niet gedekt is. Zo win je materiaal.",
+     "hints": [
+      "Welke stukken kan je slaan?",
+      "Kan de tegenstander na het slaan terugslaan? Dan is het stuk gedekt."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p16 (072627), diagram 2",
+     "twijfel": false,
+     "goedeZetten": [
+      "e7g5"
+     ]
+    },
+    {
+     "id": "L1-P17-D3-M09",
+     "type": "zet",
+     "doel": "beste",
+     "titel": "Sla de aanvaller",
+     "fen": "r2k4/8/6p1/1pPn1p2/4B3/1P6/2RK4/8 b - - 0 1",
+     "oplossing": [
+      "f5e4"
+     ],
+     "opdracht": "Zwart is aan zet. Een stuk staat aangevallen. Sla de aanvaller, of verdedig op een andere goede manier.",
+     "hints": [
+      "Welk stuk van de tegenstander valt aan?",
+      "Kan je dat stuk zelf slaan?"
+     ],
+     "niveau": 1,
+     "bron": "werkboek p17 (181556), diagram 3",
+     "twijfel": false,
+     "goedeZetten": [
+      "f5e4"
+     ]
+    },
+    {
+     "id": "L1-P29-D10",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "8/8/4k1K1/8/8/8/3R4/2R5 w - - 0 1",
+     "oplossing": [
+      "c1e1"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 1,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 10",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  },
+  {
+   "soort": "bonus",
+   "items": [
+    {
+     "id": "L1-M09-B1",
+     "type": "uitspelen",
+     "titel": "Jagen en bewaken",
+     "fen": "8/8/8/4k3/8/8/8/R2Q2K1 w - - 0 1",
+     "maxZetten": 15,
+     "opdracht": "Zet de zwarte koning mat met dame en toren. Eerst bewaken, dan jagen.",
+     "hints": [
+      "Snijd eerst een rij af met de toren. Geef dan schaak met de dame op de rij ervoor.",
+      "Pas op voor pat: de koning moet altijd een zet hebben tot het mat is."
+     ]
+    },
+    {
+     "id": "L1-P29-D11",
+     "type": "mat",
+     "titel": "Mat in één",
+     "fen": "4k3/6QB/8/B7/8/8/8/K7 w - - 0 1",
+     "oplossing": [
+      "h7g6"
+     ],
+     "opdracht": "Wit speelt en zet mat in één zet.",
+     "hints": [
+      "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+      "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+     ],
+     "niveau": 2,
+     "bron": "werkboek p29 Mat in één B (181634), diagram 11",
+     "twijfel": false,
+     "aantalOplossingen": 1
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "items": [
+   {
+    "id": "L1-P29-D2",
+    "type": "mat",
+    "titel": "Mat in één",
+    "fen": "6q1/8/2r5/8/8/7K/8/k7 b - - 0 1",
+    "oplossing": [
+     "c6h6"
+    ],
+    "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+    "hints": [
+     "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+     "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p29 Mat in één B (181634), diagram 2",
+    "twijfel": false,
+    "aantalOplossingen": 1
+   },
+   {
+    "id": "L1-P29-D3",
+    "type": "mat",
+    "titel": "Mat in één",
+    "fen": "8/8/8/8/8/1B4Q1/8/K6k w - - 0 1",
+    "oplossing": [
+     "b3d5"
+    ],
+    "opdracht": "Wit speelt en zet mat in één zet.",
+    "hints": [
+     "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+     "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p29 Mat in één B (181634), diagram 3",
+    "twijfel": false,
+    "aantalOplossingen": 1
+   },
+   {
+    "id": "L1-P29-D4",
+    "type": "mat",
+    "titel": "Mat in één",
+    "fen": "k7/8/8/8/8/8/8/K1Q3B1 w - - 0 1",
+    "oplossing": [
+     "c1c8"
+    ],
+    "opdracht": "Wit speelt en zet mat in één zet.",
+    "hints": [
+     "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+     "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+    ],
+    "niveau": 1,
+    "bron": "werkboek p29 Mat in één B (181634), diagram 4",
+    "twijfel": false,
+    "aantalOplossingen": 1
+   },
+   {
+    "id": "L1-P29-D8",
+    "type": "mat",
+    "titel": "Mat in één",
+    "fen": "1r6/8/8/3b4/3n4/8/8/K6k b - - 0 1",
+    "oplossing": [
+     "d4c2"
+    ],
+    "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+    "hints": [
+     "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+     "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p29 Mat in één B (181634), diagram 8",
+    "twijfel": false,
+    "aantalOplossingen": 1
+   },
+   {
+    "id": "L1-P29-D9",
+    "type": "mat",
+    "titel": "Mat in één",
+    "fen": "6r1/8/8/8/5n1K/4b3/8/k7 b - - 0 1",
+    "oplossing": [
+     "e3f2"
+    ],
+    "opdracht": "Zwart is aan zet. Zet wit mat in één zet.",
+    "hints": [
+     "Naar welke velden kan de koning nog? Je zet moet ze allemaal afpakken.",
+     "Kan je stuk geslagen worden als het schaak geeft? Dan moet het gedekt staan."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p29 Mat in één B (181634), diagram 9",
+    "twijfel": true,
+    "aantalOplossingen": 1
+   }
+  ],
+  "generatoren": [
+   {
+    "soort": "matin1",
+    "gewicht": 3
+   },
+   {
+    "soort": "matbedenk",
+    "gewicht": 2
+   }
+  ]
+ },
+ "geheugensteun": {
+  "titel": "Spiekbriefje: Mat",
+  "punten": [
+   "Mat: de koning staat schaak en kan niets meer doen. De partij is uit.",
+   "Kijk eerst: waar kan de koning nog heen? Dat zijn de vluchtvelden.",
+   "De jager geeft schaak. De helper dekt de jager. De bewaker pakt velden af.",
+   "Eigen stukken kunnen de koning in de weg staan.",
+   "Controleer altijd je zet: kan de tegenstander nog weg, slaan of iets ertussen zetten?"
+  ]
+ }
+}

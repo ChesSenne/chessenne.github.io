@@ -24,9 +24,9 @@ export const TRAINING = [
   { pad: 'level1/m06-verdedigen', titel: 'Verdedigen' },
   { pad: 'level1/m07-ongedekt', titel: 'Sla een ongedekt stuk' },
   { pad: 'level1/m08-schaak', titel: 'Schaak' },
-  { pad: 'level1/m08-schaak', titel: 'Schaak' },
-  { pad: 'level1/m08-schaak', titel: 'Schaak' },
-  { pad: 'level1/m08-schaak', titel: 'Schaak' },
+  { pad: 'level1/m09-mat', titel: 'Mat' },
+  { pad: 'level1/m12-ruilen', titel: 'Ruilen' },
+  { pad: 'level1/m10-mat-in-een', titel: 'Mat in één' },
 ];
 export function rangVoorLes(pad) { return TRAINING.findIndex((t) => t.pad === pad); }
 

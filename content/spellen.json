@@ -14,6 +14,20 @@
       "sterren": "Geen fout: 3 sterren. 1 of 2 fouten: 2 sterren. Meer fouten: 1 ster."
     },
     {
+      "id": "veldenbingopro",
+      "titel": "Veldenbingo Pro",
+      "les": "Les 1: het bord",
+      "lesPad": "level1/m01-bord",
+      "beeld": "assets/spel/spel-veldenbingo.webp",
+      "reserve": "assets/stukken/bP.svg",
+      "soort": "bingo",
+      "aantal": 8,
+      "zonderCoordinaten": true,
+      "uitleg": "Dezelfde bingo, maar nu zonder letters en cijfers rond het bord. Echte schakers kennen de velden uit hun hoofd!",
+      "tip": "Links onder is a1. Tel vanaf de hoek: de lijnen a tot h, de rijen 1 tot 8. De witte dame staat altijd op d1.",
+      "sterren": "Geen fout: 3 sterren. 1 of 2 fouten: 2 sterren. Meer fouten: 1 ster."
+    },
+    {
       "id": "vraatzucht",
       "titel": "Vraatzucht",
       "les": "Les 2: de loop van de stukken",

@@ -1045,7 +1045,8 @@ function controleerPlaats() {
   const it = st.it;
   let ok = false;
   let uitleg = null;
-  if (it.doel === 'mat') { spel.geefBeurt('b'); ok = spel.mat(); }
+  const slachtoffer = (it.stukken || ['Q'])[0] === (it.stukken || ['Q'])[0].toUpperCase() ? 'b' : 'w';
+  if (it.doel === 'mat') { spel.geefBeurt(slachtoffer); ok = spel.mat(); }
   else if (it.doel === 'veiligaanval') {
     const v = st.geplaatst[0].veld;
     const aanval = valtAan(spel, v), veilig = staatVeilig(spel, v);
@@ -1060,7 +1061,7 @@ function controleerPlaats() {
   setTimeout(() => {
     for (const g of st.geplaatst.filter((x) => !it.doelStand || fouteVelden.includes(x.veld))) { spel.verwijder(g.veld); st.tray.push(g.letter); }
     st.geplaatst = st.geplaatst.filter((x) => it.doelStand && !fouteVelden.includes(x.veld));
-    if (it.doel === 'mat') spel.geefBeurt('w');
+    if (it.doel === 'mat') spel.geefBeurt(slachtoffer === 'b' ? 'w' : 'b');
     tekenStelling(); tekenBakje();
   }, 700);
 }

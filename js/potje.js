@@ -204,7 +204,8 @@ function vraag(tekst) {
 // ---------- het lesthema van de tegenstander ----------
 // Zoals de trainer in de simultaan: elke tegenstander laat bewust het thema van zijn les terugkomen.
 // Pip en Slimme Sil laten soms een stuk onbewaakt staan, Hop valt graag aan, Bastion geeft graag schaak.
-const THEMA = { 0: { soort: 'hangen', kans: 0.35 }, 1: { soort: 'aanvallen', kans: 0.4 }, 2: { soort: 'hangen', kans: 0.2 }, 3: { soort: 'schaak', kans: 0.45 } };
+// Vera dreigt graag mat (verdedig je tegen mat?), Koning Odo biedt soms een ruil aan waarbij jij kan winnen als je goed telt.
+const THEMA = { 0: { soort: 'hangen', kans: 0.35 }, 1: { soort: 'aanvallen', kans: 0.4 }, 2: { soort: 'hangen', kans: 0.2 }, 3: { soort: 'schaak', kans: 0.45 }, 4: { soort: 'matdreiging', kans: 0.35 }, 5: { soort: 'ruil', kans: 0.15 } };
 let themaUitleg = '';
 function themaZet() {
   const t = THEMA[botNr];
@@ -227,6 +228,13 @@ function themaZet() {
     if (t.soort === 'hangen') ok = hangend.length === 1 && c.get(hangend[0]).type !== 'q' && !c.inCheck();
     else if (t.soort === 'aanvallen') ok = !hangend.length && stukkenVan(IK).some((v) => hangt(v, IK));
     else if (t.soort === 'schaak') ok = c.inCheck() && !hangend.length;
+    else if (t.soort === 'ruil') ok = hangend.length === 1 && ['r', 'q'].includes(c.get(hangend[0]).type) && c.attackers(hangend[0], HIJ).length > 0 && !c.inCheck();
+    else if (t.soort === 'matdreiging' && !hangend.length && !c.inCheck()) {
+      // dreigt de computer na deze zet mat in één? (alsof jij zou passen)
+      const d = c.fen().split(' '); d[1] = HIJ; d[3] = '-';
+      const p = new Chess(); try { p.load(d.join(' '), { skipValidation: true }); } catch { p.clear(); }
+      ok = p.moves({ verbose: true }).some((m) => { p.move(m); const mat = p.isCheckmate(); p.undo(); return mat; });
+    }
     c.undo();
     if (ok) kandidaten.push(z);
   }
@@ -258,6 +266,8 @@ async function botZet() {
   if (z.captured) zeg(kies(ZINNEN.hijSloeg), 'troost');
   else if (c.inCheck()) zeg('Schaak! Je koning wordt aangevallen. Weggaan, slaan of ertussen zetten?', 'denkt');
   else if (kans && botNr <= 2 && nu.beste.some((b) => b.slaat && WAARDE[c.get(b.naar)?.type || 'p'] >= 3)) zeg(kies(ZINNEN.kans), 'wijst');
+  else if (themaUitleg === 'matdreiging') zeg('Opgelet! Vera dreigt mat. Welk veld wil ze gebruiken? Weggaan, dekken, slaan of ertussen?', 'denkt');
+  else if (themaUitleg === 'ruil') zeg('Koning Odo laat iets aangevallen staan. Tel goed: win je punten als je slaat?', 'wijst');
   else if (botNr <= 3) {
     // Hardop denken, zoals de trainer in de simultaan: benoem het gevaar en de vier manieren om te verdedigen.
     const gevaar = inGevaar(c.fen(), IK).map((v) => ({ v, s: c.get(v) })).filter((x) => x.s).sort((a, b) => WAARDE[b.s.type] - WAARDE[a.s.type])[0];

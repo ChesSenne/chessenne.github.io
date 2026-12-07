@@ -39,12 +39,14 @@ async function start() {
   $('#spelLes').textContent = def.les;
   $('#spelLes').href = `missie.html?m=${encodeURIComponent(def.lesPad)}`;
   $('#regels').textContent = def.uitleg;
+  if (['bingo', 'koningsjacht'].includes(def.soort)) $('.spelerbalk .balktekst strong').textContent = 'Jouw stand';
   $('#sterRegel').textContent = def.sterren;
   const rec = (spelData().mini || {})[def.id];
   $('#record').textContent = rec && rec.sterren ? '★'.repeat(rec.sterren) + '☆'.repeat(3 - rec.sterren) : 'nog geen';
   bord = new Bord($('#bord'), { orientatie: 'w' });
   bord.toonStippen = true;
   bord.kleurAanZet = IK;
+  if (def.zonderCoordinaten) bord.svg.classList.add('zonder-coord');
   bord.opZet = opZet;
   bord.geefZetten = (v) => {
     if (klaar) return [];
