@@ -147,7 +147,7 @@ function eindeDag() {
   zeg($('#ballon'), 'klaar', `Uitdaging voltooid! ${totaal} van de 15 sterren. Morgen staan er nieuwe klaar.`);
   $('#feedback').textContent = 'Klaar voor vandaag. Terug naar de kaart?'; $('#feedback').className = 'feedback goed';
   $('#volgende span').textContent = 'Naar de kaart';
-  $('#volgende').onclick = () => { location.href = 'index.html'; };
+  $('#volgende').onclick = () => { location.href = 'kamp.html'; };
 }
 
 function updateExtraTeller() {
@@ -365,7 +365,7 @@ function volgende() {
   }
   if (extraModus) { if (huidig < items.length - 1) open(huidig + 1); else nieuweExtra(); return; }
   if (huidig < items.length - 1) open(huidig + 1);
-  else location.href = 'index.html';
+  else location.href = 'kamp.html';
 }
 
 function toonHint() {
@@ -490,7 +490,7 @@ function biedOverslaanAan() {
     V.zetMeester(missie.id);
     confetti(); geluid('klaar');
     toast('Missie voltooid! De volgende missie staat open.');
-    setTimeout(() => { location.href = 'index.html'; }, 1600);
+    setTimeout(() => { location.href = 'kamp.html'; }, 1600);
   });
   rij.append(af, door); vak.append(t, rij);
   $('.kaart').appendChild(vak);

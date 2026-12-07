@@ -3,8 +3,43 @@ const SLEUTEL = 'chessenne.v1';
 
 const STANDAARD_INSTELLINGEN = { geluid: true, lettertype: 'standaard', grootte: 100, naam: '' };
 
+function leegSpel() {
+  return { score: 400, trofee: {}, potjes: 0, gewonnen: 0, remise: 0, reeks: 0, besteReeks: 0, snelsteMat: 0, geschiedenis: [] };
+}
+
 function leeg() {
-  return { versie: 1, xp: 0, missies: {}, badges: [], dagen: [], opRij: 0, instellingen: { ...STANDAARD_INSTELLINGEN }, bijgewerkt: null };
+  return { versie: 1, xp: 0, missies: {}, badges: [], dagen: [], opRij: 0, spel: leegSpel(), instellingen: { ...STANDAARD_INSTELLINGEN }, bijgewerkt: null };
+}
+
+// ---------- Speelhal ----------
+export function spel() {
+  const d = laad();
+  d.spel = Object.assign(leegSpel(), d.spel || {});
+  return d.spel;
+}
+
+// Een potje vastleggen. bot = 0..6, ster = 1..3. Geeft de verandering terug.
+export function registreerPotje({ bot, ster, uitslag, zetten, terug = 0 }) {
+  const s = spel();
+  const niveau = bot * 3 + (ster - 1);
+  const oudTrofee = s.trofee[bot] || 0;
+  let delta = 0;
+  if (uitslag === 'winst') delta = 12 + niveau * 3 + (terug === 0 ? 5 : 0);
+  else if (uitslag === 'remise') delta = 4 + Math.floor(niveau / 3);
+  else delta = -3;
+  s.score = Math.max(100, s.score + delta);
+  s.potjes++;
+  if (uitslag === 'winst') { s.gewonnen++; s.reeks++; s.besteReeks = Math.max(s.besteReeks, s.reeks); }
+  else if (uitslag === 'remise') { s.remise++; s.reeks = 0; }
+  else s.reeks = 0;
+  let nieuweTrofee = 0;
+  if (uitslag === 'winst' && ster > oudTrofee) { s.trofee[bot] = ster; nieuweTrofee = ster; }
+  if (uitslag === 'winst' && zetten > 0 && (!s.snelsteMat || zetten < s.snelsteMat)) s.snelsteMat = zetten;
+  s.geschiedenis.unshift({ datum: vandaag(), bot, ster, uitslag, zetten });
+  s.geschiedenis = s.geschiedenis.slice(0, 30);
+  markeerDag();
+  bewaar();
+  return { delta, nieuweTrofee, score: s.score };
 }
 
 // Vraag de browser om de gegevens niet zomaar op te ruimen (vooral belangrijk op iPad).
@@ -187,8 +222,21 @@ function controleer(nieuw) {
   if (Array.isArray(nieuw.dagen)) schoon.dagen = [...new Set(nieuw.dagen.filter((d) => typeof d === 'string' && DAG.test(d)))].sort();
   schoon.dagen2 = {};
   if (nieuw.dagen2 && typeof nieuw.dagen2 === 'object') for (const [datum, dag] of Object.entries(nieuw.dagen2)) if (DAG.test(datum)) schoon.dagen2[datum] = { sterren: schoonObject(dag && dag.sterren, (v) => getal(v, 3)) };
+  schoon.spel = schoonSpel(nieuw.spel);
   schoon.xp = rekenXp(schoon);
   return schoon;
+}
+
+function schoonSpel(sp) {
+  const s = leegSpel();
+  if (!sp || typeof sp !== 'object') return s;
+  s.score = Math.max(100, getal(sp.score, 100000) || 400);
+  if (sp.trofee && typeof sp.trofee === 'object') for (const [k, v] of Object.entries(sp.trofee)) if (/^[0-6]$/.test(k)) s.trofee[k] = getal(v, 3);
+  for (const k of ['potjes', 'gewonnen', 'remise', 'reeks', 'besteReeks', 'snelsteMat']) s[k] = getal(sp[k], 1e6);
+  if (Array.isArray(sp.geschiedenis)) s.geschiedenis = sp.geschiedenis.slice(0, 30).filter((g) => g && typeof g === 'object').map((g) => ({
+    datum: typeof g.datum === 'string' && DAG.test(g.datum) ? g.datum : '', bot: getal(g.bot, 6), ster: getal(g.ster, 3),
+    uitslag: ['winst', 'verlies', 'remise'].includes(g.uitslag) ? g.uitslag : 'verlies', zetten: getal(g.zetten, 1000) }));
+  return s;
 }
 
 // Twee toestellen samenvoegen: van elke opdracht blijft het beste resultaat bewaard.
@@ -217,6 +265,12 @@ export function samenvoegen(ander) {
     const hier = d.dagen2[datum] = d.dagen2[datum] || { sterren: {} };
     for (const [it, v] of Object.entries(dag.sterren)) hier.sterren[it] = Math.max(hier.sterren[it] || 0, v);
   }
+  const s = spel(), s2 = ander.spel || leegSpel();
+  s.score = Math.max(s.score, s2.score);
+  for (const [k, v] of Object.entries(s2.trofee)) s.trofee[k] = Math.max(s.trofee[k] || 0, v);
+  for (const k of ['potjes', 'gewonnen', 'remise', 'besteReeks']) s[k] = Math.max(s[k], s2[k]);
+  if (s2.snelsteMat && (!s.snelsteMat || s2.snelsteMat < s.snelsteMat)) s.snelsteMat = s2.snelsteMat;
+  if (!s.geschiedenis.length) s.geschiedenis = s2.geschiedenis;
   d.xp = rekenXp(d);
   bewaar();
   return d;

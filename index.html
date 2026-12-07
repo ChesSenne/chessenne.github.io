@@ -5,46 +5,87 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChesSenne | Mijn schaakkaart</title>
-  <link rel="icon" href="assets/logo/icoon-96.png">
+  <title>Speelhal | ChesSenne</title>
+  <link rel="icon" href="assets/logo/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1B3A8C">
+  <meta name="theme-color" content="#13234A">
   <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/hal.css">
 </head>
-<body>
+<body class="hal">
   <header class="kop">
-    <a class="merk" href="index.html"><img src="assets/logo/logo.png" alt="ChesSenne"></a>
+    <a class="merk" href="index.html"><img src="assets/logo/storm-logo.webp" alt=""><span class="merknaam">Ches<span>Senne</span></span></a>
     <span class="titel"></span>
-    <span class="stat"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="xp">0</span>&nbsp;XP</span>
+    <span class="stat" title="Jouw schaakscore"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="kopScore">400</span></span>
     <button class="ikoon" id="geluid" aria-label="Geluid"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#geluid-aan"/></svg></button>
     <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
     <a class="ikoon" href="instellingen.html" aria-label="Instellingen"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#tandwiel"/></svg></a>
   </header>
-  <main class="start">
-    <section class="held">
-      <div class="welkom">
-        <h1 id="groet">Welkom in je schaakschool</h1>
-        <p id="verderTekst">Leer schaken stap voor stap, met korte uitleg en veel oefenen.</p>
-        <div class="storm"><img src="assets/logo/storm.png" alt="Storm"><div class="ballon" id="ballon"></div></div>
-        <div class="rij heldKnoppen">
-          <a class="knop accent" id="verder" href="missie.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#spelen"/></svg><span id="verderKnop">Start</span></a>
-          <a class="knop dagknop" id="dagKnop" href="missie.html?dag=1"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="dagTekst">Uitdaging van vandaag</span></a>
+
+  <main class="hal-main">
+    <section class="podium">
+      <div class="mijnrang">
+        <img class="embleem" id="embleem" src="assets/spel/rang-pion.webp" alt="">
+        <div class="rangtekst">
+          <p class="klein" id="groet">Jouw rang</p>
+          <h1 id="rangNaam">Pion</h1>
+          <p class="score"><span id="score">400</span> <small>schaakscore</small></p>
+          <p class="doel" id="doel"></p>
         </div>
       </div>
-      <div class="cijfers">
-        <div class="cijfer"><span id="cXp">0</span><small>XP verdiend</small></div>
-        <div class="cijfer"><span id="cSterren">0</span><small>sterren</small></div>
-        <div class="cijfer"><span id="cDagen">0</span><small>dagen geoefend</small></div>
-        <div class="cijfer"><span id="cBadges">0</span><small>badges</small></div>
+
+      <div class="tegenstander" id="tegenstander">
+        <img class="portret" id="botBeeld" src="assets/spel/bot-pion.webp" alt="">
+        <div class="botinfo">
+          <p class="klein">Je volgende tegenstander</p>
+          <h2 id="botNaam">Pip</h2>
+          <div class="sterkte" id="sterkte" role="group" aria-label="Kies de sterkte"></div>
+          <p class="intro" id="botIntro"></p>
+          <a class="knop speelknop" id="speel" href="potje.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#spelen"/></svg><span>Speel!</span></a>
+        </div>
       </div>
     </section>
-    <div class="sectiekop"><h2>Mijn schaakkaart</h2></div>
-    <div class="kaartpad" id="kaart"></div>
-    <div class="bewaar">
-      <button class="knop" id="bewaarKnop"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#download"/></svg><span>Voortgang bewaren</span></button>
-      <a class="knop" href="instellingen.html#voortgang"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#upload"/></svg><span>Voortgang laden</span></a>
-    </div>
+
+    <section>
+      <h2 class="halkop">De Schaakladder</h2>
+      <ol class="ladder" id="ladder"></ol>
+    </section>
+
+    <section class="tegels">
+      <a class="tegel kamp" href="kamp.html">
+        <img src="assets/spel/storm-denkt.webp" alt="">
+        <span><strong>Trainingskamp</strong><small>Lessen en oefeningen. Zo word je sterk genoeg voor de volgende tegenstander.</small></span>
+      </a>
+      <a class="tegel dag" href="missie.html?dag=1">
+        <img src="assets/spel/storm-wijst.webp" alt="">
+        <span><strong>Uitdaging van vandaag</strong><small>Elke dag nieuwe puzzels. Een paar minuten, veel punten.</small></span>
+      </a>
+    </section>
+
+    <section>
+      <h2 class="halkop">Trofeeënkast</h2>
+      <div class="kast">
+        <div class="bekers" id="bekers"></div>
+        <dl class="records">
+          <div><dt>Potjes</dt><dd id="rPotjes">0</dd></div>
+          <div><dt>Gewonnen</dt><dd id="rGewonnen">0</dd></div>
+          <div><dt>Langste winstreeks</dt><dd id="rReeks">0</dd></div>
+          <div><dt>Snelste winst</dt><dd id="rSnelst">nog niet</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="halkop">Binnenkort in de Speelhal</h2>
+      <div class="binnenkort">
+        <figure><img src="assets/spel/spel-pionnenoorlog.webp" alt=""><figcaption>Pionnenoorlog</figcaption></figure>
+        <figure><img src="assets/spel/spel-vraatzucht.webp" alt=""><figcaption>Vraatzucht</figcaption></figure>
+        <figure><img src="assets/spel/spel-ridderjacht.webp" alt=""><figcaption>Ridder op jacht</figcaption></figure>
+        <figure><img src="assets/spel/spel-koningsheuvel.webp" alt=""><figcaption>Koningsheuvel</figcaption></figure>
+      </div>
+    </section>
   </main>
-  <script type="module" src="js/start.js"></script>
+  <script type="module" src="js/speelhal.js"></script>
 </body>
 </html>

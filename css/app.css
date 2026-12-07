@@ -346,3 +346,13 @@ kbd { font-family: inherit; font-weight: 700; font-size: .75rem; background: var
   .toasts { left: 12px; right: 12px; max-width: none; align-items: stretch; }
   .welkom { padding: 24px 20px; }
 }
+
+/* nieuw logo: Storm + woordmerk */
+.merk img { height: 46px; width: auto; }
+.merknaam { font-weight: 800; font-size: 1.35rem; letter-spacing: -.02em; color: var(--inkt); }
+.merknaam span { color: var(--accent); }
+/* Op een smal scherm: woordmerk tonen zolang er plaats is (niet naast een terugknop). */
+@media (max-width: 760px) {
+  .merk .merknaam { display: inline; font-size: 1.1rem; }
+  .kop:has(.terug) .merk .merknaam { display: none; }
+}

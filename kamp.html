@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trainingskamp | ChesSenne</title>
+  <link rel="icon" href="assets/logo/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#13234A">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="kop">
+    <a class="terug" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#links"/></svg><span>Speelhal</span></a>
+    <a class="merk" href="index.html"><img src="assets/logo/storm-logo.webp" alt=""><span class="merknaam">Ches<span>Senne</span></span></a>
+    <span class="titel"></span>
+    <span class="stat"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="xp">0</span>&nbsp;XP</span>
+    <button class="ikoon" id="geluid" aria-label="Geluid"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#geluid-aan"/></svg></button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
+    <a class="ikoon" href="instellingen.html" aria-label="Instellingen"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#tandwiel"/></svg></a>
+  </header>
+  <main class="start">
+    <section class="held">
+      <div class="welkom">
+        <h1 id="groet">Trainingskamp</h1>
+        <p id="verderTekst">Hier train je om sterker te worden in de Speelhal. Elke les maakt je klaar voor een nieuwe tegenstander.</p>
+        <div class="storm"><img src="assets/logo/storm.png" alt="Storm"><div class="ballon" id="ballon"></div></div>
+        <div class="rij heldKnoppen">
+          <a class="knop accent" id="verder" href="missie.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#spelen"/></svg><span id="verderKnop">Start</span></a>
+          <a class="knop dagknop" id="dagKnop" href="missie.html?dag=1"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="dagTekst">Uitdaging van vandaag</span></a>
+        </div>
+      </div>
+      <div class="cijfers">
+        <div class="cijfer"><span id="cXp">0</span><small>XP verdiend</small></div>
+        <div class="cijfer"><span id="cSterren">0</span><small>sterren</small></div>
+        <div class="cijfer"><span id="cDagen">0</span><small>dagen geoefend</small></div>
+        <div class="cijfer"><span id="cBadges">0</span><small>badges</small></div>
+      </div>
+    </section>
+    <div class="sectiekop"><h2>Mijn schaakkaart</h2></div>
+    <div class="kaartpad" id="kaart"></div>
+    <div class="bewaar">
+      <button class="knop" id="bewaarKnop"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#download"/></svg><span>Voortgang bewaren</span></button>
+      <a class="knop" href="instellingen.html#voortgang"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#upload"/></svg><span>Voortgang laden</span></a>
+    </div>
+  </main>
+  <script type="module" src="js/start.js"></script>
+</body>
+</html>

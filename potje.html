@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Potje | ChesSenne</title>
+  <link rel="icon" href="assets/logo/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#13234A">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/hal.css">
+</head>
+<body class="hal potjepagina">
+  <header class="kop">
+    <a class="terug" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#links"/></svg><span>Speelhal</span></a>
+    <span class="titel" id="titel">Potje</span>
+    <span class="stat" title="Jouw schaakscore"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#ster"/></svg><span id="kopScore">400</span></span>
+    <button class="ikoon" id="geluid" aria-label="Geluid"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#geluid-aan"/></svg></button>
+    <button class="ikoon" id="volledig" aria-label="Volledig scherm"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#scherm"/></svg></button>
+  </header>
+
+  <main class="arena">
+    <div class="arenabord">
+      <div class="spelerbalk tegen">
+        <img class="balkportret" id="botBeeld" src="assets/spel/bot-pion.webp" alt="">
+        <div class="balktekst"><strong id="botNaam">Pip</strong><span class="sterren" id="botSterren"></span></div>
+        <span class="denkt" id="denkt" hidden>denkt na<span class="puntjes"><i></i><i></i><i></i></span></span>
+        <span class="geslagen" id="geslagenDoorBot" aria-label="Stukken die de tegenstander sloeg"></span>
+      </div>
+      <div id="bord" class="potjebord"></div>
+      <div class="spelerbalk ik">
+        <img class="balkportret embleem" id="mijnEmbleem" src="assets/spel/rang-pion.webp" alt="">
+        <div class="balktekst"><strong id="mijnNaam">Jij</strong><span id="mijnRang">Pion</span></div>
+        <span class="geslagen" id="geslagenDoorMij" aria-label="Stukken die jij sloeg"></span>
+      </div>
+    </div>
+
+    <aside class="coach">
+      <div class="coachkaart">
+        <img id="stormBeeld" src="assets/spel/storm-wijst.webp" alt="Storm">
+        <div class="coachtekst">
+          <p class="klein">Coach Storm</p>
+          <p class="zegt" id="zegt" aria-live="polite">Jij speelt met wit. Jij begint!</p>
+          <div class="keuzes" id="keuzes" hidden>
+            <button class="knop accent" id="neemTerug"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#terug"/></svg><span>Zet terugnemen</span></button>
+            <button class="knop" id="speelDoor"><span>Ik speel door</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="potjeknoppen">
+        <button class="knop" id="tip"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#hint"/></svg><span>Tip</span><span class="teller" id="tipTeller"></span></button>
+        <button class="knop" id="terug"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#terug"/></svg><span>Terugnemen</span><span class="teller" id="terugTeller"></span></button>
+        <button class="knop" id="opgeven"><span>Opgeven</span></button>
+      </div>
+      <div class="zetlijst" id="zetlijst" aria-label="Gespeelde zetten"></div>
+    </aside>
+  </main>
+
+  <dialog class="uitslag" id="uitslag">
+    <div class="uitslagkop">
+      <img id="uitslagBeeld" src="assets/spel/storm-juicht.webp" alt="">
+      <div>
+        <h2 id="uitslagTitel">Gewonnen!</h2>
+        <p id="uitslagTekst"></p>
+        <p class="delta" id="delta"></p>
+      </div>
+    </div>
+    <div class="beloning" id="beloning" hidden>
+      <img id="beloningBeeld" src="" alt="">
+      <p id="beloningTekst"></p>
+    </div>
+    <div class="terugblik" id="terugblik"></div>
+    <div class="rij uitslagknoppen">
+      <a class="knop accent" id="nogEens" href="#"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#opnieuw"/></svg><span>Nog een potje</span></a>
+      <a class="knop" href="index.html"><svg class="ic" aria-hidden="true"><use href="assets/iconen.svg#links"/></svg><span>Naar de Speelhal</span></a>
+    </div>
+  </dialog>
+  <script type="module" src="js/potje.js"></script>
+</body>
+</html>

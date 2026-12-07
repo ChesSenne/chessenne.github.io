@@ -127,3 +127,14 @@ De volgende missie gaat open bij `minSterren` (standaard 60% van de sterren uit 
 - OpenDyslexic: Bitstream Vera-licentie, zie `assets/fonts/LICENSE-OpenDyslexic.txt`
 - Atkinson Hyperlegible: SIL Open Font License, zie `assets/fonts/`
 - Logo en Storm: eigen ontwerp
+
+
+## De Speelhal (fase A)
+
+- **index.html** is de Speelhal: je rang, je schaakscore, je volgende tegenstander, de Schaakladder en de trofeeënkast. De lessen staan nu in **kamp.html** (Trainingskamp).
+- **De ladder** (js/ladder.js): 7 rangen (Pion tot Grootmeester), elk met een tegenstander op 3 sterktes. Win sterkte 1, 2 en 3 (brons, zilver, goud) en je stijgt een rang.
+- **De tegenstander** (js/motor.js, rekent in js/motor-worker.js): alfa-bèta-zoeken met slagwisselingen. Sterkte via zoekdiepte, ruis en een kans op een bewuste fout. Geen externe engine, geen GPL.
+- **Coach Storm** (js/potje.js): waarschuwt na een zet die iets weggeeft en laat je terugnemen (Pion onbeperkt, daarna 6, 4, 3, 2, 1, 0 keer). Tip-knop met een pijl. Na het potje een terugblik met een link naar de passende les.
+- **Schaakscore**: start op 400, stijgt bij winst (meer tegen sterkere tegenstanders, bonus zonder terugnemen), zakt maar 3 punten bij verlies.
+- De voortgang van de Speelhal zit in dezelfde opslag (`spel`) en gaat mee bij bewaren, laden en samenvoegen.
+- Beelden: assets/spel (webp). Bronbestanden en prompts: projectdocument "beeldprompts-speelhal".
