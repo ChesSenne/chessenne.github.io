@@ -187,33 +187,6 @@
      "niveau": 1
     },
     {
-     "id": "L1-M01-O3",
-     "type": "velden",
-     "enkelKlik": true,
-     "titel": "Vind het veld",
-     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
-     "velden": [
-      "e4"
-     ],
-     "opdracht": "Klik op veld e4.",
-     "niveau": 2,
-     "hints": [
-      "Zoek de e onderaan en ga 4 velden omhoog."
-     ]
-    },
-    {
-     "id": "L1-M01-O4",
-     "type": "velden",
-     "enkelKlik": true,
-     "titel": "Vind het veld",
-     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
-     "velden": [
-      "c6"
-     ],
-     "opdracht": "Klik op veld c6.",
-     "niveau": 2
-    },
-    {
      "id": "L1-P3-D1-2",
      "type": "benoem",
      "titel": "Benoem het veld",
@@ -268,82 +241,6 @@
      ],
      "niveau": 2,
      "bron": "werkboek p3 (181516), diagram 4",
-     "twijfel": false
-    },
-    {
-     "id": "L1-P3-D2-3",
-     "type": "benoem",
-     "titel": "Benoem het veld",
-     "fen": "6k1/4Q3/8/8/8/2R5/8/8 w - - 0 1",
-     "veld": "c3",
-     "markeer": {
-      "oranje": [
-       "c3"
-      ]
-     },
-     "opdracht": "Op welk veld staat de witte toren?",
-     "hints": [
-      "Eerst de letter onderaan, dan het cijfer opzij."
-     ],
-     "niveau": 2,
-     "bron": "werkboek p3 (181516), diagram 2",
-     "twijfel": false
-    },
-    {
-     "id": "L1-P3-D6-1",
-     "type": "benoem",
-     "titel": "Benoem het veld",
-     "fen": "8/8/8/5r2/3Q4/8/2b5/8 w - - 0 1",
-     "veld": "d4",
-     "markeer": {
-      "oranje": [
-       "d4"
-      ]
-     },
-     "opdracht": "Op welk veld staat de witte dame?",
-     "hints": [
-      "Eerst de letter onderaan, dan het cijfer opzij."
-     ],
-     "niveau": 2,
-     "bron": "werkboek p3 (181516), diagram 6",
-     "twijfel": false
-    },
-    {
-     "id": "L1-P3-D8-2",
-     "type": "benoem",
-     "titel": "Benoem het veld",
-     "fen": "3b4/8/4Q3/8/6N1/8/8/8 w - - 0 1",
-     "veld": "g4",
-     "markeer": {
-      "oranje": [
-       "g4"
-      ]
-     },
-     "opdracht": "Op welk veld staat het witte paard?",
-     "hints": [
-      "Eerst de letter onderaan, dan het cijfer opzij."
-     ],
-     "niveau": 2,
-     "bron": "werkboek p3 (181516), diagram 8",
-     "twijfel": false
-    },
-    {
-     "id": "L1-P3-D10-2",
-     "type": "benoem",
-     "titel": "Benoem het veld",
-     "fen": "8/1N6/4q3/8/5B2/8/8/8 w - - 0 1",
-     "veld": "e6",
-     "markeer": {
-      "oranje": [
-       "e6"
-      ]
-     },
-     "opdracht": "Op welk veld staat de zwarte dame?",
-     "hints": [
-      "Eerst de letter onderaan, dan het cijfer opzij."
-     ],
-     "niveau": 2,
-     "bron": "werkboek p3 (181516), diagram 10",
      "twijfel": false
     },
     {
@@ -411,25 +308,6 @@
      "twijfel": false
     },
     {
-     "id": "L1-P3-D9-2",
-     "type": "benoem",
-     "titel": "Benoem het veld",
-     "fen": "8/8/2n5/6r1/1R6/8/8/8 w - - 0 1",
-     "veld": "b4",
-     "markeer": {
-      "oranje": [
-       "b4"
-      ]
-     },
-     "opdracht": "Op welk veld staat de witte toren?",
-     "hints": [
-      "Eerst de letter onderaan, dan het cijfer opzij."
-     ],
-     "niveau": 2,
-     "bron": "werkboek p3 (181516), diagram 9",
-     "twijfel": false
-    },
-    {
      "id": "L1-P3-D12-3",
      "type": "benoem",
      "titel": "Benoem het veld",
@@ -449,25 +327,6 @@
      "twijfel": false
     },
     {
-     "id": "L1-P3-D5-2",
-     "type": "benoem",
-     "titel": "Benoem het veld",
-     "fen": "8/1R6/3N4/8/8/4P3/8/8 w - - 0 1",
-     "veld": "d6",
-     "markeer": {
-      "oranje": [
-       "d6"
-      ]
-     },
-     "opdracht": "Op welk veld staat het witte paard?",
-     "hints": [
-      "Eerst de letter onderaan, dan het cijfer opzij."
-     ],
-     "niveau": 2,
-     "bron": "werkboek p3 (181516), diagram 5",
-     "twijfel": false
-    },
-    {
      "id": "L1-M01-M1",
      "type": "velden",
      "enkelKlik": true,
@@ -477,18 +336,6 @@
       "f7"
      ],
      "opdracht": "Klik op veld f7.",
-     "niveau": 2
-    },
-    {
-     "id": "L1-M01-M2",
-     "type": "velden",
-     "enkelKlik": true,
-     "titel": "Vind het veld",
-     "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
-     "velden": [
-      "b3"
-     ],
-     "opdracht": "Klik op veld b3.",
      "niveau": 2
     }
    ]
@@ -547,6 +394,159 @@
  ],
  "extra": {
   "items": [
+   {
+    "id": "L1-M01-O3",
+    "type": "velden",
+    "enkelKlik": true,
+    "titel": "Vind het veld",
+    "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+    "velden": [
+     "e4"
+    ],
+    "opdracht": "Klik op veld e4.",
+    "niveau": 2,
+    "hints": [
+     "Zoek de e onderaan en ga 4 velden omhoog."
+    ]
+   },
+   {
+    "id": "L1-M01-O4",
+    "type": "velden",
+    "enkelKlik": true,
+    "titel": "Vind het veld",
+    "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+    "velden": [
+     "c6"
+    ],
+    "opdracht": "Klik op veld c6.",
+    "niveau": 2
+   },
+   {
+    "id": "L1-P3-D2-3",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "6k1/4Q3/8/8/8/2R5/8/8 w - - 0 1",
+    "veld": "c3",
+    "markeer": {
+     "oranje": [
+      "c3"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte toren?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 2",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D6-1",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/8/5r2/3Q4/8/2b5/8 w - - 0 1",
+    "veld": "d4",
+    "markeer": {
+     "oranje": [
+      "d4"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte dame?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 6",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D8-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "3b4/8/4Q3/8/6N1/8/8/8 w - - 0 1",
+    "veld": "g4",
+    "markeer": {
+     "oranje": [
+      "g4"
+     ]
+    },
+    "opdracht": "Op welk veld staat het witte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 8",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D10-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/1N6/4q3/8/5B2/8/8/8 w - - 0 1",
+    "veld": "e6",
+    "markeer": {
+     "oranje": [
+      "e6"
+     ]
+    },
+    "opdracht": "Op welk veld staat de zwarte dame?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 10",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D9-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/8/2n5/6r1/1R6/8/8/8 w - - 0 1",
+    "veld": "b4",
+    "markeer": {
+     "oranje": [
+      "b4"
+     ]
+    },
+    "opdracht": "Op welk veld staat de witte toren?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 9",
+    "twijfel": false
+   },
+   {
+    "id": "L1-P3-D5-2",
+    "type": "benoem",
+    "titel": "Benoem het veld",
+    "fen": "8/1R6/3N4/8/8/4P3/8/8 w - - 0 1",
+    "veld": "d6",
+    "markeer": {
+     "oranje": [
+      "d6"
+     ]
+    },
+    "opdracht": "Op welk veld staat het witte paard?",
+    "hints": [
+     "Eerst de letter onderaan, dan het cijfer opzij."
+    ],
+    "niveau": 2,
+    "bron": "werkboek p3 (181516), diagram 5",
+    "twijfel": false
+   },
+   {
+    "id": "L1-M01-M2",
+    "type": "velden",
+    "enkelKlik": true,
+    "titel": "Vind het veld",
+    "fen": "8/8/8/8/8/8/8/8 w - - 0 1",
+    "velden": [
+     "b3"
+    ],
+    "opdracht": "Klik op veld b3.",
+    "niveau": 2
+   },
    {
     "id": "L1-P3-D1-1",
     "type": "benoem",

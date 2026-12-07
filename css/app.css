@@ -356,3 +356,15 @@ kbd { font-family: inherit; font-weight: 700; font-size: .75rem; background: var
   .merk .merknaam { display: inline; font-size: 1.1rem; }
   .kop:has(.terug) .merk .merknaam { display: none; }
 }
+
+/* Promotie: kies zelf je nieuwe stuk */
+dialog.promotie { border: 0; border-radius: 22px; padding: 22px; background: var(--vlak); color: var(--tekst); box-shadow: 0 18px 50px rgba(10, 20, 45, .35); max-width: min(560px, 94vw); }
+dialog.promotie::backdrop { background: rgba(10, 20, 45, .55); }
+.promotiekop { margin: 0 0 14px; font-size: 1.25rem; font-weight: 700; text-align: center; }
+.promotierij { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.promotieknop { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 110px; padding: 10px 6px; border: 3px solid var(--lijn); border-radius: 16px; background: var(--papier); font: inherit; font-size: 1rem; font-weight: 700; color: var(--tekst); cursor: pointer; }
+.promotieknop img { width: 64px; height: 64px; }
+.promotieknop:hover, .promotieknop:focus-visible { border-color: var(--accent); background: var(--accent-licht); outline: none; }
+.missies .trainingvoor { display: flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 700; color: var(--inkt-2); text-decoration: none; padding: 0 4px 8px 42px; }
+.missies .trainingvoor img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+.missies .trainingvoor:hover { text-decoration: underline; }

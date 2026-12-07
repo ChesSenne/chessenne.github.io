@@ -1,6 +1,6 @@
 // ChesSenne: de Speelhal. Toont je rang, je volgende tegenstander, de ladder en je trofeeën.
 import { laad, spel } from './voortgang.js';
-import { RANGEN, TROFEE, TROFEENAAM, mijnRang, rangNaam, volgendePotje, magSpelen } from './ladder.js';
+import { RANGEN, TROFEE, TROFEENAAM, TRAINING, mijnRang, rangNaam, volgendePotje, magSpelen } from './ladder.js';
 import { initAlgemeen } from './algemeen.js';
 
 const $ = (s) => document.querySelector(s);
@@ -39,6 +39,11 @@ function toonTegenstander() {
   $('#botBeeld').src = b.botBeeld;
   $('#botNaam').textContent = b.bot;
   $('#botIntro').textContent = b.intro;
+  let tr = $('#training');
+  if (!tr) { tr = maak('a', 'trainingslink'); tr.id = 'training'; $('#botIntro').after(tr); }
+  const les = TRAINING[keuze.bot];
+  tr.href = `missie.html?m=${encodeURIComponent(les.pad)}`;
+  tr.textContent = `Train eerst: ${les.titel}`;
   const sterkte = $('#sterkte');
   sterkte.replaceChildren();
   for (let st = 1; st <= 3; st++) {

@@ -185,3 +185,4 @@
   .coachkaart img { width: 80px; height: 80px; }
 }
 
+.trainingslink { display: inline-block; margin: 2px 0 10px; color: var(--goud); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

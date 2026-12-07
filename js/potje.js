@@ -6,6 +6,7 @@ import { laad, spel, registreerPotje } from './voortgang.js';
 import { RANGEN, TROFEE, TROFEENAAM, mijnRang, rangNaam, magSpelen, niveau as niveauVan } from './ladder.js';
 import { initAlgemeen } from './algemeen.js';
 import { geluid, confetti } from './feest.js';
+import { kiesPromotie, isPromotie } from './promotie.js';
 
 const $ = (s) => document.querySelector(s);
 initAlgemeen();
@@ -19,7 +20,9 @@ if (!magSpelen(botNr, ster) && q.get('test') !== '1') location.replace('index.ht
 const BOT = RANGEN[botNr];
 const NIVEAU = niveauVan(botNr, ster);
 const rangVoor = mijnRang();
-const IK = 'w';
+// Om beurten wit en zwart, zoals in de les. ?kleur=w of b kan het vastzetten.
+const IK = q.get('kleur') === 'b' || q.get('kleur') === 'w' ? q.get('kleur') : (spel().potjes % 2 === 0 ? 'w' : 'b');
+const HIJ = IK === 'w' ? 'b' : 'w';
 const NAAM = { p: 'pion', n: 'paard', b: 'loper', r: 'toren', q: 'dame', k: 'koning' };
 const NL = { K: 'K', Q: 'D', R: 'T', B: 'L', N: 'P' };
 const WAARDE = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -27,7 +30,7 @@ const lw = (t) => (t === 'n' ? 'het' : 'je') + ' ' + NAAM[t];
 const nl = (san) => san.replace(/[KQRBN]/g, (m) => NL[m]);
 
 const c = new Chess();
-const bord = new Bord($('#bord'), { orientatie: 'w' });
+const bord = new Bord($('#bord'), { orientatie: IK });
 bord.toonStippen = true;
 bord.kleurAanZet = IK;
 bord.geefZetten = (v) => c.moves({ square: v, verbose: true }).map((z) => z.to);
@@ -102,8 +105,8 @@ function geslagen() {
       const img = document.createElement('img'); img.src = `assets/stukken/${kleur}${t.toUpperCase()}.svg`; img.alt = NAAM[t]; el.appendChild(img);
     }
   };
-  vul($('#geslagenDoorMij'), 'b');
-  vul($('#geslagenDoorBot'), 'w');
+  vul($('#geslagenDoorMij'), HIJ);
+  vul($('#geslagenDoorBot'), IK);
 }
 
 function zetlijst() {
@@ -128,8 +131,11 @@ function tellers() {
 }
 
 // ---------- mijn zet ----------
-function probeer(van, naar) {
-  try { return c.move({ from: van, to: naar, promotion: 'q' }); } catch { return null; }
+async function probeer(van, naar) {
+  const legaal = c.moves({ square: van, verbose: true }).some((z) => z.to === naar);
+  if (!legaal) return null;
+  const promotion = isPromotie(c.get(van), naar) ? await kiesPromotie(IK) : undefined;
+  try { return c.move({ from: van, to: naar, promotion }); } catch { return null; }
 }
 
 function waaromNiet(van, naar) {
@@ -147,7 +153,7 @@ bord.opZet = async (van, naar) => {
   const fenVoor = c.fen();
   // eerst uitrekenen hoe goed elke zet is, dan pas zetten
   const voor = besteZetten({ c: new Chess(fenVoor) });
-  const zet = probeer(van, naar);
+  const zet = await probeer(van, naar);
   if (!zet) { bord.flits(naar, 'rood'); zeg(waaromNiet(van, naar), 'denkt'); return; }
   const uci = zet.from + zet.to + (zet.promotion || '');
   const mijn = voor.scores.find((s) => s.uci === uci) || { score: voor.max };
@@ -343,9 +349,14 @@ function start() {
   $('#mijnRang').textContent = rangNaam(r);
   $('#kopScore').textContent = spel().score;
   $('#titel').textContent = `Tegen ${BOT.bot}`;
-  bord.modus = 'zet';
   teken();
-  zeg(`${BOT.intro} Tip: ${BOT.tip} Jij speelt met wit en begint.`, 'wijst');
+  if (IK === 'w') {
+    bord.modus = 'zet';
+    zeg(`${BOT.intro} Tip: ${BOT.tip} Jij speelt met wit en begint.`, 'wijst');
+  } else {
+    zeg(`${BOT.intro} Deze keer speel jij met zwart: ${BOT.bot} begint. Tip: ${BOT.tip}`, 'wijst');
+    setTimeout(() => botZet(), 1200);
+  }
   if (q.get('test') === '1') window.__potje = { c, bord, log, afsluiten, botZet, get klaar() { return klaar; } };
 }
 start();

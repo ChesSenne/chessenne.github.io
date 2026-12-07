@@ -18,6 +18,18 @@ export const RANGEN = [
     intro: 'De eindbaas. Meester Uil ziet alles. Wie hem verslaat, is een echte kampioen.', tip: 'Geduld. Wacht op zijn ene foutje.' },
 ];
 
+// Elke tegenstander hoort bij een les uit het Trainingskamp: daar train je wat je nodig hebt om hem te verslaan.
+export const TRAINING = [
+  { pad: 'level1/m04-aanvallen', titel: 'Aanvallen en slaan' },
+  { pad: 'level1/m06-verdedigen', titel: 'Verdedigen' },
+  { pad: 'level1/m07-ongedekt', titel: 'Sla een ongedekt stuk' },
+  { pad: 'level1/m08-schaak', titel: 'Schaak' },
+  { pad: 'level1/m08-schaak', titel: 'Schaak' },
+  { pad: 'level1/m08-schaak', titel: 'Schaak' },
+  { pad: 'level1/m08-schaak', titel: 'Schaak' },
+];
+export function rangVoorLes(pad) { return TRAINING.findIndex((t) => t.pad === pad); }
+
 export const TROFEE = ['', 'assets/spel/trofee-brons.webp', 'assets/spel/trofee-zilver.webp', 'assets/spel/trofee-goud.webp'];
 export const TROFEENAAM = ['', 'brons', 'zilver', 'goud'];
 

@@ -1,4 +1,5 @@
 // ChesSenne: het missiescherm. Speelt elke opdracht uit een missie-JSON af.
+import { kiesPromotie } from './promotie.js';
 import { Bord } from './bord.js';
 import { Spel } from './regels.js';
 import { kiesVerdediging, kiesAntwoordInMatOefening } from './tegenstander.js';
@@ -528,7 +529,11 @@ async function speelZet(zet, animeren = true) {
 async function opZet(van, naar) {
   if (st.klaar || !spel) return;
   const it = st.it;
-  const zet = spel.vind(van, naar);
+  let zet = spel.vind(van, naar);
+  if (zet && zet.promotion) {
+    const keuze = await kiesPromotie(zet.color);
+    zet = { ...zet, promotion: keuze, from: van, to: naar };
+  }
   if (!zet) {
     const s = spel.stuk(van);
     if (s && spel.schaak() && spel.kanBewegen(van, naar))
@@ -546,6 +551,7 @@ async function opZet(van, naar) {
     const verwacht = (it.oplossing || [])[st.ply];
     const alternatief = (it.ookGoed || []).includes(van + naar);
     if (!verwacht || (verwacht.slice(0, 4) !== van + naar && !alternatief)) return fout(naar);
+    if (verwacht.length === 5 && zet.promotion && verwacht[4] !== zet.promotion) return fout(naar, 'Goed veld! Maar kies hier een ander stuk om in te promoveren.');
     spel.doe(zet); await speelZet(zet, anim); bord.zetStelling(spel.bord()); st.ply++;
     return volgendeInReeks();
   }

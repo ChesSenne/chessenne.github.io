@@ -2,6 +2,7 @@
 import * as V from './voortgang.js';
 import { laadStorm, zeg, zin } from './storm.js';
 import { initAlgemeen, toast } from './algemeen.js';
+import { RANGEN, TRAINING } from './ladder.js';
 
 const $ = (s) => document.querySelector(s);
 const ONTGRENDEL_DEEL = 0.6; // standaard: 60% van de sterren uit oefenen en mix van de vorige missie
@@ -72,6 +73,14 @@ function teken(index) {
         const s = document.createElement('span'); s.className = 'ster';
         s.append(svg('ster'), document.createTextNode(`${sterren}/${m.maxSterren}`));
         a.append(status, titel, s); li.appendChild(a);
+        const r = TRAINING.findIndex((t) => t.pad === m.pad);
+        if (r >= 0) {
+          const t = document.createElement('a'); t.className = 'trainingvoor';
+          t.href = `potje.html?bot=${r}&ster=1`;
+          const em = document.createElement('img'); em.src = RANGEN[r].botBeeld; em.alt = '';
+          t.append(em, document.createTextNode(`Training voor ${RANGEN[r].bot}`));
+          li.appendChild(t);
+        }
         if (m.heeftExtra) {
           const x = document.createElement('a'); x.className = 'oefenbak';
           x.href = `missie.html?m=${encodeURIComponent(m.pad)}&extra=1`;
